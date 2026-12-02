@@ -23,6 +23,7 @@ LICDIR="$VENDOR/_licenses"
 
 say() { printf '%s\n' "$*"; }
 die() { printf '✗ %s\n' "$*" >&2; exit 1; }
+warn() { printf '%s\n' "$*" >&2; }
 
 command -v git >/dev/null 2>&1 || die "git no está disponible."
 command -v node >/dev/null 2>&1 || die "node no está disponible."
@@ -56,6 +57,10 @@ TMP="$(mktemp -d "${TMPDIR:-/tmp}/vendor-pack.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
 
 total_skills=0
+failed_packs=0
+ok_packs=0
+processed=0
+failed_ids=()
 
 for row in ${ROWS[@]+"${ROWS[@]}"}; do
   IFS=$'\x1f' read -r id repo commit skills_path license short attribution homepage single skill_name include_list license_file exclude_list depth <<<"$row"
@@ -64,6 +69,7 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
     continue
   fi
 
+  processed=$((processed + 1))
   say ""
   say "── pack: $id"
 
@@ -84,24 +90,77 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
   if [ -d "$cached/.git" ]; then
     cp -R "$cached" "$work"
     say "   · clon en caché: $cslug"
-  else
-    # Clon PARCIAL y DISPERSO: --filter=blob:none trae commits y árboles pero
-    # no los blobs (los pide al vuelo), y --sparse deja materializado sólo la
-    # carpeta de skills y los ficheros de la raíz (LICENSE, NOTICE). Sin esto,
-    # clonar el historial completo de repos con medios (ffmpeg-skill,
-    # hyperframes) baja cientos de MB que luego no se usan y tarda media hora.
-    # Si el git es antiguo o el servidor no lo admite, se cae al clon completo:
-    # el resultado final es idéntico.
-    if [ "$skills_path" != "." ] \
-       && git clone --quiet --filter=blob:none --sparse --no-checkout "$repo" "$work" 2>/dev/null \
-       && git -C "$work" sparse-checkout set "$skills_path" 2>/dev/null; then
-      say "   · clon parcial: commits + $skills_path"
+    # El clon en caché puede venir de OTRO pack del mismo repo (MengTo trae dos
+    # packs, panaversity otros dos) con un patrón disperso distinto: hay que
+    # volver a poner el que pide ESTE pack, o la carpeta de skills no aparece.
+    if [ "$single" != "1" ] && [ -n "$skills_path" ]; then
+      git -C "$work" config core.sparseCheckout true 2>/dev/null || true
+      git -C "$work" sparse-checkout set "$skills_path" 2>/dev/null || true
     else
-      rm -rf "$work"
-      git clone --quiet --no-checkout "$repo" "$work" 2>/dev/null || die "no se pudo clonar $repo"
-      say "   · clon completo"
+      git -C "$work" sparse-checkout disable 2>/dev/null || true
     fi
+  else
+    # ── descarga del commit fijado ───────────────────────────────────────────
+    # NO se clona el historial: se hace `fetch --depth 1` del commit exacto, y
+    # con `--filter=blob:none` los blobs se piden al vuelo (un repo con medios
+    # pasa de cientos de MB a unos pocos). El checkout es DISPERSO: sólo se
+    # materializa skills_path/, que es lo único que se copia. Medido con
+    # heygen-com/hyperframes: 7:44 sin terminar → 1,7 s y 5,7 MB.
+    #
+    # Tres intentos, con degradación: el servidor puede no admitir --filter,
+    # y un SHA puede no ser alcanzable por fetch directo. El último recurso es
+    # el clon completo, que siempre funciona.
+    fetch_ok=0
+    method=""
+    rm -rf "$work"
+    if git init -q "$work" 2>/dev/null \
+       && git -C "$work" remote add origin "$repo" 2>/dev/null; then
+      # Checkout disperso: sólo skills_path/*. En modo cone, git deja además
+      # los ficheros de la raíz (LICENSE, NOTICE), que el script necesita.
+      if [ "$single" != "1" ] && [ -n "$skills_path" ]; then
+        git -C "$work" config core.sparseCheckout true 2>/dev/null || true
+        git -C "$work" sparse-checkout set "$skills_path" 2>/dev/null || true
+      fi
+      # 1) parcial: el bueno.
+      if git -C "$work" fetch --depth 1 --filter=blob:none --quiet origin "$commit" 2>/dev/null \
+         && git -C "$work" checkout -q FETCH_HEAD 2>/dev/null; then
+        fetch_ok=1; method="fetch --depth 1 --filter=blob:none"
+      fi
+      # 2) sin filtro: el repo entero de ese commit (~83 MB en hyperframes).
+      if [ "$fetch_ok" -eq 0 ]; then
+        say "   · el filtro de blobs no funcionó; reintento sin él"
+        rm -rf "$work"; git init -q "$work" 2>/dev/null || true
+        git -C "$work" remote add origin "$repo" 2>/dev/null || true
+        if [ "$single" != "1" ] && [ -n "$skills_path" ]; then
+          git -C "$work" config core.sparseCheckout true 2>/dev/null || true
+          git -C "$work" sparse-checkout set "$skills_path" 2>/dev/null || true
+        fi
+        if git -C "$work" fetch --depth 1 --quiet origin "$commit" 2>/dev/null \
+           && git -C "$work" checkout -q FETCH_HEAD 2>/dev/null; then
+          fetch_ok=1; method="fetch --depth 1"
+        fi
+      fi
+      # 3) clon completo: el método viejo, como último recurso.
+      if [ "$fetch_ok" -eq 0 ]; then
+        say "   · el fetch por SHA no funcionó; cloneo el repo completo"
+        rm -rf "$work"
+        if git clone --quiet --no-checkout "$repo" "$work" 2>/dev/null \
+           && git -C "$work" checkout -q "$commit" 2>/dev/null; then
+          fetch_ok=1; method="clone + checkout"
+        fi
+      fi
+    fi
+
+    if [ "$fetch_ok" -ne 1 ]; then
+      warn "✗ el pack '$id' no se pudo traer (repo: $repo, commit: $commit)"
+      warn "  la agencia sigue funcionando: faltan las skills de este pack"
+      failed_packs=$((failed_packs + 1))
+      failed_ids+=("$id")
+      continue
+    fi
+    say "   ✓ commit $commit ($method)"
     mkdir -p "$cache_root" 2>/dev/null || true
+    rm -rf "$cached" 2>/dev/null || true
     cp -R "$work" "$cached" 2>/dev/null || true
   fi
 
@@ -113,15 +172,13 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
   fi
 
   if git -C "$work" cat-file -e "$commit^{commit}" 2>/dev/null; then
-    git -C "$work" checkout --quiet "$commit"
-    real_commit="$(git -C "$work" rev-parse --short=7 HEAD)"
-    [ "$real_commit" = "$commit" ] \
-      && say "   ✓ commit $commit" \
-      || say "   · commit pedido $commit, obtenido $real_commit"
+    git -C "$work" checkout --quiet "$commit" 2>/dev/null || true
+    real_commit="$(git -C "$work" rev-parse HEAD 2>/dev/null || echo desconocido)"
+    say "   · checkout en $(printf '%.7s' "$real_commit")"
   else
-    git -C "$work" checkout --quiet
-    real_commit="$(git -C "$work" rev-parse --short=7 HEAD)"
-    say "   ⚠ commit $commit no alcanzable; se usa HEAD $real_commit (actualice packs.json)"
+    git -C "$work" checkout --quiet 2>/dev/null || true
+    real_commit="$(git -C "$work" rev-parse HEAD 2>/dev/null || echo desconocido)"
+    warn "⚠ commit $commit no alcanzable; se usa HEAD $(printf '%.7s' "$real_commit") (actualice packs.json)"
   fi
 
   # Licencia y NOTICE del pack: obligatorios cuando la licencia lo exige (Apache-2.0)
@@ -149,7 +206,13 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
   fi
 
   src="$work/$skills_path"
-  [ -d "$src" ] || die "el pack no tiene la ruta $skills_path"
+  if [ ! -d "$src" ]; then
+    warn "✗ el pack '$id' no tiene la ruta $skills_path"
+    warn "  se omite: la agencia sigue funcionando sin estas skills"
+    failed_packs=$((failed_packs + 1))
+    failed_ids+=("$id")
+    continue
+  fi
 
   # Exclusiones: se declaran relativas al repo y se traducen al directorio de cada skill antes
   # de copiar. Un patrón "skills/x/examples" aplicado tal cual dentro de skills/x/ no casa nunca.
@@ -192,8 +255,12 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
   added=0
   if [ "$single" = "1" ]; then
     # El repositorio entero es una sola skill (SKILL.md en la raíz).
-    [ -n "$skill_name" ] || die "pack '$id' marcado single sin campo 'name'"
-    [ -f "$src/SKILL.md" ] || die "pack '$id' marcado single pero no hay SKILL.md en $skills_path"
+    if [ -z "$skill_name" ]; then
+      warn "✗ pack '$id' marcado single sin campo 'name'"; failed_packs=$((failed_packs + 1)); continue
+    fi
+    if [ ! -f "$src/SKILL.md" ]; then
+      warn "✗ pack '$id' marcado single pero no hay SKILL.md en $skills_path"; failed_packs=$((failed_packs + 1)); continue
+    fi
     name="$skill_name"
     dest="$name"
     if [ -e "$VENDOR/$name" ] || [ -L "$VENDOR/$name" ]; then
@@ -204,7 +271,7 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
         say "   · colisión: '$name' ya existe (${owner:-local}) → '$dest'"
         printf '%s\t%s\n' "$dest" "$name" >> "$renames"
         if [ -e "$VENDOR/$dest" ] && [ "$(cat "$VENDOR/$dest/.pack" 2>/dev/null || echo)" != "$id" ]; then
-          die "'$dest' también está ocupado; no se puede instalar '$name'"
+          warn "✗ '$dest' también está ocupado; se omite '$name'"; failed_packs=$((failed_packs + 1)); continue
         fi
       fi
     fi
@@ -380,4 +447,12 @@ done
 
 say ""
 node "$SELF/scripts/build-skill-manifest.mjs"
-printf '  %s skills en disco · %s\n' "$total_skills" "$(du -sh "$VENDOR" | cut -f1)"
+ok_packs=$(( processed - failed_packs ))
+printf '  %s skills sincronizadas · %s de %s packs ok · %s en disco\n' \
+  "$total_skills" "$ok_packs" "$processed" "$(du -sh "$VENDOR" | cut -f1)"
+if [ "$failed_packs" -gt 0 ]; then
+  printf '  ⚠ %s pack(s) no se pudieron traer: %s\n' "$failed_packs" "${failed_ids[*]:-sin detalle}"
+  printf '    reintento: bash scripts/vendor-pack.sh <id>\n'
+else
+  printf '  ✓ los %s packs entraron\n' "$processed"
+fi
