@@ -33,8 +33,13 @@ npx mogagod update     # actualiza la instalación
 npx mogagod doctor     # diagnóstico
 ```
 
-El paquete npm **no** instala nada al instalarse (`postinstall` está vacío a propósito):
-la instalación ocurre cuando se pide.
+El paquete npm **no** instala nada al instalarse (`postinstall` está vacío a propósito,
+y npm 12 ya ni siquiera ejecuta los scripts de instalación): la instalación de la
+agencia ocurre cuando se pide.
+
+> npm 12 pone los scripts de instalación (`preinstall`/`install`/`postinstall`) en `off`
+> por defecto. Por eso la forma canónica es **`npx mogagod install`**:
+> `npm i -g mogagod` instala el binario, pero **no** instala la agencia.
 
 | | curl \| bash | npx mogagod |
 |---|---|---|
@@ -340,16 +345,73 @@ Tools expuestas: `agency_context`, `agency_log`, `agency_list_clients`, `agency_
 5. **No** subas `clients/`, `state/` ni `skills/vendor/`: el `.gitignore` los excluye y por algo.
 6. Abre un PR describiendo qué cambia y por qué.
 
-Publicar una versión nueva en npm:
+Publicar una versión nueva en npm: ver la sección siguiente.
+
+---
+
+## Publicar una versión
+
+La publicación usa **Trusted Publishing (OIDC)**: tokens de vida corta firmados
+por el runner de GitHub Actions. **Cero secretos en el repositorio** — no hay
+`NPM_TOKEN` ni `NODE_AUTH_TOKEN`. El workflow hace `npm stage publish`, no
+`npm publish`: el paquete queda *staged* y usted lo aprueba con 2FA.
+
+El orden es contraintuitivo y lleno de trampas. Sígalo en este orden exacto:
+
+### 1. La primera publicación es manual y necesita 2FA
+
+El paquete `mogagod` todavía no existe en el registro, y *trusted publishing sólo
+se puede configurar sobre un paquete que ya existe*. En su máquina:
 
 ```bash
-npm version 1.1.0            # actualiza package.json y crea el tag v1.1.0
-git push origin main --tags  # el workflow publica en npm
+npm login
+npm publish          # pide el OTP de su app de autenticación
+# o bien: npm publish --otp=<código>
 ```
 
-El workflow necesita el secreto `NPM_TOKEN` en GitHub (Settings → Secrets and variables →
-Actions → New repository secret). El token se crea en npmjs.com → Access Tokens →
-**Automation**, con permiso de publicación sobre el paquete `mogagod`.
+npm exige 2FA para publicar.
+
+### 2. Configurar el Trusted Publisher
+
+En `https://www.npmjs.com/package/mogagod/settings` → sección **Trusted Publisher** →
+**Add trusted publisher** → **GitHub Actions**:
+
+| Campo | Valor |
+|---|---|
+| Organization or user | `Mrbluntec` |
+| Repository | `MogaGodAgency` |
+| Workflow filename | `publish.yml` — **sólo el nombre del fichero**, no la ruta; debe existir en `.github/workflows/` |
+| Allowed actions | marcar **`npm stage publish`** (siempre permitido) y, si quiere que pueda publicar directo, también `npm publish` |
+
+> **Dos avisos que duelen si no se saben:**
+>
+> - Una configuración recién creada **expira si no completa su primera publicación
+>   con éxito en 2 días**. Si expira, hay que borrarla y crear otra.
+> - Los campos (usuario, repo, fichero de workflow) **no se pueden editar después**:
+>   si se equivocan, hay que borrar la conexión y crear otra.
+
+### 3. Publicar una versión
+
+```bash
+git tag v1.0.1 && git push origin v1.0.1
+```
+
+El workflow (`.github/workflows/publish.yml`) stagea el paquete. No publica: stagea.
+
+### 4. Aprobar (usted, con 2FA)
+
+```bash
+npm stage approve mogagod@1.0.1
+```
+
+o desde <https://www.npmjs.com/package/mogagod>. **El paquete no es público hasta
+que se aprueba.**
+
+### 5. Opcional y recomendado
+
+En *Package settings → Publishing access*, activar **"Require two-factor
+authentication and disallow tokens"**. No rompe el trusted publisher (que usa
+OIDC, no tokens) y cierra la puerta a cualquier token suelto.
 
 ---
 

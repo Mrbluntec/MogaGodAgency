@@ -1,0 +1,61 @@
+name: Publish
+
+# Publica el paquete `mogagod` en npm cuando se empuja un tag v*.
+#
+# Trusted Publishing (OIDC): tokens de vida corta firmados por el runner.
+# CERO secretos en el repositorio — no hay NPM_TOKEN ni NODE_AUTH_TOKEN.
+#
+# El job hace `npm stage publish`, NO `npm publish`: el paquete queda *staged*
+# y el Sr. Ordóñez lo aprueba con 2FA (`npm stage approve mogagod@<versión>`
+# o desde npmjs.com). Es la política de la agencia: nada irreversible sin
+# confirmación humana. Es además la postura de máxima seguridad que npm
+# recomienda, y la que sobrevive a la deprecación de enero de 2027.
+#
+# REQUISITO (una sola vez, y sólo para la PRIMERA publicación):
+#   el paquete `mogagod` debe existir ya en el registro, porque el Trusted
+#   Publisher sólo se puede configurar sobre un paquete existente.
+#   → npm login && npm publish   (a mano, con 2FA)
+#   → npmjs.com/package/mogagod/settings → Trusted Publisher → GitHub Actions
+#      · Organization or user : Mrbluntec
+#      · Repository           : MogaGodAgency
+#      · Workflow filename    : publish.yml      (sólo el nombre del fichero)
+#   La configuración expira si no completa su primera publicación con éxito
+#   en 2 días, y sus campos NO se pueden editar: hay que borrar y recrear.
+# Ver la sección "Publicar una versión" del README.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  id-token: write     # OBLIGATORIO para el intercambio OIDC
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false   # nunca cachear en un build de release
+
+      # npm 12 es el que trae `npm stage publish` y los defaults de seguridad
+      # (allow-scripts off, allow-git/allow-remote none). Sin esto, el job falla.
+      - run: npm install -g npm@12
+
+      - run: npm ci
+
+      # Stagea, no publica: la aprobación con 2FA es del Sr. Ordóñez.
+      - run: npm stage publish
+
+      - name: Resumen
+        if: always()
+        run: |
+          echo "· versión: $(node -p 'require("./package.json").version')"
+          echo "· pendiente de aprobación: https://www.npmjs.com/package/mogagod"
+          echo "· aprobar con 2FA: npm stage approve mogagod@$(node -p 'require("./package.json").version')"

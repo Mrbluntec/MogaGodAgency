@@ -43,8 +43,10 @@
     "node": ">=18"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
+  "dependencies": {},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Mrbluntec/MogaGodAgency.git"
