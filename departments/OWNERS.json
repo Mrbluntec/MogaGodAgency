@@ -1,0 +1,210 @@
+{
+  "_nota": "Dueño temático de cada departamento. El agente principal delega por TEMA, no por conveniencia. jarvis-code responde SOLO de los departamentos de Desarrollo (17 y 18); en cualquier otro departamento entra como apoyo técnico puntal, nunca como dueño del encargo.",
+  "_generado": "2026-11-19",
+  "departamentos": {
+    "branding-identidad": {
+      "n": 1,
+      "dueño": "creative-director",
+      "apoyo": [
+        "research-director"
+      ],
+      "fuera": [
+        "jarvis-code"
+      ]
+    },
+    "investigacion-analisis": {
+      "n": 2,
+      "dueño": "research-director",
+      "apoyo": [
+        "trend-analyst",
+        "visual-analyst",
+        "search-director"
+      ],
+      "fuera": []
+    },
+    "redaccion-publicitaria": {
+      "n": 3,
+      "dueño": "creative-director",
+      "apoyo": [
+        "audio-sound-architect"
+      ],
+      "fuera": [
+        "jarvis-code"
+      ]
+    },
+    "diseno-grafico-digital": {
+      "n": 4,
+      "dueño": "creative-director",
+      "apoyo": [
+        "visual-analyst",
+        "ai-multimedia-producer"
+      ],
+      "fuera": []
+    },
+    "ilustracion-arte-digital": {
+      "n": 5,
+      "dueño": "creative-director",
+      "apoyo": [
+        "ai-multimedia-producer"
+      ],
+      "fuera": [
+        "jarvis-code"
+      ]
+    },
+    "fotografia-producto": {
+      "n": 6,
+      "dueño": "visual-analyst",
+      "apoyo": [
+        "ai-multimedia-producer"
+      ],
+      "fuera": [
+        "jarvis-code"
+      ]
+    },
+    "diseno-producto-ux-ui": {
+      "n": 7,
+      "dueño": "luxury-web-architect",
+      "apoyo": [
+        "creative-director",
+        "research-director"
+      ],
+      "fuera": []
+    },
+    "animacion-motion": {
+      "n": 8,
+      "dueño": "motion-vfx-master",
+      "apoyo": [
+        "ai-multimedia-producer"
+      ],
+      "fuera": [
+        "jarvis-code"
+      ]
+    },
+    "diseno-editorial": {
+      "n": 9,
+      "dueño": "creative-director",
+      "apoyo": [
+        "visual-analyst"
+      ],
+      "fuera": [
+        "jarvis-code"
+      ]
+    },
+    "produccion-audiovisual": {
+      "n": 10,
+      "dueño": "audiovisual-analyst",
+      "apoyo": [
+        "motion-vfx-master"
+      ],
+      "fuera": [
+        "jarvis-code"
+      ]
+    },
+    "produccion-audio-musica": {
+      "n": 11,
+      "dueño": "audio-sound-architect",
+      "apoyo": [
+        "motion-vfx-master"
+      ],
+      "fuera": [
+        "jarvis-code"
+      ]
+    },
+    "redes-sociales": {
+      "n": 12,
+      "dueño": "creative-director",
+      "apoyo": [
+        "motion-vfx-master",
+        "ai-multimedia-producer"
+      ],
+      "fuera": []
+    },
+    "marketing-digital": {
+      "n": 13,
+      "dueño": "creative-director",
+      "apoyo": [
+        "luxury-web-architect",
+        "research-director"
+      ],
+      "fuera": []
+    },
+    "seo-posicionamiento": {
+      "n": 14,
+      "dueño": "research-director",
+      "apoyo": [
+        "luxury-web-architect"
+      ],
+      "fuera": []
+    },
+    "logistica-inventario": {
+      "n": 15,
+      "dueño": "research-director",
+      "apoyo": [
+        "memory-keeper"
+      ],
+      "fuera": [
+        "jarvis-code"
+      ]
+    },
+    "diseno-3d": {
+      "n": 16,
+      "dueño": "motion-vfx-master",
+      "apoyo": [
+        "ai-multimedia-producer"
+      ],
+      "fuera": [
+        "jarvis-code"
+      ]
+    },
+    "desarrollo-software": {
+      "n": 17,
+      "dueño": "jarvis-code",
+      "apoyo": [
+        "research-director"
+      ],
+      "fuera": []
+    },
+    "desarrollo-multimedia": {
+      "n": 18,
+      "dueño": "jarvis-code",
+      "apoyo": [
+        "ai-multimedia-producer"
+      ],
+      "fuera": []
+    },
+    "produccion-multimedia-ia": {
+      "n": 19,
+      "dueño": "ai-multimedia-producer",
+      "apoyo": [
+        "motion-vfx-master",
+        "audio-sound-architect"
+      ],
+      "fuera": []
+    },
+    "clientes": {
+      "n": 20,
+      "dueño": "memory-keeper",
+      "apoyo": [
+        "research-director"
+      ],
+      "fuera": []
+    }
+  },
+  "reservas_jarvis_code": {
+    "dueño": [
+      "desarrollo-software",
+      "desarrollo-multimedia"
+    ],
+    "apoyo_puntual_permitido": [
+      "diseno-grafico-digital (export de piezas por código: SVG, HTML→PNG, tokens)",
+      "seo-posicionamiento (sitemap, schema.org, automatización de despliegue)",
+      "logistica-inventario (scripts de cálculo o integración de sistemas)",
+      "investigacion-analisis (scripts de datos propios)"
+    ],
+    "prohibido": "Que jarvis-code sea el dueño de un encargo de marca, copy, diseño, motion, audio, UX/UI, producción IA, SEO o logística. Si el encargo no es código, su departamento trae otro dueño."
+  },
+  "_runtime": {
+    "creative-director": "creative-agency-director",
+    "_nota": "El nombre del paquete es creative-director; el subagente que se despliega en OpenCode se llama creative-agency-director. En Claude Code, Codex y Antigravity, la skill `creative-audit` cubre el mismo rol."
+  }
+}

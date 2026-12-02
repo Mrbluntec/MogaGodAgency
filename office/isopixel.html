@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MogaGod Agency — Oficina</title>
+<style>
+  html,body { margin:0; height:100%; background:#f7f6f2; color:#1b1f27; overflow:hidden;
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  #c { display:block; }
+  header { position:fixed; left:22px; top:18px; z-index:5; }
+  h1 { font-size:14px; letter-spacing:.16em; text-transform:uppercase; margin:0 0 3px; font-weight:700; }
+  .sub { font-size:11.5px; opacity:.55; }
+  #hud { position:fixed; right:22px; top:22px; z-index:5; width:268px; background:rgba(255,255,255,.78);
+    border:1px solid rgba(220,216,205,.9); border-radius:16px; padding:16px 18px; font-size:12px;
+    box-shadow:0 18px 44px rgba(30,34,42,.10); backdrop-filter:blur(14px) saturate(1.2); }
+  #hud .row { padding:3.5px 0; border-bottom:1px solid rgba(226,222,210,.7); }
+  #hud .row:last-of-type { border-bottom:0; }
+  #hud .row { display:flex; justify-content:space-between; padding:2px 0; }
+  #hud .k { opacity:.5; letter-spacing:.08em; text-transform:uppercase; font-size:9.5px; padding-top:2px; }
+  #live { margin-top:8px; padding-top:8px; border-top:1px solid #eae8e0; }
+  #live .eng { font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:9.5px; }
+  #panel { position:fixed; left:20px; bottom:18px; z-index:5; width:292px; background:#fff;
+    border:1px solid #e4e2da; border-radius:12px; padding:14px; font-size:12px; display:none;
+    box-shadow:0 10px 30px rgba(20,25,30,.09); }
+  #panel h2 { margin:0 0 2px; font-size:14px; }
+  #panel .slug { font-family:ui-monospace,monospace; font-size:10px; opacity:.5; }
+  #panel ul { margin:8px 0 0; padding-left:16px; }
+  footer { position:fixed; right:18px; bottom:14px; font-size:11px; opacity:.5; z-index:5; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="application/json" id="dept-fallback">{"floor": {"width": 30, "depth": 22, "cell": 2}, "center": {"x": 15, "z": 11}, "departments": [{"n": 1, "slug": "branding-identidad", "name": "Branding e Identidad", "short": "Branding", "color": "#a855f7", "x": 5, "z": 4, "agents": ["creative-director", "research-director"]}, {"n": 2, "slug": "investigacion-analisis", "name": "Investigación y Análisis", "short": "Research", "color": "#38bdf8", "x": 11, "z": 4, "agents": ["research-director", "visual-analyst", "audiovisual-analyst", "trend-analyst"]}, {"n": 3, "slug": "redaccion-publicitaria", "name": "Redacción Publicitaria", "short": "Copy", "color": "#f472b6", "x": 17, "z": 4, "agents": ["creative-director", "research-director"]}, {"n": 4, "slug": "diseno-grafico-digital", "name": "Diseño Gráfico y Digital", "short": "Gráfico", "color": "#f59e0b", "x": 23, "z": 4, "agents": ["creative-director", "visual-analyst"]}, {"n": 5, "slug": "ilustracion-arte-digital", "name": "Ilustración y Arte Digital", "short": "Ilustración", "color": "#fb7185", "x": 5, "z": 8, "agents": ["creative-director"]}, {"n": 6, "slug": "fotografia-producto", "name": "Fotografía de Producto", "short": "Foto", "color": "#22d3ee", "x": 11, "z": 8, "agents": ["creative-director", "visual-analyst"]}, {"n": 7, "slug": "diseno-producto-ux-ui", "name": "Diseño de Producto (UX/UI)", "short": "UX/UI", "color": "#818cf8", "x": 23, "z": 8, "agents": ["luxury-web-architect"]}, {"n": 8, "slug": "animacion-motion", "name": "Animación y Motion", "short": "Motion", "color": "#c084fc", "x": 5, "z": 12, "agents": ["motion-vfx-master"]}, {"n": 9, "slug": "diseno-editorial", "name": "Diseño Editorial", "short": "Editorial", "color": "#d97706", "x": 11, "z": 12, "agents": ["creative-director"]}, {"n": 10, "slug": "produccion-audiovisual", "name": "Producción Audiovisual", "short": "Audiovisual", "color": "#34d399", "x": 19, "z": 12, "agents": ["motion-vfx-master", "audiovisual-analyst"]}, {"n": 11, "slug": "produccion-audio-musica", "name": "Producción de Audio", "short": "Audio", "color": "#2dd4bf", "x": 25, "z": 12, "agents": ["audio-sound-architect"]}, {"n": 12, "slug": "redes-sociales", "name": "Redes Sociales", "short": "Redes", "color": "#60a5fa", "x": 5, "z": 16, "agents": ["creative-director", "trend-analyst"]}, {"n": 13, "slug": "marketing-digital", "name": "Marketing Digital", "short": "Marketing", "color": "#fbbf24", "x": 11, "z": 16, "agents": ["creative-director", "research-director"]}, {"n": 14, "slug": "seo-posicionamiento", "name": "SEO y Posicionamiento", "short": "SEO", "color": "#4ade80", "x": 17, "z": 16, "agents": ["jarvis-code", "research-director"]}, {"n": 15, "slug": "logistica-inventario", "name": "Logística e Inventario", "short": "Logística", "color": "#94a3b8", "x": 23, "z": 16, "agents": ["research-director"]}, {"n": 16, "slug": "diseno-3d", "name": "Diseño 3D", "short": "3D", "color": "#a78bfa", "x": 5, "z": 19, "agents": ["motion-vfx-master"]}, {"n": 17, "slug": "desarrollo-software", "name": "Desarrollo de Software", "short": "Dev", "color": "#64748b", "x": 11, "z": 19, "agents": ["jarvis-code"]}, {"n": 18, "slug": "desarrollo-multimedia", "name": "Desarrollo Multimedia", "short": "Conectores", "color": "#e879f9", "x": 18, "z": 19, "agents": ["jarvis-code"]}, {"n": 19, "slug": "produccion-multimedia-ia", "name": "Producción Multimedia IA", "short": "Prod. IA", "color": "#d946ef", "x": 24, "z": 19, "agents": ["ai-multimedia-producer"], "live": true}, {"n": 20, "slug": "clientes", "name": "Clientes", "short": "Clientes", "color": "#0ea5e9", "x": 17, "z": 19, "agents": ["memory-keeper"]}]}</script>
+<header>
+  <h1>MogaGod Agency</h1>
+  <div class="sub"><span id="s-depts">—</span> departamentos · <span id="s-agents">—</span> agentes · Moga al centro</div>
+</header>
+<div id="hud">
+  <div class="row"><span class="k">Departamentos</span><span id="h-depts">—</span></div>
+  <div class="row"><span class="k">Salas activas</span><span id="h-live">0</span></div>
+  <div class="row"><span class="k">En la oficina</span><span id="h-agents">—</span></div>
+  <div id="live">
+    <div class="eng" id="l-eng">sin generación activa</div>
+    <div id="l-text" style="opacity:.65;margin-top:3px">—</div>
+  </div>
+</div>
+<div id="panel">
+  <h2 id="p-name"></h2>
+  <div class="slug" id="p-slug"></div>
+  <ul id="p-agents"></ul>
+  <div id="p-last" style="margin-top:8px;font-size:11px;opacity:.65"></div>
+</div>
+<footer>clic en una sala · arrastrar · rueda · sprites <a href="https://github.com/pixel-agents-hq/pixel-agents" target="_blank" rel="noopener">Pixel Agents</a> (MIT)</footer>
+
+<script>
+/* ═════════════════════════════ utilidades isométricas ═════════════════════════════ */
+const ISO = { cos: Math.cos(Math.PI / 6), sin: 0.5 };
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+
+const iso = (x, z, y = 0) => [ox + (x - z) * ISO.cos * scale, oy + (x + z) * ISO.sin * scale - y * scale];
+const shade = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.max(0, Math.min(255, (n >> 16) + a));
+  const g = Math.max(0, Math.min(255, ((n >> 8) & 255) + a));
+  const b = Math.max(0, Math.min(255, (n & 255) + a));
+  return `rgb(${r},${g},${b})`;
+};
+const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+function poly(pts, fill, stroke, lw = 1) {
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+function box(x, z, w, d, h, top, side, y0 = 0) {
+  const A = iso(x - w / 2, z - d / 2, y0), B = iso(x + w / 2, z - d / 2, y0);
+  const C = iso(x + w / 2, z + d / 2, y0), D = iso(x - w / 2, z + d / 2, y0);
+  const At = iso(x - w / 2, z - d / 2, y0 + h), Bt = iso(x + w / 2, z - d / 2, y0 + h);
+  const Ct = iso(x + w / 2, z + d / 2, y0 + h), Dt = iso(x - w / 2, z + d / 2, y0 + h);
+  poly([D, C, Ct, Dt], shade(side, -10), null);
+  poly([B, C, Ct, Bt], shade(side, -24), null);
+  poly([At, Bt, Ct, Dt], top, null);
+}
+
+/* ═════════════════════════════ assets ═════════════════════════════════ */
+const BASE = "./assets/pixel/";
+const P = {
+  deskFront: "furniture/DESK/DESK_FRONT.png",
+  deskSide: "furniture/DESK/DESK_SIDE.png",
+  pc: ["furniture/PC/PC_FRONT_ON_1.png", "furniture/PC/PC_FRONT_ON_2.png", "furniture/PC/PC_FRONT_ON_3.png"],
+  chair: "furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_FRONT.png",
+  chairBack: "furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_BACK.png",
+  plant: "furniture/LARGE_PLANT/LARGE_PLANT.png",
+  plantSmall: "furniture/PLANT/PLANT.png",
+  cactus: "furniture/CACTUS/CACTUS.png",
+  shelf: "furniture/BOOKSHELF/BOOKSHELF.png",
+  shelfDouble: "furniture/DOUBLE_BOOKSHELF/DOUBLE_BOOKSHELF.png",
+  whiteboard: "furniture/WHITEBOARD/WHITEBOARD.png",
+  painting: "furniture/SMALL_PAINTING/SMALL_PAINTING.png",
+  painting2: "furniture/LARGE_PAINTING/LARGE_PAINTING.png",
+  clock: "furniture/CLOCK/CLOCK.png",
+  bin: "furniture/BIN/BIN.png",
+  sofa: "furniture/SOFA/SOFA_FRONT.png",
+  bench: "furniture/CUSHIONED_BENCH/CUSHIONED_BENCH.png",
+  coffeeTable: "furniture/COFFEE_TABLE/COFFEE_TABLE.png",
+  coffee: "furniture/COFFEE/COFFEE.png",
+  table: "furniture/BOARDROOM_TABLE/BOARDROOM_TABLE.png",
+  pool: "furniture/POOL_TABLE/POOL_TABLE.png",
+  arcade: "furniture/ARCADE_MACHINE/ARCADE_MACHINE.png",
+  smallTable: "furniture/SMALL_TABLE/SMALL_TABLE_FRONT.png",
+  rug: "carpets/carpet_1.png",
+  rug2: "carpets/carpet_2.png",
+};
+const img = {};
+let ready = 0, total = 0;
+function load(path) {
+  total++;
+  return new Promise((res) => {
+    const i = new Image();
+    i.onload = () => { ready++; res(); };
+    i.onerror = () => { ready++; res(); };
+    i.src = BASE + path;
+    img[path] = i;
+  });
+}
+const CHARS = 82, charImg = [];   // respaldo Pixel Agents (16×32)
+
+/* ── personajes animados de Claude Office (98×200, 4 direcciones, 4 fotogramas) ── */
+const AO_ROLES = ["dev-1", "dev-2", "Frontend-dev-1", "employee-1", "employee-2",
+  "employee-3", "explore-1", "security-audit-1", "Me-1", "Claude-1"];
+const AO_DIRS = ["front-left", "front-right", "rear-left", "rear-right"];
+const aoImg = {};
+function loadAO() {
+  const jobs = [];
+  for (const r of AO_ROLES) for (const d of AO_DIRS) {
+    for (const fr of ["-walk1", "-walk2", "-walk3", "-walk4"]) {
+      const k = `${r}-${d}${fr}`;
+      jobs.push(new Promise((res) => {
+        const i = new Image();
+        i.onload = () => { aoImg[k] = i; res(); };
+        i.onerror = () => res();
+        i.src = `./assets/agents-office/characters/${k}.webp`;
+      }));
+    }
+  }
+  return Promise.all(jobs);
+}
+/* ── props y decoración de Claude Office (recortados) ── */
+let aoProp = {};
+function loadAOProps() {
+  return fetch("./assets/agents-office/manifest.json")
+    .then((r) => r.json())
+    .then((m) => { aoProp = m; })
+    .catch(() => {});
+}
+/** Prop con anchura en metros, base en el suelo. */
+function sprProp(key, x, z, wWorld) {
+  const im = aoPropImg[key];
+  if (!im || !im.width) return false;
+  const w = wWorld * scale;
+  const h = w * (im.height / im.width);
+  const [px, py] = iso(x, z, 0);
+  ctx.drawImage(im, px - w / 2, py - h + 1, w, h);
+  return true;
+}
+const aoPropImg = {};
+function loadAOPropImages() {
+  const jobs = Object.keys(aoProp).map((key) => new Promise((res) => {
+    const i = new Image();
+    i.onload = () => { aoPropImg[key] = i; res(); };
+    i.onerror = res;
+    i.src = "./assets/agents-office/" + key;
+  }));
+  return Promise.all(jobs);
+}
+
+/** Dirección según el vector de movimiento (diagonales del isométrico). */
+function aoDir(dx, dz) {
+  if (Math.abs(dx) < 0.01 && Math.abs(dz) < 0.01) return "front-left";
+  if (dz >= 0) return dx >= 0 ? "front-right" : "front-left";
+  return dx >= 0 ? "rear-right" : "rear-left";
+}
+
+/* ── set isométrico propio (generado por office/tools/gen-isosprites.py) ── */
+const PALMUG = ["#b4553f", "#3f6fb4", "#5aa05a", "#b48c3f"];
+const ISO_OBJ = ["desk", "chair", "pc", "shelf", "plant", "sofa", "whiteboard"];
+const ISO_DIR = ["se", "sw", "nw", "ne"];
+const isoImg = {};
+let isoW = {};   // anchura real en metros por objeto (de assets/iso/manifest.json)
+for (const o of ISO_OBJ) for (const d of ISO_DIR) isoImg[`${o}_${d}`] = null;
+function loadIso() {
+  const jobs = [];
+  for (const o of ISO_OBJ) for (const d of ISO_DIR) {
+    jobs.push(new Promise((res) => {
+      const i = new Image();
+      i.onload = () => { isoImg[`${o}_${d}`] = i; res(); };
+      i.onerror = () => res();
+      i.src = `./assets/iso/${o}_${d}.png`;
+    }));
+  }
+  jobs.push(fetch("./assets/iso/manifest.json").then(r => r.json()).then(m => { isoW = m; }).catch(() => {}));
+  return Promise.all(jobs);
+}
+function softShadow(x, z, w, h, alpha = 0.22) {
+  const [px, py] = iso(x, z, 0.01);
+  ctx.fillStyle = `rgba(28,32,40,${alpha})`;
+  ctx.beginPath();
+  ctx.ellipse(px, py, (w * scale) / 2, Math.max(2, (h * scale) / 3), 0, 0, 7);
+  ctx.fill();
+}
+
+/** Dibuja un sprite ya recortado: ancho = wWorld metros, alto por proporción, base en el suelo. */
+function isoSpr(obj, dir, x, z, wWorld) {
+  const im = isoImg[`${obj}_${dir}`];
+  if (!im || !im.width) return;
+  const w = (isoW[obj] || wWorld) * scale;   // anchura real del manifiesto
+  softShadow(x, z, (isoW[obj] || wWorld) * 0.8, 0.2, 0.18);
+  const h = w * (im.height / im.width);
+  const [px, py] = iso(x, z, 0);
+  ctx.drawImage(im, px - w / 2, py - h + 1, w, h);
+}
+function dirFor(r) {
+  if (r.tz === 0) return "se";
+  if (r.tz >= D - ROW_D - 0.1) return "ne";
+  if (r.tx === 0) return "sw";
+  return "nw";
+}
+
+function spr(path, x, z, w, h, lift = 0, alpha = 1) {
+  const im = img[path];
+  if (!im || !im.width) return;
+  const [px, py] = iso(x, z, lift);
+  if (alpha < 1) ctx.globalAlpha = alpha;
+  ctx.drawImage(im, px - (w * scale) / 2, py - h * scale, w * scale, h * scale);
+  if (alpha < 1) ctx.globalAlpha = 1;
+}
+function sprChar(i, x, z, frame = 0, h = 1.7) {
+  const im = charImg[i];
+  if (!im || !im.width) return;
+  const [px, py] = iso(x, z, 0);
+  const w = h * 0.5, hh = h * scale;
+  ctx.drawImage(im, frame * 16, 0, 16, 32, px - (w * scale) / 2, py - hh, w * scale, hh);
+}
+/** Personaje animado de Claude Office: rol + dirección + fotograma. */
+function sprAO(role, dir, walk, x, z, h = 1.85) {
+  // No hay fotogramas de reposo en webp: walk1 hace de pose quieta.
+  let im = aoImg[`${role}-${dir}${walk ? "-walk" + walk : "-walk1"}`];
+  if (!im || !im.width) im = aoImg[`${role}-${dir}-walk1`];
+  if (!im || !im.width) im = aoImg[`${role}-front-left-walk1`];
+  if (!im || !im.width) return false;
+  const [px, py] = iso(x, z, 0);
+  const hh = h * scale;
+  const w = hh * (im.width / im.height);
+  ctx.drawImage(im, px - w / 2, py - hh, w, hh);
+  return true;
+}
+
+/* ═════════════════════════════ planta y estado ═════════════════════════════ */
+const COL_W = 6.2, ROW_D = 5.2, W = COL_W * 5, D = ROW_D * 7;
+const HALL = { x: COL_W, y: ROW_D, w: W - COL_W * 2, d: D - ROW_D * 2 };
+const CENTER = { x: W / 2, z: D / 2 };
+
+let data = null, rooms = [], agents = [], scale = 18, ox = 0, oy = 0;
+let drag = null, hover = null, selected = null, t0 = performance.now();
+let activity = {}, lastLog = {}, live = { engine: "idle", text: "" };
+
+/* puntos de ocio en el hall */
+const LEISURE = [
+  { x: CENTER.x - 6.0, z: CENTER.z + 6.5, kind: "coffee" },
+  { x: CENTER.x - 3.0, z: CENTER.z + 8.2, kind: "sofa" },
+  { x: CENTER.x + 5.4, z: CENTER.z + 6.8, kind: "arcade" },
+  { x: CENTER.x + 4.4, z: CENTER.z - 6.2, kind: "pool" },
+  { x: CENTER.x - 5.6, z: CENTER.z - 6.6, kind: "plant" },
+];
+
+function buildRooms(deps) {
+  const out = [];
+  const put = (d, tx, tz) => { if (d) out.push({ ...d, tx, tz, x: tx + COL_W / 2, z: tz + ROW_D / 2 }); };
+  for (let i = 0; i < 5; i++) put(deps[i], i * COL_W, 0);
+  for (let i = 0; i < 5; i++) put(deps[5 + i], i * COL_W, D - ROW_D);
+  for (let i = 0; i < 5; i++) put(deps[10 + i], 0, ROW_D + i * ROW_D);
+  for (let i = 0; i < 5; i++) put(deps[15 + i], W - COL_W, ROW_D + i * ROW_D);
+  return out;
+}
+
+function buildAgents() {
+  agents = [];
+  rooms.forEach((r, ri) => {
+    const n = Math.min(2, r.agents.length);
+    for (let i = 0; i < n; i++) {
+      const hx = r.x - 0.55 + i * 1.1;
+      const hz = r.z - 1.05;
+      agents.push({
+        room: r.slug, roomIndex: ri, sprite: (ri * 5 + i * 3) % CHARS,
+        role: AO_ROLES[(ri + i) % AO_ROLES.length],
+        hx, hz, x: hx, z: hz, state: "sit", tx: hx, tz: hz, wait: 2 + Math.random() * 6,
+        dir: "front-left", walk: 0,
+      });
+    }
+  });
+}
+
+/* ═════════════════════════════ navegación (A* sobre capa caminable) ═════════════════════════════════ */
+const CELL = 1;
+const inRect = (x, z, r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1;
+
+function roomRectOf(r) {
+  return { x0: r.x - COL_W / 2 + 0.35, x1: r.x + COL_W / 2 - 0.35, z0: r.z - ROW_D / 2 + 0.35, z1: r.z + ROW_D / 2 - 0.35 };
+}
+function walkable(x, z) {
+  if (x < 0.5 || z < 0.5 || x > W - 0.5 || z > D - 0.5) return false;
+  if (inRect(x, z, { x0: HALL.x, x1: W - HALL.x, z0: HALL.y, z1: D - HALL.y })) return true;
+  for (const r of rooms) if (inRect(x, z, roomRectOf(r))) return true;
+  return false;
+}
+const key = (x, z) => `${x},${z}`;
+
+/** A* 4-vecinos, coste 1, heurística Manhattan. Devuelve lista de puntos de mundo. */
+function astar(sx, sz, tx, tz) {
+  const s = [Math.round(sx / CELL), Math.round(sz / CELL)];
+  const t = [Math.round(tx / CELL), Math.round(tz / CELL)];
+  if (!walkable(t[0] * CELL, t[1] * CELL)) return null;
+  const open = [{ x: s[0], z: s[1], g: 0, f: 0, p: null }];
+  const seen = new Map([[key(s[0], s[1]), 0]]);
+  let guard = 0;
+  while (open.length && guard++ < 6000) {
+    open.sort((a, b) => a.f - b.f);
+    const cur = open.shift();
+    if (cur.x === t[0] && cur.z === t[1]) {
+      const path = [];
+      for (let n = cur; n; n = n.p) path.push({ x: n.x * CELL, z: n.z * CELL });
+      return path.reverse();
+    }
+    for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = cur.x + dx, nz = cur.z + dz;
+      if (!walkable(nx * CELL, nz * CELL)) continue;
+      const g = cur.g + 1;
+      const k = key(nx, nz);
+      if (seen.has(k) && seen.get(k) <= g) continue;
+      seen.set(k, g);
+      open.push({ x: nx, z: nz, g, f: g + Math.abs(nx - t[0]) + Math.abs(nz - t[1]), p: cur });
+    }
+  }
+  return null;
+}
+/** Quita puntos colineales para que no zigzagueen. */
+function smooth(path) {
+  if (!path || path.length < 3) return path;
+  const out = [path[0]];
+  for (let i = 1; i < path.length - 1; i++) {
+    const a = out[out.length - 1], b = path[i], c = path[i + 1];
+    const cross = (b.x - a.x) * (c.z - a.z) - (b.z - a.z) * (c.x - a.x);
+    if (Math.abs(cross) > 0.001) out.push(b);
+  }
+  out.push(path[path.length - 1]);
+  return out;
+}
+
+/* ═════════════════════════════ dibujo ═════════════════════════════════ */
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + "px"; canvas.style.height = innerHeight + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  fit();
+}
+function fit() {
+  const s = Math.min(innerWidth / ((W + D) * ISO.cos), (innerHeight - 20) / ((W + D) * ISO.sin + 8)) * 0.95;
+  scale = s;
+  ox = innerWidth / 2 + 10;
+  oy = innerHeight / 2 - (W + D) * ISO.sin * s * 0.06;
+}
+
+function glassSeg(x1, z1, x2, z2, h = 1.55) {
+  const A = iso(x1, z1, 0), B = iso(x2, z2, 0), At = iso(x1, z1, h), Bt = iso(x2, z2, h);
+  ctx.globalAlpha = 0.26; poly([A, B, Bt, At], "#d7ebf1", null); ctx.globalAlpha = 1;
+  ctx.strokeStyle = "#5f6a78"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(At[0], At[1]); ctx.lineTo(Bt[0], Bt[1]); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+}
+/** Mampara con hueco de puerta centrado (o desplazado) en el lado que mira al hall. */
+function glassDoor(x1, z1, x2, z2, door = false) {
+  if (!door) return glassSeg(x1, z1, x2, z2);
+  const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
+  const gx = (x2 - x1) * 0.16, gz = (z2 - z1) * 0.16;
+  glassSeg(x1, z1, mx - gx, mz - gz);
+  glassSeg(mx + gx, mz + gz, x2, z2);
+}
+function dots(from, to, color, t, active) {
+  // Puntos en el suelo (sin líneas): solo existen cuando hay trabajo en curso
+  if (!active) return;
+  const steps = 12;
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const u = i / steps;
+    // L-path: primero horizontal, luego vertical
+    let x, z;
+    if (u < 0.5) {
+      const uu = u * 2;
+      x = from.x + (to.x - from.x) * uu;
+      z = from.z;
+    } else {
+      const uu = (u - 0.5) * 2;
+      x = to.x;
+      z = from.z + (to.z - from.z) * uu;
+    }
+    pts.push({ x, z, u });
+  }
+  for (const p of pts) {
+    const [px, py] = iso(p.x, p.z, 0);
+    // brillo que crece hacia el departamento
+    const glow = 0.3 + 0.7 * p.u;
+    const radius = 2.5 + 1.5 * p.u;
+    // halo
+    const g = ctx.createRadialGradient(px, py, 0, px, py, radius * scale);
+    g.addColorStop(0, hexA(color, glow * 0.6));
+    g.addColorStop(1, hexA(color, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(px, py, radius * scale, 0, 7); ctx.fill();
+    // punto central
+    ctx.fillStyle = hexA(color, glow);
+    ctx.beginPath(); ctx.arc(px, py, Math.max(1.2, 1.8 * scale * (0.5 + 0.5 * p.u)), 0, 7); ctx.fill();
+  }
+  // punto final más brillante en el cubículo
+  const [fx, fy] = iso(to.x, to.z, 0);
+  const pulse = 0.6 + 0.4 * Math.sin(t / 200);
+  const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, 12 * scale);
+  g.addColorStop(0, hexA(color, pulse * 0.9));
+  g.addColorStop(1, hexA(color, 0));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(fx, fy, 12 * scale, 0, 7); ctx.fill();
+}
+
+function updateAgents(dt) {
+  for (const a of agents) {
+    const working = ["working", "blocked"].includes(activity[a.room]?.state);
+    if (working) {
+      a.state = "sit"; a.x = a.hx; a.z = a.hz; a.wait = 1; continue;
+    }
+    if (a.state === "sit") {
+      a.wait -= dt;
+      if (a.wait <= 0) {
+        const spot = LEISURE[Math.floor(Math.random() * LEISURE.length)];
+        a.tx = spot.x + (Math.random() - 0.5) * 1.2;
+        a.tz = spot.z + (Math.random() - 0.5) * 1.2;
+        a.path = null; a.pi = 0;
+        a.state = "walk";
+      }
+    } else if (a.state === "walk") {
+      if (!a.path || a.pi >= a.path.length) {
+        const raw = astar(a.x, a.z, a.tx, a.tz);
+        a.path = raw ? smooth(raw) : null;
+        a.pi = 1;
+        if (!a.path) { a.state = "idle"; a.wait = 2; continue; }
+      }
+      const wp = a.path[a.pi];
+      const dx = wp.x - a.x, dz = wp.z - a.z;
+      const d = Math.hypot(dx, dz);
+      const sp = 1.7 * dt;
+      if (d < sp) { a.x = wp.x; a.z = wp.z; a.pi++; }
+      else { a.x += (dx / d) * sp; a.z += (dz / d) * sp; a.dir = aoDir(dx, dz); }
+      if (a.pi >= a.path.length) { a.state = "idle"; a.wait = 2 + Math.random() * 5; a.path = null; }
+    } else if (a.state === "idle") {
+      a.wait -= dt;
+      if (a.wait <= 0) {
+        // mitad vuelven al escritorio, mitad eligen otro sitio
+        if (Math.random() < 0.55) { a.tx = a.hx; a.tz = a.hz; }
+        else { const s2 = LEISURE[Math.floor(Math.random() * LEISURE.length)]; a.tx = s2.x; a.tz = s2.z; }
+        a.path = null; a.pi = 0;
+        a.state = "walk";
+      }
+    }
+  }
+}
+
+let lastT = 0;
+function draw(now) {
+  requestAnimationFrame(draw);
+  const dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
+  lastT = now;
+  if (!data || ready < total) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.font = "600 13px ui-sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#6b7280";
+    ctx.fillText(`cargando ${ready}/${total}…`, innerWidth / 2, innerHeight / 2);
+    return;
+  }
+  updateAgents(dt);
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+  // fondo: degradado cálido con viñeta, en vez de un plano
+  const bg = ctx.createRadialGradient(innerWidth * 0.5, innerHeight * 0.42, 40, innerWidth * 0.5, innerHeight * 0.5, Math.max(innerWidth, innerHeight) * 0.78);
+  bg.addColorStop(0, "#fbfaf7");
+  bg.addColorStop(0.55, "#f3f1ea");
+  bg.addColorStop(1, "#e6e2d6");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, innerWidth, innerHeight);
+
+  // losa + zócalo con canto y sombra
+  const base = iso(W / 2, D / 2, -0.9);
+  const gsh = ctx.createRadialGradient(base[0], base[1], 10, base[0], base[1], Math.max(W, D) * scale * 0.62);
+  gsh.addColorStop(0, "rgba(40,44,52,.20)");
+  gsh.addColorStop(1, "rgba(40,44,52,0)");
+  ctx.fillStyle = gsh;
+  ctx.beginPath(); ctx.ellipse(base[0], base[1] + 14, W * scale * 0.55, D * scale * 0.30, 0, 0, 7); ctx.fill();
+  poly([iso(0, 0), iso(W, 0), iso(W, D), iso(0, D)], "#efece3", null);
+  poly([iso(0, 0), iso(W, 0), iso(W, 0, -1.15), iso(0, 0, -1.15)], "#d8d1c0", null);
+  poly([iso(0, 0), iso(0, D), iso(0, D, -1.15), iso(0, 0, -1.15)], "#cfc8b6", null);
+  poly([iso(0, 0), iso(W, 0), iso(W, D), iso(0, D)], null, "rgba(120,112,96,.35)", 1);
+
+  // paredes traseras con ventanas
+  const wh = 3.0;
+  poly([iso(0, 0), iso(W, 0), iso(W, 0, wh), iso(0, 0, wh)], "#f6f3ec", null);
+  poly([iso(0, 0), iso(0, D), iso(0, D, wh), iso(0, 0, wh)], "#efebe2", null);
+  // zócalo interior y línea de encuentro con el suelo
+  poly([iso(0, 0), iso(W, 0), iso(W, 0, 0.32), iso(0, 0, 0.32)], "#e6e0d2", null);
+  poly([iso(0, 0), iso(0, D), iso(0, D, 0.32), iso(0, 0, 0.32)], "#e0dacb", null);
+  ctx.strokeStyle = "rgba(120,112,96,.25)"; ctx.lineWidth = 1;
+  ctx.beginPath();
+  let a0 = iso(0, 0), a1 = iso(W, 0), a2 = iso(0, D);
+  ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a2[0], a2[1]); ctx.stroke();
+  for (let i = 0; i < 5; i++) {
+    const x = i * COL_W + 1.6;
+    poly([iso(x, 0, 1.4), iso(x + 2.4, 0, 1.4), iso(x + 2.4, 0, 2.4), iso(x, 0, 2.4)], "rgba(186,222,238,.8)", "#dcd8cb", 0.8);
+  }
+
+  // suelos
+  for (const r of rooms) {
+    const x0 = r.x - COL_W / 2 + 0.15, x1 = r.x + COL_W / 2 - 0.15;
+    const z0 = r.z - ROW_D / 2 + 0.15, z1 = r.z + ROW_D / 2 - 0.15;
+    poly([iso(x0, z0), iso(x1, z0), iso(x1, z1), iso(x0, z1)], "#e9dcc3", null);
+    for (let k = 1; k < 4; k++) {
+      const zz = z0 + ((z1 - z0) / 4) * k;
+      const a = iso(x0, zz), b = iso(x1, zz);
+      ctx.strokeStyle = "rgba(150,125,95,.22)"; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+  }
+  poly([iso(HALL.x, HALL.y), iso(W - HALL.x, HALL.y), iso(W - HALL.x, D - HALL.y), iso(HALL.x, D - HALL.y)], "#f6f2e7", null);
+
+  // conductos
+  for (const r of rooms) {
+    const tx = Math.max(r.x - COL_W / 2, Math.min(CENTER.x, r.x + COL_W / 2));
+    const tz = Math.max(r.z - ROW_D / 2, Math.min(CENTER.z, r.z + ROW_D / 2));
+    dots(CENTER, { x: tx, z: tz }, r.color, now, ["working", "blocked"].includes(activity[r.slug]?.state));
+  }
+
+  // ── capa de objetos ordenada por profundidad ──
+  const items = [];
+  const add = (d, fn) => items.push({ d, fn });
+
+  // centro: plataforma, mesa, holograma
+  add(CENTER.x + CENTER.z - 3, () => {
+    box(CENTER.x, CENTER.z, 11, 8.5, 0.1, "#efeade", "#ddd6c4");
+    // anillos concéntricos en el suelo
+    for (const rad of [1.6, 2.5, 3.4]) {
+      const [rx, ry] = iso(CENTER.x, CENTER.z, 0.11);
+      ctx.strokeStyle = "rgba(120,180,200,.30)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(rx, ry, rad * scale * 0.9, rad * scale * 0.45, 0, 0, 7); ctx.stroke();
+    }
+    isoSpr("desk", "se", CENTER.x, CENTER.z + 1.0, 3.4);
+    for (const [dx, dz] of [[-1.6, 0.3], [1.6, 0.3], [-1.6, 1.7], [1.6, 1.7]]) {
+      isoSpr("chair", "se", CENTER.x + dx, CENTER.z + dz, 1.0);
+    }
+  });
+  add(CENTER.x + CENTER.z, () => {
+    const [hx2, hy2] = iso(CENTER.x, CENTER.z - 1.6, 1.2);
+    const g = ctx.createRadialGradient(hx2, hy2, 0, hx2, hy2, 44);
+    g.addColorStop(0, "rgba(120,228,244,.55)"); g.addColorStop(1, "rgba(120,228,244,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx2, hy2, 44, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(170,245,252,.95)";
+    ctx.beginPath(); ctx.arc(hx2, hy2, 8 + Math.sin(now / 420) * 1.2, 0, 7); ctx.fill();
+    ctx.font = "700 9px ui-sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#2a6d78";
+    ctx.fillText("MOGA", hx2, hy2 + 26);
+  });
+
+  // ocio en el hall
+  for (const L of LEISURE) {
+    add(L.x + L.z, () => {
+      if (L.kind === "coffee") {
+        isoSpr("desk", "se", L.x, L.z, 1.8);
+        sprProp("appliances/coffee-on.png", L.x - 1.1, L.z + 0.2, 0.8);
+        sprProp("furniture/filling-closed.png", L.x + 1.9, L.z + 0.3, 0.7);
+      }
+      if (L.kind === "sofa") { isoSpr("sofa", "se", L.x, L.z, 2.4); }
+      if (L.kind === "arcade") { isoSpr("shelf", "se", L.x, L.z, 1.2); }
+      if (L.kind === "pool") { isoSpr("desk", "se", L.x, L.z, 3.0); }
+      if (L.kind === "plant") { isoSpr("plant", "se", L.x, L.z, 0.9); isoSpr("chair", "se", L.x + 1.2, L.z, 0.9); }
+    });
+  }
+
+  // salas: despachos
+  for (const r of rooms) {
+    const x0 = r.x - COL_W / 2 + 0.3, x1 = r.x + COL_W / 2 - 0.3;
+    const z0 = r.z - ROW_D / 2 + 0.3, z1 = r.z + ROW_D / 2 - 0.3;
+
+    // escritorio + PC + silla + agentes
+    const dir = dirFor(r);
+    const activeRoom = activity[r.slug]?.state === "working";
+    add(r.z + 0.5, () => {
+      if (activeRoom) {
+        const [gx, gy] = iso(r.x + 0.78, r.z + 0.31, 1.05);
+        const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, 14);
+        g.addColorStop(0, "rgba(120,190,255,.35)"); g.addColorStop(1, "rgba(120,190,255,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(gx, gy, 14, 0, 7); ctx.fill();
+      }
+    });
+    add(r.x + r.z + 1.0, () => {   // profundidad = casilla frontal del escritorio
+      isoSpr("desk", dir, r.x, r.z + 0.35, 2.8);
+      isoSpr("chair", dir, r.x - 0.6, r.z - 0.35, 0.9);
+      isoSpr("chair", dir, r.x + 0.6, r.z - 0.35, 0.9);
+    });
+
+    // decoración fija por oficio
+    add(z0, () => {
+      if ([1, 2, 3, 7, 14, 17].includes(r.n)) isoSpr("whiteboard", dir, r.x, z0 + 0.25, 1.7);
+      if ([1, 2, 9].includes(r.n)) isoSpr("shelf", dir, x0 + 1.0, z0 + 0.45, 1.3);
+      // pizarra real de Claude Office
+      if ([1, 2, 3, 7, 14, 17].includes(r.n)) sprProp("decoration/white-board.png", r.x, z0 + 0.1, 1.8);
+      if ([4, 5, 6].includes(r.n)) spr(P.painting2, r.x, z0 + 0.1, 1.3, 1.0);
+      if ([8, 10, 11].includes(r.n)) spr(P.clock, r.x + 1.9, z0 + 0.15, 0.7, 0.7);
+    });
+    add(z1 + 1, () => {
+      isoSpr("plant", dir, x1 - 0.6, z1 - 0.5, 0.8);
+      if (r.n % 2 === 0) isoSpr("plant", dir, x0 + 0.55, z1 - 0.45, 0.65);
+      // planta monstera real + props de escritorio
+      if (r.n % 3 === 0) sprProp("decoration/monstera-plant.png", x0 + 0.5, z0 + 0.5, 0.9);
+      if (r.n % 4 === 1) sprProp("office/props/jello-stapler.png", r.x + 0.75, r.z + 0.55, 0.22);
+      if (r.n % 5 === 2) sprProp("decoration/printer-working.png", x1 - 0.4, z1 - 1.35, 0.6);
+      if (r.n % 3 === 0) isoSpr("pc", dir, x1 - 0.45, z1 - 1.4, 0.4);
+      if ([15, 17, 18].includes(r.n)) {
+        // rack con cuerpo, rejillas y LEDs
+        box(x0 + 0.7, z1 - 0.9, 0.9, 0.8, 1.7, "#2b303a", "#1b1f27");
+        const [rx2, ry2] = iso(x0 + 0.7, z1 - 1.3, 0.2);
+        for (let k = 0; k < 6; k++) {
+          ctx.fillStyle = "rgba(255,255,255,.07)";
+          ctx.fillRect(rx2 - 4, ry2 - 2 + k * 5, 9, 2);
+          ctx.fillStyle = k % 2 ? "#4ade80" : "#60a5fa";
+          ctx.fillRect(rx2 + 2, ry2 - 1 + k * 5, 1.5, 1.5);
+        }
+      }
+      if ([10, 11].includes(r.n)) { spr(P.coffee, x0 + 0.5, z0 + 1.1, 0.6, 0.6); }
+      // mug sobre el escritorio y papelera
+      const [mx, my] = iso(r.x + 0.3, r.z + 0.5, 0.75);
+      ctx.fillStyle = PALMUG[(r.n + 2) % 4];
+      ctx.beginPath(); ctx.roundRect(mx - 2, my - 5, 4, 5, 1); ctx.fill();
+      ctx.fillStyle = "rgba(20,24,30,.25)";
+      ctx.beginPath(); ctx.ellipse(mx, my + 0.5, 2.4, 1, 0, 0, 7); ctx.fill();
+      isoSpr("pc", dir, x1 - 0.35, z1 - 1.35, 0.3);
+      // cuadro en la pared trasera de la sala
+      const [wx, wy] = iso(r.x, z0 + 0.06, 1.6);
+      ctx.fillStyle = hexA(r.color, 0.85);
+      ctx.beginPath(); ctx.roundRect(wx - 5, wy - 5, 10, 7, 1.5); ctx.fill();
+      ctx.strokeStyle = "#8a7c66"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(wx - 5, wy - 5, 10, 7, 1.5); ctx.stroke();
+    });
+
+    // mobiliario del propio agente se dibuja con el global
+  }
+
+  // agentes (global, ordenados con el resto)
+  for (const a of agents) {
+    add(a.x + a.z, () => {
+      const moving = a.state === "walk";
+      const okAO = sprAO(a.role, a.dir, moving ? 1 + (Math.floor(now / 130) % 4) : 0, a.x, a.z, 1.9);
+      if (!okAO) sprChar(a.sprite, a.x, a.z, moving ? 1 + (Math.floor(now / 120) % 6) : 0, 1.7);
+    });
+  }
+
+  items.sort((p, q) => p.d - q.d).forEach((it) => it.fn());
+
+  // cristal encima del contenido
+  for (const r of rooms) {
+    const x0 = r.x - COL_W / 2 + 0.15, x1 = r.x + COL_W / 2 - 0.15;
+    const z0 = r.z - ROW_D / 2 + 0.15, z1 = r.z + ROW_D / 2 - 0.15;
+    const facesTop = Math.abs(z0 - HALL.y) < 0.6;      // sala arriba del hall
+    const facesBottom = Math.abs(z1 - (D - HALL.y)) < 0.6;
+    const facesLeft = Math.abs(x1 - HALL.x) < 0.6;
+    const facesRight = Math.abs(x0 - (W - HALL.x)) < 0.6;
+    glassDoor(x0, z0, x1, z0, facesBottom);
+    glassDoor(x0, z1, x1, z1, facesTop);
+    glassDoor(x0, z0, x0, z1, facesRight);
+    glassDoor(x1, z0, x1, z1, facesLeft);
+
+    // etiqueta
+    const [lx, ly] = iso(r.x, z0 + 0.4, 1.75);
+    ctx.font = "700 8px ui-sans-serif,system-ui"; ctx.textAlign = "left";
+    const label = r.short.toUpperCase();
+    const wl = ctx.measureText(label).width + 18;
+    ctx.save();
+    ctx.shadowColor = "rgba(30,34,42,.18)"; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
+    ctx.beginPath(); ctx.roundRect(lx - wl / 2, ly - 10, wl, 15, 4);
+    ctx.fillStyle = "rgba(255,255,255,.96)"; ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = r.color; ctx.fillRect(lx - wl / 2, ly - 10, 2.5, 15);
+    ctx.fillStyle = "#20242c"; ctx.fillText(label, lx - wl / 2 + 8, ly + 1);
+
+    // estado
+    const act = activity[r.slug], log = lastLog[r.slug];
+    if (act && act.state !== "idle") {
+      const col = act.state === "blocked" ? "#ef4444" : act.state === "done" ? "#22c55e" : r.color;
+      const [bx, by] = iso(r.x, r.z, 1.75);
+      ctx.font = "600 8px ui-sans-serif"; ctx.fillStyle = col;
+      ctx.fillText((act.text || act.state).slice(0, 36), bx, by);
+    } else if (log) {
+      const [bx, by] = iso(r.x, r.z, 1.7);
+      ctx.font = "500 7.5px ui-sans-serif"; ctx.fillStyle = "rgba(70,76,88,.55)";
+      ctx.fillText(`último: ${log.action}`.slice(0, 38), bx, by);
+    }
+
+    if (hover === r.slug) {
+      poly([iso(x0, z0, 0.02), iso(x1, z0, 0.02), iso(x1, z1, 0.02), iso(x0, z1, 0.02)], hexA(r.color, 0.08), hexA(r.color, 0.6), 1.4);
+    }
+  }
+}
+
+/* ═════════════════════════════ interacción ═════════════════════════════════ */
+canvas.addEventListener("mousemove", (e) => {
+  hover = null;
+  for (const r of rooms) {
+    const [px, py] = iso(r.x, r.z, 0.3);
+    if (Math.hypot(e.clientX - px, e.clientY - py) < 40) hover = r.slug;
+  }
+  canvas.style.cursor = hover ? "pointer" : drag ? "grabbing" : "grab";
+});
+canvas.addEventListener("mousedown", (e) => { drag = { x: e.clientX, y: e.clientY, ox, oy }; });
+addEventListener("mouseup", () => { drag = null; });
+addEventListener("mousemove", (e) => {
+  if (!drag) return;
+  ox = drag.ox + (e.clientX - drag.x);
+  oy = drag.oy + (e.clientY - drag.y);
+});
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  scale = Math.min(44, Math.max(7, scale * (e.deltaY > 0 ? 0.94 : 1.06)));
+}, { passive: false });
+canvas.addEventListener("click", () => {
+  selected = hover;
+  const p = document.getElementById("panel");
+  if (!selected) { p.style.display = "none"; return; }
+  const r = rooms.find((x) => x.slug === selected);
+  p.style.display = "block";
+  document.getElementById("p-name").textContent = r.name;
+  document.getElementById("p-slug").textContent = r.slug;
+  document.getElementById("p-agents").innerHTML = r.agents.map((a) => `<li>${a}</li>`).join("");
+  const log = lastLog[r.slug];
+  document.getElementById("p-last").textContent = log ? `Último: ${log.status} · ${log.action}` : "";
+});
+
+/* ═════════════════════════════ datos y estado ═════════════════════════════ */
+async function boot() {
+  const paths = [P.deskFront, P.chair, P.chairBack, P.plant, P.plantSmall, P.cactus, P.shelf,
+    P.shelfDouble, P.whiteboard, P.painting, P.painting2, P.clock, P.bin, P.sofa, P.bench,
+    P.coffeeTable, P.coffee, P.table, P.pool, P.arcade, P.smallTable, ...P.pc];
+  await Promise.all(paths.map(load));
+  await loadAOProps();
+  await Promise.all([loadIso(), loadAO(), loadAOPropImages()]);
+  for (let i = 0; i < CHARS; i++) {
+    await new Promise((res) => {
+      const im = new Image();
+      im.onload = res; im.onerror = res;
+      im.src = `${BASE}characters/char_${i}.png`;
+      charImg[i] = im;
+    });
+  }
+  try { data = await (await fetch("./data/departments.json")).json(); }
+  catch { data = JSON.parse(document.getElementById("dept-fallback").textContent); }
+  rooms = buildRooms(data.departments);
+  buildAgents();
+  fit();
+  const n = data.departments.length, ua = new Set(data.departments.flatMap((d) => d.agents)).size;
+  document.getElementById("h-depts").textContent = n;
+  document.getElementById("s-depts").textContent = n;
+  document.getElementById("h-agents").textContent = agents.length;
+  document.getElementById("s-agents").textContent = ua;
+  requestAnimationFrame(draw);
+}
+
+fetch("http://localhost:8787/worklog").then((r) => r.json()).then((w) => { lastLog = w.departments || {}; }).catch(() => {});
+fetch("http://localhost:8787/state").then((r) => r.json()).then((s) => {
+  activity = s.departments || {};
+  document.getElementById("h-live").textContent = Object.keys(activity).length;
+  if (s.last) applyLive(s.last);
+}).catch(() => {});
+function applyLive(p) {
+  live = p;
+  const eng = document.getElementById("l-eng");
+  eng.textContent = p.engine === "idle" ? "sin generación activa" : p.engine;
+  eng.style.color = p.engine === "idle" ? "#6b7280" : "#a855f7";
+  document.getElementById("l-text").textContent = p.text || "—";
+}
+try {
+  const es = new EventSource("http://localhost:8787/events");
+  es.onmessage = (e) => {
+    try {
+      const p = JSON.parse(e.data);
+      if (p.kind === "activity") { activity[p.department] = p; document.getElementById("h-live").textContent = Object.keys(activity).length; return; }
+      applyLive(p);
+    } catch {}
+  };
+} catch {}
+
+addEventListener("resize", resize);
+resize();
+boot();
+</script>
+</body>
+</html>

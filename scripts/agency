@@ -1,0 +1,459 @@
+#!/usr/bin/env bash
+# agency — CLI de la memoria de agencia
+# Uso: agency <comando> [args]
+set -euo pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  TARGET="$(readlink "$SOURCE")"
+  [[ "$TARGET" != /* ]] && TARGET="$DIR/$TARGET"
+  SOURCE="$TARGET"
+done
+SELF="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
+CORE="${AI_AGENCY_CORE:-$SELF}"
+CLIENTS="$CORE/clients"
+TEMPLATE="$CLIENTS/_template"
+
+usage() {
+  cat <<'TXT'
+agency — memoria de agencia compartida
+
+  agency new "<Nombre Cliente>" [slug]   crea clients/<slug>/ desde la plantilla
+  agency list                            lista clientes y último handoff
+  agency context <slug> [--lines N]      imprime el paquete de contexto
+  agency log <slug> --action "..." [--agent X] [--files "..."] [--decisions "..."] [--next "..."] [--env X]
+  agency audit <slug> "<pieza>" [--auditor X]   abre un informe de auditoría desde la plantilla
+  agency memory reindex [cliente|--all]   # construye el índice vectorial
+  agency memory search <cliente|--all> "consulta"
+  agency memory status
+  agency media-status <motor> "texto" [escena]   # estado a la oficina 3D
+  agency deps check|plan|apply [--yes] [id]      # herramientas externas, con aprobación
+  agency activity <depto> <agente> <estado> "texto"   # estado a la oficina
+  agency office [open|focus|ensure|url|stop]          # enciende la oficina y abre su ventana
+  agency worklog add|list|pending                    # registro por cliente
+  agency brief [cliente]                             # estado compacto para entrar en contexto
+  agency project init [ruta] --client <slug>         # mapa de proyecto enlazado a la memoria
+  agency skills                          lista las skills empaquetadas y su licencia
+  agency dept [list|show <slug>|new "<Nombre>"]   departamentos: listar, ver, crear
+  agency open <slug>                     abre la carpeta del cliente
+  agency doctor                          diagnostica la instalación
+  agency mcp status|defer|restore|weigh  puerta de carga diferida de herramientas
+  agency help                            esta ayuda
+
+Variables: AI_AGENCY_CORE (default ~/ai-agency-core)
+TXT
+}
+
+die() { printf '✗ %s\n' "$*" >&2; exit 1; }
+
+slugify() {
+  node -e 'const s=process.argv[1].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");process.stdout.write(s)' "$1"
+}
+
+now_stamp() { date "+%Y-%m-%d %H:%M"; }
+today() { date "+%Y-%m-%d"; }
+
+check_core() {
+  [ -d "$CORE" ] || die "No existe $CORE. Ejecuta install.sh primero."
+  [ -d "$TEMPLATE" ] || die "Falta la plantilla: $TEMPLATE"
+}
+
+cmd_new() {
+  local name="${1:-}"
+  local slug_input="${2:-}"
+  [ -n "$name" ] || die 'Falta el nombre. Uso: agency new "Estudio Aurora"'
+  check_core
+
+  local slug
+  if [ -n "$slug_input" ]; then slug="$(slugify "$slug_input")"; else slug="$(slugify "$name")"; fi
+  [ -n "$slug" ] || die "No se pudo derivar un slug de '$name'."
+
+  local dir="$CLIENTS/$slug"
+  if [ -d "$dir" ]; then die "El cliente '$slug' ya existe en $dir"; fi
+
+  mkdir -p "$dir/CAMPAIGNS"
+  export CLIENT_NAME="$name" SLUG="$slug" TODAY="$(today)"
+  for f in "$TEMPLATE"/*.md; do
+    [ -e "$f" ] || continue
+    perl -pe 's/__CLIENT__/$ENV{CLIENT_NAME}/g; s/__SLUG__/$ENV{SLUG}/g; s/__DATE__/$ENV{TODAY}/g' "$f" > "$dir/$(basename "$f")"
+  done
+
+  printf '✓ Cliente "%s" creado\n  %s\n' "$name" "$dir"
+  printf '  Archivos: BRAND_DNA.md · ARCHITECTURE.md · PROJECT_MAP.md · CHANGELOG_LOG.md\n'
+  printf '  Siguiente: completar BRAND_DNA.md y luego  bridge.sh <proyecto> %s\n' "$slug"
+}
+
+cmd_list() {
+  check_core
+  local found=0
+  for d in "$CLIENTS"/*/; do
+    [ -d "$d" ] || continue
+    local slug; slug="$(basename "$d")"
+    case "$slug" in _*|.*) continue ;; esac
+    found=1
+    local last="sin handoffs"
+    if [ -f "$d/CHANGELOG_LOG.md" ]; then
+      local l
+      l="$(grep -E '^### \[' "$d/CHANGELOG_LOG.md" | tail -1 || true)"
+      [ -n "$l" ] && last="${l#\#\#\# }"
+    fi
+    printf '  %-28s %s\n' "$slug" "$last"
+  done
+  [ "$found" -eq 1 ] || printf '  (sin clientes registrados)\n'
+}
+
+cmd_context() {
+  local slug="${1:-}"; shift || true
+  local lines=30
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --lines) lines="${2:?}"; shift 2 ;;
+      *) shift ;;
+    esac
+  done
+  [ -n "$slug" ] || die "Falta el slug. Uso: agency context <slug>"
+  local dir="$CLIENTS/$slug"
+  [ -d "$dir" ] || die "Cliente inexistente: $slug"
+
+  for f in BRAND_DNA.md ARCHITECTURE.md PROJECT_MAP.md; do
+    printf '\n===== %s =====\n' "$f"
+    if [ -f "$dir/$f" ]; then cat "$dir/$f"; else printf '(_sin %s_)\n' "$f"; fi
+  done
+  printf '\n===== CHANGELOG_LOG.md (últimas %s líneas) =====\n' "$lines"
+  if [ -f "$dir/CHANGELOG_LOG.md" ]; then tail -n "$lines" "$dir/CHANGELOG_LOG.md"; else printf '(_sin bitácora_)\n'; fi
+}
+
+cmd_log() {
+  local slug="${1:-}"; shift || true
+  [ -n "$slug" ] || die "Falta el slug. Uso: agency log <slug> --action \"...\""
+  local dir="$CLIENTS/$slug"
+  [ -d "$dir" ] || die "Cliente inexistente: $slug"
+
+  local agent="memory-keeper" action="" files="" decisions="" next="" env="${AGENCY_ENV:-OpenCode}"
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --agent)     agent="${2:?}"; shift 2 ;;
+      --action)    action="${2:?}"; shift 2 ;;
+      --files)     files="${2:-}"; shift 2 ;;
+      --decisions) decisions="${2:-}"; shift 2 ;;
+      --next)      next="${2:-}"; shift 2 ;;
+      --env)       env="${2:?}"; shift 2 ;;
+      *) shift ;;
+    esac
+  done
+  [ -n "$action" ] || die "Falta --action. Un handoff sin acción es un rumor."
+
+  local file="$dir/CHANGELOG_LOG.md"
+  [ -f "$file" ] || printf '# CHANGELOG_LOG — %s\n\n' "$slug" > "$file"
+
+  {
+    printf '\n---\n### [%s] | Entorno: %s\n' "$(now_stamp)" "$env"
+    printf -- '- **Subagente activo:** %s\n' "$agent"
+    printf -- '- **Acción realizada:** %s\n' "$action"
+    [ -n "$files" ] && printf -- '- **Archivos creados/modificados:** %s\n' "$files"
+    [ -n "$decisions" ] && printf -- '- **Decisiones clave:** %s\n' "$decisions"
+    printf -- '- **Siguiente paso:** %s\n---\n' "${next:-sin definir (deuda del handoff)}"
+  } >> "$file"
+
+  printf '✓ Handoff registrado en clients/%s/CHANGELOG_LOG.md\n' "$slug"
+}
+
+cmd_audit() {
+  local slug="${1:-}"; local subject="${2:-}"; shift 2 2>/dev/null || true
+  local auditor="research-director"
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --auditor) auditor="${2:?}"; shift 2 ;;
+      *) shift ;;
+    esac
+  done
+  [ -n "$slug" ] && [ -n "$subject" ] || die 'Uso: agency audit <slug> "<pieza>" [--auditor X]'
+  local dir="$CLIENTS/$slug"
+  [ -d "$dir" ] || die "Cliente inexistente: $slug"
+  local tpl="$CORE/skills/creative-audit/templates/AUDIT.md"
+  [ -f "$tpl" ] || die "Falta la plantilla: $tpl"
+
+  mkdir -p "$dir/AUDITS"
+  local fname="$dir/AUDITS/$(today)-$(slugify "$subject").md"
+  [ -e "$fname" ] && die "Ya existe: $fname"
+
+  export CLIENT_NAME; CLIENT_NAME="$(sed -n 's/^# BRAND_DNA — //p' "$dir/BRAND_DNA.md" 2>/dev/null | head -1)"
+  [ -n "$CLIENT_NAME" ] || CLIENT_NAME="$slug"
+  export SLUG="$slug" TODAY="$(today)" SUBJECT="$subject" AUDITOR="$auditor"
+  perl -pe 's/__CLIENT__/$ENV{CLIENT_NAME}/g; s/__SLUG__/$ENV{SLUG}/g; s/__DATE__/$ENV{TODAY}/g; s/__SUBJECT__/$ENV{SUBJECT}/g; s/__AUDITOR__/$ENV{AUDITOR}/g' "$tpl" > "$fname"
+
+  printf '✓ Informe abierto: clients/%s/AUDITS/%s\n' "$slug" "$(basename "$fname")"
+  printf '  Método: skills/creative-audit/SKILL.md · Auditor: %s\n' "$auditor"
+}
+
+cmd_memory() {
+  # Memoria vectorial por cliente (índice léxico tf-idf, sin dependencias).
+  local sub="${1:-status}"; shift || true
+  case "$sub" in
+    reindex) node "$SELF/scripts/memory-vector.mjs" reindex "${1:---all}" ;;
+    search)  node "$SELF/scripts/memory-vector.mjs" search "${1:---all}" "${2:-}" "${@:3}" ;;
+    status)  node "$SELF/scripts/memory-vector.mjs" status "${1:-}" ;;
+    *)       printf 'uso: agency memory reindex|search|status [cliente]\n' ;;
+  esac
+}
+
+cmd_project() {
+  local sub="${1:-list}"; shift || true
+  node "$SELF/scripts/project.mjs" "$sub" "$@"
+}
+
+cmd_brief() {
+  node "$SELF/scripts/brief.mjs" "$@"
+  # La oficina se enciende sola al abrir una sesión de cliente: `agency brief` es la
+  # primera orden de todo trabajo con cliente, en los cuatro entornos.
+  office_window show
+  return 0
+}
+
+cmd_worklog() {
+  local sub="${1:-list}"; shift || true
+  node "$SELF/scripts/worklog.mjs" "$sub" "$@"
+  # Un servicio se ejecuta: la oficina se enciende y se enfoca.
+  [ "$sub" = "add" ] && office_window focus
+  return 0
+}
+
+# Enciende la oficina y abre (o enfoca) su ventana. Se dispara en segundo plano:
+# la CLI no debe esperar a que el navegador responda.
+office_window() {
+  local mode="${1:-focus}"
+  ( nohup "$CORE/office/tools/office-window.sh" "$mode" >/dev/null 2>&1 & ) >/dev/null 2>&1
+  return 0
+}
+
+cmd_office() {
+  local sub="${1:-open}"; shift || true
+  case "$sub" in
+    open|show|focus) office_window "$sub" ;;
+    ensure)           "$CORE/office/tools/office-window.sh" ensure ;;
+    url)              "$CORE/office/tools/office-window.sh" url ;;
+    stop)             "$CORE/office/tools/office-window.sh" stop ;;
+    *) die "uso: agency office [open|show|focus|ensure|url|stop]" ;;
+  esac
+}
+
+cmd_activity() {
+  # Publica actividad de un agente en la oficina. Silencioso si el bus no está.
+  # Uso: agency activity <depto> [agente] <estado> "<texto>"
+  # El texto se escapa para JSON: una comilla doble no debe romper la carga útil.
+  # BUG CORREGIDO: antes se mezclaba `shift` con ${2}, ${3}, ${4}, y los argumentos
+  # llegaban corridos una posición (el agente recibía el estado y el texto, el estado
+  # recibía el texto y el texto quedaba vacío).
+  local dept="${1:-desarrollo-software}"
+  local agent="${2:-}"
+  local state="${3:-working}"
+  local text="${4:-}"
+  local client="${AGENCY_CLIENT:-cli}"
+  # Si no se nombra agente, se usa el dueño canónico del departamento.
+  [ -z "$agent" ] && agent="$(node -e '
+    const {ownerOf}=require(process.env.AI_AGENCY_CORE+"/integrations/activity/agency-activity.mjs");
+    process.stdout.write(ownerOf(process.argv[1]));
+  ' "$dept" 2>/dev/null || echo moga-god-agent)"
+  local payload
+  payload=$(node -e '
+    const a=process.argv.slice(1);
+    process.stdout.write(JSON.stringify({
+      department:a[0], agent:a[1], state:a[2], text:a[3], client:a[4],
+    }));
+  ' "$dept" "$agent" "$state" "$text" "$client")
+  curl -s --max-time 1 -X POST "http://localhost:${OFFICE_PORT:-8787}/activity" \
+    -H 'content-type: application/json' \
+    -d "$payload" >/dev/null 2>&1 \
+    && printf '✓ %s/%s · %s\n' "$dept" "$agent" "$state" \
+    || printf '· bus de la oficina no disponible (node office/server/status-server.mjs)\n'
+}
+
+cmd_deps() {
+  local sub="${1:-check}"; shift || true
+  node "$SELF/scripts/deps.mjs" "$sub" "$@"
+}
+
+cmd_media_status() {
+  # Emite estado al bus de la oficina. Uso: agency media-status <engine> "<texto>" [escena]
+  local engine="${1:-idle}"; shift || true
+  local text="${1:-}"; shift || true
+  local scene="${1:-}"
+  curl -s -X POST "http://localhost:${OFFICE_PORT:-8787}/emit" \
+    -H 'content-type: application/json' \
+    -d "{\"engine\":\"$engine\",\"text\":\"$text\",\"scene\":\"$scene\"}" >/dev/null \
+    && printf '✓ %s · %s\n' "$engine" "${text:-sin texto}" \
+    || printf '✗ bus de la oficina no disponible (node office/server/status-server.mjs)\n'
+}
+
+cmd_skills() {
+  local m="$CORE/skills/vendor/manifest.json"
+  [ -f "$m" ] || die "No hay skills empaquetadas. Ejecuta scripts/vendor-skills.sh o scripts/vendor-pack.sh"
+  local filter="${1:-}"
+  node -e '
+    const m = require(process.argv[1]);
+    const filter = process.argv[2] || "";
+    const pad = (s, n) => (String(s) + " ".repeat(n)).slice(0, n);
+    const packs = m.packs || {};
+    const label = (s) => s.origin === "local" ? "local" : s.origin;
+
+    console.log(`${m.count} skills empaquetadas · ${m.total_kb} KB\n`);
+
+    const groups = ["local", ...Object.keys(packs)];
+    for (const g of groups) {
+      const items = m.skills.filter(s => (s.origin || "local") === g);
+      if (!items.length) continue;
+      if (filter && filter !== g) continue;
+      const p = packs[g];
+      const head = g === "local"
+        ? `── locales (${items.length})`
+        : `── ${g} (${items.length}) · ${p.license} · commit ${p.commit} · ${p.attribution}`;
+      console.log(head);
+      console.log(pad("  SKILL", 34) + pad("LICENCIA", 16) + "TAMANO");
+      for (const s of items) {
+        if (s.status !== "ok") { console.log(pad("  " + s.name, 34) + "AUSENTE"); continue; }
+        console.log(pad("  " + s.name, 34) + pad(s.license, 16) + `${s.size_kb} KB`);
+      }
+      console.log("");
+    }
+
+    const sin = m.skills.filter(s => s.license === "no declarada").length;
+    if (sin) console.log(`⚠ ${sin} sin licencia declarada: uso local. Verificar antes de redistribuir.`);
+  ' "$m" "$filter"
+}
+
+cmd_dept() {
+  local sub="${1:-list}"
+  local dir="$CORE/departments"
+  [ -d "$dir" ] || die "No existe $dir"
+  case "$sub" in
+    list|ls)
+      printf '%-26s %-12s %s\n' "DEPARTAMENTO" "ESTADO" "MANDATO"
+      for f in "$dir"/*/DEPARTMENT.md; do
+        [ -f "$f" ] || continue
+        local d; d="$(basename "$(dirname "$f")")"
+        [ "$d" = "_template" ] && continue
+        local state mandate
+        state="$(grep -m1 -o 'estado: [a-záéíóúñ]*' "$f" | sed 's/estado: //')"
+        mandate="$(perl -0777 -ne 'print $1 if /## Mandato\n(.+?)\n\n/s' "$f" | tr '\n' ' ' | cut -c1-70)"
+        printf '%-26s %-12s %s\n' "$d" "${state:-?}" "$mandate"
+      done
+      ;;
+    show)
+      local s="${2:-}"; [ -n "$s" ] || die "Uso: agency dept show <slug>"
+      local f="$dir/$s/DEPARTMENT.md"
+      [ -f "$f" ] || die "Departamento inexistente: $s"
+      cat "$f"
+      ;;
+    new)
+      local n="${2:-}"; [ -n "$n" ] || die 'Uso: agency dept new "<Nombre>"'
+      local slug; slug="$(slugify "$n")"
+      local t="$dir/$slug"
+      [ -d "$t" ] && die "Ya existe: $slug"
+      mkdir -p "$t"
+      export DEPT_NAME="$n" DEPT_SLUG="$slug"
+      perl -pe 's/Departamento — TODO/Departamento — $ENV{DEPT_NAME}/; s/slug: <slug>/slug: $ENV{DEPT_SLUG}/' \
+        "$dir/_template/DEPARTMENT.md" > "$t/DEPARTMENT.md"
+      printf '✓ Departamento creado: departments/%s/DEPARTMENT.md\n' "$slug"
+      ;;
+    *) die "Uso: agency dept [list|show <slug>|new \"<Nombre>\"]" ;;
+  esac
+}
+
+cmd_open() {
+  local slug="${1:-}"; [ -n "$slug" ] || die "Falta el slug."
+  open "$CLIENTS/$slug" 2>/dev/null || die "No se pudo abrir $CLIENTS/$slug"
+}
+
+cmd_mcp() {
+  local sub="${1:-status}"; shift || true
+  node "$CORE/scripts/mcp-gate.mjs" "$sub" "$@"
+}
+
+cmd_doctor() {
+  local ok=0
+  printf 'agency-core · %s\n\n' "$CORE"
+  if [ -d "$CORE" ]; then printf '  ✓ core instalado\n'; else printf '  ✗ core ausente\n'; ok=1; fi
+  for d in core agents skills clients scripts mcp-memory-server; do
+    if [ -d "$CORE/$d" ]; then printf '  ✓ %s/\n' "$d"; else printf '  ✗ %s/ ausente\n' "$d"; ok=1; fi
+  done
+  if command -v node >/dev/null 2>&1; then printf '  ✓ node %s\n' "$(node -v)"; else printf '  ✗ node ausente\n'; ok=1; fi
+  if [ -f "$CORE/skills/vendor/manifest.json" ]; then
+    local nv
+    nv="$(node -e 'process.stdout.write(String(require(process.argv[1]).count))' "$CORE/skills/vendor/manifest.json" 2>/dev/null || echo 0)"
+    printf '  ✓ %s skills empaquetadas\n' "$nv"
+  else
+    printf '  · sin skills empaquetadas (scripts/vendor-skills.sh)\n'
+  fi
+  if grep -q '"agency-core"' "$HOME/.config/opencode/opencode.jsonc" 2>/dev/null; then
+    printf '  ✓ MCP registrado en OpenCode\n'
+  else
+    printf '  · MCP no registrado en OpenCode (node %s)\n' "$CORE/scripts/install-mcp.mjs"
+  fi
+  # Banco de pruebas de la puerta: se ejecuta sólo cuando el código ha
+  # cambiado desde la última vez que pasó (un sello en state/). Una puerta
+  # que nadie ejecuta se rompe en silencio.
+  if [ -f "$CORE/scripts/test-gate.mjs" ]; then
+    local stamp="$CORE/state/test-stamp.json" newest=0 f
+    for f in "$CORE/scripts/mcp-gate.mjs" "$CORE/scripts/install-mcp.mjs" "$CORE/scripts/lib/fsx.mjs" "$CORE/scripts/test-gate.mjs"; do
+      [ -f "$f" ] || continue
+      local mt; mt=$(stat -f %m "$f" 2>/dev/null || echo 0)
+      [ "$mt" -gt "$newest" ] && newest=$mt
+    done
+    local last=0
+    [ -f "$stamp" ] && last=$(node -e 'try{process.stdout.write(String(require(process.argv[1]).at||0))}catch(e){process.stdout.write("0")}' "$stamp" 2>/dev/null || echo 0)
+    if [ "$newest" -gt "$last" ]; then
+      local out rc
+      out="$(node "$CORE/scripts/test-gate.mjs" 2>&1)"; rc=$?
+      # El CÓDIGO DE SALIDA es la señal fiable: buscar una cadena en el texto
+      # del banco se rompió en cuanto la redacción del resumen cambió.
+      if [ "$rc" -eq 0 ]; then
+        node -e 'require("fs").writeFileSync(process.argv[1],JSON.stringify({at:Number(process.argv[2]),result:"ok"}))' "$stamp" "$newest" 2>/dev/null || true
+        local np; np="$(printf '%s' "$out" | sed -n 's/.*═══ \([0-9]*\) pruebas ok.*/\1/p')"
+        printf '  ✓ banco de la puerta: %s pruebas en verde\n' "${np:-?}"
+      else
+        printf '  ✗ banco de la puerta EN ROJO (node %s)\n' "$CORE/scripts/test-gate.mjs"
+        printf '%s\n' "$out" | grep '✗' | head -5 | sed 's/^/      /'
+        ok=1
+      fi
+    else
+      printf '  ✓ banco de la puerta en verde (última ejecución: sello)\n'
+    fi
+  fi
+  local ndef=0
+  if [ -f "$CORE/scripts/mcp-gate.mjs" ]; then
+    ndef="$(node "$CORE/scripts/mcp-gate.mjs" status --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{process.stdout.write(String(JSON.parse(s).deferred))}catch{process.stdout.write("0")}})' 2>/dev/null || echo 0)"
+  fi
+  printf '  · %s servidor(es) MCP diferido(s) — carga perezosa (agency mcp status)\n' "$ndef"
+  local n=0
+  for d in "$CLIENTS"/*/; do case "$(basename "$d")" in _*|.*) ;; *) n=$((n+1)) ;; esac; done
+  printf '  · %s cliente(s) registrado(s)\n' "$n"
+  local nd=0
+  for d in "$CORE/departments"/*/; do case "$(basename "$d")" in _*) ;; *) nd=$((nd+1)) ;; esac; done
+  printf '  · %s departamento(s)\n' "$nd"
+  if [ "$ok" -eq 0 ]; then printf '\n  Estado: sano.\n'; else printf '\n  Estado: incompleto.\n'; exit 1; fi
+}
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  new)     cmd_new "$@" ;;
+  list|ls) cmd_list ;;
+  context|ctx) cmd_context "$@" ;;
+  log)     cmd_log "$@" ;;
+  audit)   cmd_audit "$@" ;;
+  skills)  cmd_skills ;;
+  memory|memoria) cmd_memory "$@" ;;
+  media-status|estado-media) cmd_media_status "$@" ;;
+  deps|dependencias) cmd_deps "$@" ;;
+  activity|actividad) cmd_activity "$@" ;;
+  worklog|registro) cmd_worklog "$@" ;;
+  brief|estado) cmd_brief "$@" ;;
+  project|proyecto) cmd_project "$@" ;;
+  dept|departamentos) cmd_dept "$@" ;;
+  open)    cmd_open "$@" ;;
+  office|oficina) cmd_office "$@" ;;
+  doctor)  cmd_doctor ;;
+  mcp)     cmd_mcp "$@" ;;
+  help|-h|--help) usage ;;
+  *) usage; exit 1 ;;
+esac

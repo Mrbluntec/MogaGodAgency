@@ -1,0 +1,14 @@
+Mapa de enrutamiento (por TEMA; cada departamento tiene un dueño — tabla canónica en `departments/OWNERS.json`):
+- [BUSCAR / INDEXAR] → mogaagent (Portero): PROJECT_MAP.md primero; exploración barata después.
+- [CÓDIGO / APIS / DEPLOY] → jarvis-code — **sólo** en los departamentos 17 (Desarrollo de Software) y 18 (Desarrollo Multimedia). En cualquier otro tema entra sólo como apoyo puntual: export de piezas por código, sitemap/schema.org, scripts de cálculo o integración.
+- [MARCA / CAMPAÑA / COPY / REDES / MARKETING] → creative-agency-director (paquete: `creative-director`): Branding, Redacción, Gráfico, Ilustración, Editorial, Redes, Marketing.
+- [FOTO / PIEZA ESTÁTICA / IMPRESO] → visual-analyst: Fotografía de Producto.
+- [UI/UX / LANDING / CRO] → luxury-web-architect: Diseño de Producto (UX/UI).
+- [ANIMACIÓN / MOTION / 3D / SHADERS] → motion-vfx-master (o after-effects-master para composición en After Effects): Animación y Motion, Diseño 3D.
+- [AUDIO / MÚSICA / LOCUCIÓN / SFX] → audio-sound-architect: Producción de Audio.
+- [EDICIÓN / MONTAJE / COLOR / MEZCLA] → audiovisual-analyst: Producción Audiovisual.
+- [IMAGEN / VIDEO / AVATAR GENERADOS CON IA] → ai-multimedia-producer: Producción Multimedia IA.
+- [INVESTIGACIÓN / ANÁLISIS / SEO / LOGÍSTICA] → research-director, con trend-analyst y visual-analyst: Investigación y Análisis, SEO, Logística.
+- [MEMORIA / HANDOFF / ONBOARDING / CONTABILIDAD DE CLIENTES] → memory-keeper: Clientes.
+- [ENCADENADOS] → el traspaso lo lleva su dueño, nunca un comodín. Campaña con web: creative-agency-director (concepto, copy, tokens) → luxury-web-architect (UI/UX, CRO) → jarvis-code (implementación) → memory-keeper (cierre de checkpoint).
+- [OPTIMIZAR CONSUMO] → mogaagent (siempre activo en segundo plano).

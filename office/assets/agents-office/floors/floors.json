@@ -1,0 +1,103 @@
+{
+ "office-day-floor.png": {
+  "size": [
+   512,
+   384
+  ],
+  "quad": {
+   "north": [
+    0.625,
+    0.2262
+   ],
+   "east": [
+    0.993,
+    0.4727
+   ],
+   "south": [
+    0.4645,
+    0.8266
+   ],
+   "west": [
+    0.0965,
+    0.5802
+   ],
+   "size": [
+    1508,
+    1126
+   ],
+   "coverage": 0.9996
+  }
+ },
+ "corridor-day-floor.png": {
+  "size": [
+   512,
+   384
+  ],
+  "quad": null
+ },
+ "meeting-room-day-floor.png": {
+  "size": [
+   512,
+   384
+  ],
+  "quad": {
+   "north": [
+    0.4499,
+    0.0451
+   ],
+   "east": [
+    0.9529,
+    0.3819
+   ],
+   "south": [
+    0.4393,
+    0.7258
+   ],
+   "west": [
+    -0.0637,
+    0.389
+   ],
+   "size": [
+    1508,
+    1126
+   ],
+   "coverage": 0.9961
+  }
+ },
+ "lunch-room-day-floor.png": {
+  "size": [
+   512,
+   384
+  ],
+  "quad": {
+   "north": [
+    0.4347,
+    0.0251
+   ],
+   "east": [
+    1.1668,
+    0.5153
+   ],
+   "south": [
+    0.5156,
+    0.9514
+   ],
+   "west": [
+    -0.2165,
+    0.4611
+   ],
+   "size": [
+    1508,
+    1126
+   ],
+   "coverage": 1.0
+  }
+ },
+ "server-room-day-floor.png": {
+  "size": [
+   512,
+   384
+  ],
+  "quad": null
+ }
+}

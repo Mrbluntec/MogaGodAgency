@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MogaGod Agency — Oficina pixel</title>
+<style>
+  html,body { margin:0; height:100%; background:#f7f6f2; color:#1b1f27; overflow:hidden;
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  canvas { display:block; image-rendering:pixelated; }
+  header { position:fixed; left:22px; top:18px; z-index:5; }
+  h1 { font-size:14px; letter-spacing:.16em; text-transform:uppercase; margin:0 0 3px; font-weight:700; }
+  .sub { font-size:11.5px; opacity:.55; }
+  #hud { position:fixed; right:18px; top:18px; z-index:5; width:250px; background:rgba(255,255,255,.92);
+    border:1px solid #e4e2da; border-radius:12px; padding:12px 14px; font-size:12px;
+    box-shadow:0 8px 24px rgba(20,25,30,.07); }
+  #hud .row { display:flex; justify-content:space-between; padding:2px 0; }
+  #hud .k { opacity:.55; }
+  #live { margin-top:8px; padding-top:8px; border-top:1px solid #eae8e0; }
+  #live .eng { font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:10px; }
+  #panel { position:fixed; left:20px; bottom:18px; z-index:5; width:290px; background:#fff;
+    border:1px solid #e4e2da; border-radius:12px; padding:14px; font-size:12px; display:none;
+    box-shadow:0 10px 30px rgba(20,25,30,.09); }
+  #panel h2 { margin:0 0 2px; font-size:14px; }
+  #panel .slug { font-family:ui-monospace,monospace; font-size:10px; opacity:.5; }
+  #panel ul { margin:8px 0 0; padding-left:16px; }
+  footer { position:fixed; right:18px; bottom:14px; font-size:11px; opacity:.5; z-index:5; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<script type="application/json" id="dept-fallback">{"floor": {"width": 30, "depth": 22, "cell": 2}, "center": {"x": 15, "z": 11}, "departments": [{"n": 1, "slug": "branding-identidad", "name": "Branding e Identidad", "short": "Branding", "color": "#a855f7", "x": 5, "z": 4, "agents": ["creative-director", "research-director"]}, {"n": 2, "slug": "investigacion-analisis", "name": "Investigación y Análisis", "short": "Research", "color": "#38bdf8", "x": 11, "z": 4, "agents": ["research-director", "visual-analyst", "audiovisual-analyst", "trend-analyst"]}, {"n": 3, "slug": "redaccion-publicitaria", "name": "Redacción Publicitaria", "short": "Copy", "color": "#f472b6", "x": 17, "z": 4, "agents": ["creative-director", "research-director"]}, {"n": 4, "slug": "diseno-grafico-digital", "name": "Diseño Gráfico y Digital", "short": "Gráfico", "color": "#f59e0b", "x": 23, "z": 4, "agents": ["creative-director", "visual-analyst"]}, {"n": 5, "slug": "ilustracion-arte-digital", "name": "Ilustración y Arte Digital", "short": "Ilustración", "color": "#fb7185", "x": 5, "z": 8, "agents": ["creative-director"]}, {"n": 6, "slug": "fotografia-producto", "name": "Fotografía de Producto", "short": "Foto", "color": "#22d3ee", "x": 11, "z": 8, "agents": ["creative-director", "visual-analyst"]}, {"n": 7, "slug": "diseno-producto-ux-ui", "name": "Diseño de Producto (UX/UI)", "short": "UX/UI", "color": "#818cf8", "x": 23, "z": 8, "agents": ["luxury-web-architect"]}, {"n": 8, "slug": "animacion-motion", "name": "Animación y Motion", "short": "Motion", "color": "#c084fc", "x": 5, "z": 12, "agents": ["motion-vfx-master"]}, {"n": 9, "slug": "diseno-editorial", "name": "Diseño Editorial", "short": "Editorial", "color": "#d97706", "x": 11, "z": 12, "agents": ["creative-director"]}, {"n": 10, "slug": "produccion-audiovisual", "name": "Producción Audiovisual", "short": "Audiovisual", "color": "#34d399", "x": 19, "z": 12, "agents": ["motion-vfx-master", "audiovisual-analyst"]}, {"n": 11, "slug": "produccion-audio-musica", "name": "Producción de Audio", "short": "Audio", "color": "#2dd4bf", "x": 25, "z": 12, "agents": ["audio-sound-architect"]}, {"n": 12, "slug": "redes-sociales", "name": "Redes Sociales", "short": "Redes", "color": "#60a5fa", "x": 5, "z": 16, "agents": ["creative-director", "trend-analyst"]}, {"n": 13, "slug": "marketing-digital", "name": "Marketing Digital", "short": "Marketing", "color": "#fbbf24", "x": 11, "z": 16, "agents": ["creative-director", "research-director"]}, {"n": 14, "slug": "seo-posicionamiento", "name": "SEO y Posicionamiento", "short": "SEO", "color": "#4ade80", "x": 17, "z": 16, "agents": ["jarvis-code", "research-director"]}, {"n": 15, "slug": "logistica-inventario", "name": "Logística e Inventario", "short": "Logística", "color": "#94a3b8", "x": 23, "z": 16, "agents": ["research-director"]}, {"n": 16, "slug": "diseno-3d", "name": "Diseño 3D", "short": "3D", "color": "#a78bfa", "x": 5, "z": 19, "agents": ["motion-vfx-master"]}, {"n": 17, "slug": "desarrollo-software", "name": "Desarrollo de Software", "short": "Dev", "color": "#64748b", "x": 11, "z": 19, "agents": ["jarvis-code"]}, {"n": 18, "slug": "desarrollo-multimedia", "name": "Desarrollo Multimedia", "short": "Conectores", "color": "#e879f9", "x": 18, "z": 19, "agents": ["jarvis-code"]}, {"n": 19, "slug": "produccion-multimedia-ia", "name": "Producción Multimedia IA", "short": "Prod. IA", "color": "#d946ef", "x": 24, "z": 19, "agents": ["ai-multimedia-producer"], "live": true}, {"n": 20, "slug": "clientes", "name": "Clientes", "short": "Clientes", "color": "#0ea5e9", "x": 17, "z": 19, "agents": ["memory-keeper"]}]}</script>
+<canvas id="c"></canvas>
+<header>
+  <h1>MogaGod Agency</h1>
+  <div class="sub"><span id="s-depts">—</span> departamentos · <span id="s-agents">—</span> agentes · vista pixel</div>
+</header>
+<div id="hud">
+  <div class="row"><span class="k">Departamentos</span><span id="h-depts">—</span></div>
+  <div class="row"><span class="k">Salas activas</span><span id="h-live">0</span></div>
+  <div id="live">
+    <div class="eng" id="l-eng">sin generación activa</div>
+    <div id="l-text" style="opacity:.65;margin-top:3px">—</div>
+  </div>
+</div>
+<div id="panel">
+  <h2 id="p-name"></h2>
+  <div class="slug" id="p-slug"></div>
+  <ul id="p-agents"></ul>
+  <div id="p-last" style="margin-top:8px;font-size:11px;opacity:.65"></div>
+</div>
+<footer>clic en una sala · arrastrar · rueda · sprites: <a href="https://github.com/pixel-agents-hq/pixel-agents" target="_blank" rel="noopener">Pixel Agents</a> (MIT)</footer>
+
+<script>
+/* ─────────────────────────── assets ─────────────────────────── */
+const A = {
+  floors: ["floors/floor_0.png", "floors/floor_1.png", "floors/floor_3.png", "floors/floor_6.png"],
+  desk: "furniture/DESK/DESK_FRONT.png",
+  pc: "furniture/PC/PC_FRONT_ON_2.png",
+  chair: "furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_FRONT.png",
+  shelf: "furniture/BOOKSHELF/BOOKSHELF.png",
+  plant: "furniture/LARGE_PLANT/LARGE_PLANT.png",
+  bin: "furniture/BIN/BIN.png",
+  table: "furniture/BOARDROOM_TABLE/BOARDROOM_TABLE.png",
+};
+const img = {};
+let loaded = 0, total = 0;
+function load(src) {
+  total++;
+  return new Promise((res) => {
+    const i = new Image();
+    i.onload = () => { loaded++; res(); };
+    i.onerror = () => { loaded++; res(); };
+    i.src = "./assets/pixel/" + src;
+    img[src] = i;
+  });
+}
+const CHARS = 82;
+const charImg = [];
+
+/* ─────────────────────────── geometría ─────────────────────────── */
+const TS = 32;                  // píxeles de pantalla por tile (16 px de arte ×2)
+const ROOM_W = 10, ROOM_H = 8;  // tiles por sala
+const W = 6 * ROOM_W + 5;       // ancho total en tiles
+const H = 2 * ROOM_H + 1 + (4 * ROOM_H + 3) + 1;
+const HALL = { x: ROOM_W + 1, y: ROOM_H + 1, w: W - 2 * (ROOM_W + 1), h: 4 * ROOM_H + 3 };
+
+let data = null, rooms = [], scale = 1, ox = 0, oy = 0, drag = null, hover = null, selected = null, t0 = performance.now();
+let activity = {}, lastLog = {}, live = { engine: "idle", text: "" };
+
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+
+function buildRooms(deps) {
+  const out = [];
+  const put = (d, tx, ty) => { if (d) out.push({ ...d, tx, ty }); };
+  for (let i = 0; i < 6; i++) put(deps[i], i * (ROOM_W + 1), 0);
+  for (let i = 0; i < 6; i++) put(deps[6 + i], i * (ROOM_W + 1), H - ROOM_H);
+  for (let i = 0; i < 4; i++) put(deps[12 + i], 0, ROOM_H + 1 + i * (ROOM_H + 1));
+  for (let i = 0; i < 4; i++) put(deps[16 + i], W - ROOM_W, ROOM_H + 1 + i * (ROOM_H + 1));
+  return out;
+}
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + "px"; canvas.style.height = innerHeight + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  fit();
+}
+function fit() {
+  const s = Math.min(innerWidth / (W * TS + 40), (innerHeight - 20) / (H * TS));
+  scale = Math.max(0.35, s);
+  ox = (innerWidth - W * TS * scale) / 2;
+  oy = (innerHeight - H * TS * scale) / 2;
+}
+const px = (tx) => ox + tx * TS * scale;
+const py = (ty) => oy + ty * TS * scale;
+
+/* ─────────────────────────── dibujo ─────────────────────────── */
+function tile(src, tx, ty, w = 1, h = 1) {
+  const im = img[src];
+  if (!im || !im.width) return;
+  ctx.drawImage(im, px(tx), py(ty), w * TS * scale, h * TS * scale);
+}
+function roomRect(r) {
+  return { x: px(r.tx), y: py(r.ty), w: ROOM_W * TS * scale, h: ROOM_H * TS * scale };
+}
+function text(str, x, y, size, color, align = "center") {
+  ctx.font = `600 ${size}px ui-sans-serif,system-ui`;
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(str, x, y);
+}
+
+function draw(now) {
+  requestAnimationFrame(draw);
+  if (!data || loaded < total) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    text(`cargando ${loaded}/${total}…`, innerWidth / 2, innerHeight / 2, 14, "#6b7280");
+    return;
+  }
+  const t = now - t0;
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+  // suelo base
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) tile(A.floors[2], x, y);
+
+  // salas: suelo de madera
+  for (const r of rooms)
+    for (let y = 0; y < ROOM_H; y++)
+      for (let x = 0; x < ROOM_W; x++) tile(A.floors[0], r.tx + x, r.ty + y);
+
+  // puntos en el suelo (sin líneas): se iluminan hacia el cubículo
+  for (const r of rooms) {
+    const cx = r.tx + ROOM_W / 2, cy = r.ty + ROOM_H / 2;
+    const hx = HALL.x + HALL.w / 2, hy = HALL.y + HALL.h / 2;
+    const act = activity[r.slug];
+    const active = ["working", "blocked"].includes(act?.state);
+    if (!active) continue;   // solo se ven los puntos cuando hay trabajo
+    const steps = 10;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      let x, y;
+      if (u < 0.5) { const uu = u * 2; x = hx + (cx - hx) * uu; y = hy; }
+      else { const uu = (u - 0.5) * 2; x = cx; y = hy + (cy - hy) * uu; }
+      const glow = 0.25 + 0.75 * u;
+      const radius = Math.max(1.5, 3 * scale * (0.6 + 0.4 * u));
+      const g = ctx.createRadialGradient(px(x), py(y), 0, px(x), py(y), radius);
+      g.addColorStop(0, r.color + "cc");
+      g.addColorStop(1, r.color + "00");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(px(x), py(y), radius, 0, 7); ctx.fill();
+      ctx.fillStyle = r.color + "dd";
+      ctx.beginPath(); ctx.arc(px(x), py(y), Math.max(0.8, 1.2 * scale), 0, 7); ctx.fill();
+    }
+    // punto final brillante en el cubículo
+    const pulse = 0.6 + 0.4 * Math.sin(t / 200);
+    const g = ctx.createRadialGradient(px(cx), py(cy), 0, px(cx), py(cy), 14 * scale);
+    g.addColorStop(0, r.color + Math.round(pulse * 255).toString(16).padStart(2, "0"));
+    g.addColorStop(1, r.color + "00");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(px(cx), py(cy), 14 * scale, 0, 7); ctx.fill();
+  }
+
+  // hall: mesa de reunión
+  tile(A.table, HALL.x + HALL.w / 2 - 1.5, HALL.y + HALL.h / 2 - 2.5, 3, 5);
+  // holograma de Moga en el centro del hall
+  const hx = px(HALL.x + HALL.w / 2), hy = py(HALL.y + HALL.h / 2 - 3.4);
+  const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 46 * scale);
+  g.addColorStop(0, "rgba(120,225,240,.55)"); g.addColorStop(1, "rgba(120,225,240,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, 46 * scale, 0, 7); ctx.fill();
+  ctx.fillStyle = "rgba(165,240,250,.95)";
+  ctx.beginPath(); ctx.arc(hx, hy, (7 + Math.sin(t / 380) * 1.2) * scale, 0, 7); ctx.fill();
+  text("MOGA", hx, hy + 26 * scale, Math.max(9, 10 * scale), "#2a6d78");
+
+  // salas: mobiliario y personajes
+  for (const r of rooms) {
+    const R = roomRect(r);
+    const act = activity[r.slug], log = lastLog[r.slug];
+    const active = act?.state === "working", blocked = act?.state === "blocked";
+
+    // borde de estado
+    if (active || blocked) {
+      ctx.strokeStyle = blocked ? "#ef4444" : r.color;
+      ctx.lineWidth = Math.max(2, 3 * scale);
+      ctx.globalAlpha = 0.35 + 0.25 * Math.abs(Math.sin(t / 320));
+      ctx.strokeRect(R.x + 1, R.y + 1, R.w - 2, R.h - 2);
+      ctx.globalAlpha = 1;
+    }
+
+    // escritorio central + PC
+    tile(A.desk, r.tx + ROOM_W / 2 - 1.5, r.ty + ROOM_H / 2 - 1, 3, 2);
+    tile(A.pc, r.tx + ROOM_W / 2 - 0.5, r.ty + ROOM_H / 2 - 2, 1, 2);
+
+    // sillas + personajes
+    const n = Math.min(r.agents.length, 3);
+    for (let i = 0; i < n; i++) {
+      const cx = r.tx + ROOM_W / 2 - 2.2 + i * 1.6;
+      const cy = r.ty + ROOM_H / 2 + 1.4;
+      tile(A.chair, cx, cy, 1, 1);
+      const ci = (r.n * 7 + i * 3) % CHARS;
+      const im = charImg[ci];
+      if (im && im.width) {
+        // hoja 16×32 · 7 columnas × 3 filas; fila 0 = frente. Animación sólo si trabaja.
+        const frame = active ? Math.floor(t / 140 + i) % 7 : 0;
+        ctx.drawImage(im, frame * 16, 0, 16, 32, px(cx - 0.1), py(cy - 1.6), 16 * 2 * scale, 32 * 2 * scale);
+      }
+    }
+
+    // props
+    if ([15, 17, 18].includes(r.n)) { tile(A.bin, r.tx + 0.6, r.ty + ROOM_H - 1.4, 1, 1); }
+    if ([1, 2, 9].includes(r.n)) { tile(A.shelf, r.tx + ROOM_W - 2.4, r.ty + 0.4, 2, 1); }
+    tile(A.plant, r.tx + 0.3, r.ty + 0.3, 2, 3);
+
+    // etiqueta
+    const label = r.short;
+    ctx.font = `700 ${Math.max(9, 10 * scale)}px ui-sans-serif`;
+    const lw = ctx.measureText(label).width + 12;
+    const lx = R.x + R.w / 2, ly = R.y + 14;
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.beginPath(); ctx.roundRect(lx - lw / 2, ly - 11, lw, 16, 4); ctx.fill();
+    ctx.strokeStyle = r.color; ctx.lineWidth = 1; ctx.stroke();
+    text(label, lx, ly, Math.max(9, 10 * scale), "#1b1f27");
+
+    // estado
+    if (act && act.state !== "idle") {
+      const msg = (act.text || act.state).slice(0, 34);
+      text(msg, R.x + R.w / 2, R.y + R.h - 8, Math.max(8, 9 * scale), blocked ? "#ef4444" : r.color);
+    } else if (log) {
+      text(`último: ${log.action}`.slice(0, 40), R.x + R.w / 2, R.y + R.h - 8, Math.max(8, 9 * scale), "rgba(70,76,88,.55)");
+    }
+
+    if (hover === r.slug) {
+      ctx.strokeStyle = r.color; ctx.lineWidth = 2; ctx.globalAlpha = .9;
+      ctx.strokeRect(R.x + 2, R.y + 2, R.w - 4, R.h - 4); ctx.globalAlpha = 1;
+    }
+  }
+}
+
+/* ─────────────────────────── interacción ─────────────────────────── */
+canvas.addEventListener("mousemove", (e) => {
+  hover = null;
+  for (const r of rooms) {
+    const R = roomRect(r);
+    if (e.clientX >= R.x && e.clientX <= R.x + R.w && e.clientY >= R.y && e.clientY <= R.y + R.h) hover = r.slug;
+  }
+  canvas.style.cursor = hover ? "pointer" : drag ? "grabbing" : "grab";
+});
+canvas.addEventListener("mousedown", (e) => { drag = { x: e.clientX, y: e.clientY, ox, oy }; });
+addEventListener("mouseup", () => { drag = null; });
+addEventListener("mousemove", (e) => {
+  if (!drag) return;
+  ox = drag.ox + (e.clientX - drag.x); oy = drag.oy + (e.clientY - drag.y);
+});
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const z = e.deltaY > 0 ? 0.94 : 1.06;
+  const mx = e.clientX - ox, my = e.clientY - oy;
+  scale = Math.min(3, Math.max(0.25, scale * z));
+  ox -= mx * (z - 1); oy -= my * (z - 1);
+}, { passive: false });
+canvas.addEventListener("click", () => {
+  selected = hover;
+  const p = document.getElementById("panel");
+  if (!selected) { p.style.display = "none"; return; }
+  const r = rooms.find((x) => x.slug === selected);
+  p.style.display = "block";
+  document.getElementById("p-name").textContent = r.name;
+  document.getElementById("p-slug").textContent = r.slug;
+  document.getElementById("p-agents").innerHTML = r.agents.map((a) => `<li>${a}</li>`).join("");
+  const log = lastLog[r.slug];
+  document.getElementById("p-last").textContent = log ? `Último: ${log.status} · ${log.action}` : "";
+});
+
+/* ─────────────────────────── datos y estado ─────────────────────────── */
+async function boot() {
+  await Promise.all([...A.floors, A.desk, A.pc, A.chair, A.shelf, A.plant, A.bin, A.table].map(load));
+  for (let i = 0; i < CHARS; i++) {
+    await new Promise((res) => {
+      const im = new Image();
+      im.onload = res; im.onerror = res;
+      im.src = `./assets/pixel/characters/char_${i}.png`;
+      charImg[i] = im;
+    });
+  }
+  // Si se abre con doble clic (file://), fetch está bloqueado: se usa el JSON incrustado.
+  try {
+    data = await (await fetch("./data/departments.json")).json();
+  } catch {
+    data = JSON.parse(document.getElementById("dept-fallback").textContent);
+  }
+  rooms = buildRooms(data.departments);
+  fit();
+  const n = data.departments.length, ua = new Set(data.departments.flatMap((d) => d.agents)).size;
+  document.getElementById("h-depts").textContent = n;
+  document.getElementById("s-depts").textContent = n;
+  document.getElementById("s-agents").textContent = ua;
+  requestAnimationFrame(draw);
+}
+
+fetch("http://localhost:8787/worklog").then((r) => r.json()).then((w) => { lastLog = w.departments || {}; }).catch(() => {});
+fetch("http://localhost:8787/state").then((r) => r.json()).then((s) => {
+  activity = s.departments || {};
+  document.getElementById("h-live").textContent = Object.keys(activity).length;
+  if (s.last) applyLive(s.last);
+}).catch(() => {});
+function applyLive(p) {
+  live = p;
+  const eng = document.getElementById("l-eng");
+  eng.textContent = p.engine === "idle" ? "sin generación activa" : p.engine;
+  eng.style.color = p.engine === "idle" ? "#6b7280" : "#a855f7";
+  document.getElementById("l-text").textContent = p.text || "—";
+}
+try {
+  const es = new EventSource("http://localhost:8787/events");
+  es.onmessage = (e) => {
+    try {
+      const p = JSON.parse(e.data);
+      if (p.kind === "activity") {
+        activity[p.department] = p;
+        document.getElementById("h-live").textContent = Object.keys(activity).length;
+        return;
+      }
+      applyLive(p);
+    } catch {}
+  };
+} catch {}
+
+addEventListener("resize", resize);
+resize();
+boot();
+</script>
+</body>
+</html>

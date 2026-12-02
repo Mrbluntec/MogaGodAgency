@@ -1,0 +1,48 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# MogaGod Agency — lo que NO viaja al repositorio.
+#
+# Regla: el repositorio lleva el MOTOR de la agencia (código, reglas, agentes,
+# plantillas, packs declarados). Los DATOS del usuario (clientes, estado,
+# biblioteca personal de skills) se regeneran en la máquina que instala.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── memoria de clientes: es del usuario, con datos de negocio y secretos ────
+clients/*
+!clients/_template/
+!clients/.gitkeep
+
+# ── estado local: vault del MCP, backups, sellos, dependencias, probes ──────
+state/
+
+# ── registro de proyectos: rutas absolutas de la máquina del usuario ─────────
+core/projects.json
+
+# ── skills vendorizadas ──────────────────────────────────────────────────────
+#  · skills/vendor/ = 1.967 skills: 1.318 de la biblioteca personal del Señor
+#    (13 sin licencia declarada: no publicables) + 462 de packs externos.
+#  · No se versionan: se reconstruyen al instalar.
+#      · packs externos  → scripts/vendor-pack.sh  (27+ repos, commit fijado)
+#      · biblioteca local → scripts/vendor-skills.sh (sólo en esta máquina)
+skills/vendor/
+
+# ── material de trabajo: PNGs de uso interno, no hacen falta para funcionar ──
+new assets pc/
+
+# ── runtime de la oficina 3D ─────────────────────────────────────────────────
+office/.state/
+
+# ── configuración local de permisos (rutas absolutas de esta máquina) ────────
+.claude/settings.local.json
+
+# ── ruído ────────────────────────────────────────────────────────────────────
+*.zip
+.DS_Store
+**/.DS_Store
+*.bak
+*.bak-*
+*.bak.*
+*.log
+*.tmp
+node_modules/
+__pycache__/
+*.pyc

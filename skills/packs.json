@@ -1,0 +1,641 @@
+{
+  "_comment": "Packs externos de skills. vendor-pack.sh clona en el commit fijado y copia skills_path/* a skills/vendor/. El campo short desambigua colisiones de nombre entre packs.",
+  "packs": [
+    {
+      "id": "coreyhaines-marketing",
+      "title": "Marketing Skills — Corey Haines",
+      "repo": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "73573e9",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "corey",
+      "attribution": "Copyright (c) 2025 Corey Haines",
+      "homepage": "https://github.com/coreyhaines31/marketingskills",
+      "note": "CRO, copywriting, SEO, ads, analytics y growth engineering. Cada skill trae SKILL.md + references/ + evals/.",
+      "patches": [
+        {
+          "glob": "SKILL.md",
+          "pattern": "use Flux or Gemini for photorealistic, Ideogram if text needed",
+          "replacement": "use Nano Banana Pro (text included) or Seedream 4.5"
+        }
+      ]
+    },
+    {
+      "id": "panaversity-sales-marketing",
+      "title": "Sales, RevOps & Marketing — Panaversity",
+      "repo": "https://github.com/panaversity/agentfactory-business-plugins.git",
+      "commit": "4497a99",
+      "skills_path": "sales-revops-marketing/skills",
+      "license": "Apache-2.0",
+      "short": "panaversity",
+      "attribution": "Copyright Panaversity — The AI Agent Factory",
+      "homepage": "https://github.com/panaversity/agentfactory-business-plugins",
+      "note": "15 skills de ventas y marketing: ICP, lead scoring, enriquecimiento de CRM, outreach, secuencias, pipeline, calendario y creación de contenido, análisis de rendimiento. Apache-2.0: la licencia y el NOTICE se copian con el pack."
+    },
+    {
+      "id": "opace-ui-motion",
+      "title": "AI UI/UX Motion Engine — Opace",
+      "repo": "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine.git",
+      "commit": "c656647",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "opace",
+      "attribution": "Copyright (c) Opace Digital Agency",
+      "homepage": "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine",
+      "note": "Diseño y motion web cinematográfico. Sus scripts validan el propio paquete, el brief cinematográfico y la seguridad del movimiento — NO auditan SEO técnico ni rendimiento del sitio entregado. Para eso está la skill propia seo-gate."
+    },
+    {
+      "id": "blader-humanizer",
+      "title": "Humanizer — blader",
+      "repo": "https://github.com/blader/humanizer.git",
+      "commit": "a48c60c",
+      "skills_path": ".",
+      "single": true,
+      "name": "humanizer",
+      "license": "MIT",
+      "short": "blader",
+      "attribution": "Copyright (c) blader",
+      "homepage": "https://github.com/blader/humanizer",
+      "note": "Elimina marcas de escritura generada por IA: contrastes 'no-X-sino-Y', cierres de una línea, tríadas forzadas, guiones por todas partes, claims inflados, vocabulario de fábrica. Repositorio de una sola skill: SKILL.md en la raíz (por eso single=true)."
+    },
+    {
+      "id": "charlie947-social",
+      "title": "Social Media Skills — Charlie Hills",
+      "repo": "https://github.com/charlie947/social-media-skills.git",
+      "commit": "10ca79c",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "charlie",
+      "attribution": "Copyright (c) 2026 Charlie Hills",
+      "homepage": "https://github.com/charlie947/social-media-skills",
+      "patches": [
+        {
+          "glob": "**/*.md",
+          "pattern": "Nano Banana(?![ \\-]Pro)",
+          "replacement": "Nano Banana Pro"
+        }
+      ],
+      "note": "17 skills de contenido social: ideación, hooks, post-writer, frameworks, scoring, voz, carruseles, infografías y gráficos HTML/CSS exportados a PNG. Orientado a LinkedIn; la mecánica de gancho y formato sirve para X e Instagram. Varias skills piden 'Gemini' como interfaz de imagen: el parche declarado fija el modelo en Nano Banana Pro, que es la lista blanca. Sin renderizador disponible devuelven 'render pending' en vez de fingir una imagen."
+    },
+    {
+      "id": "typefully-agent-skills",
+      "title": "Typefully Agent Skills",
+      "repo": "https://github.com/typefully/agent-skills.git",
+      "commit": "badd2a8",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "typefully",
+      "attribution": "Copyright (c) Typefully",
+      "homepage": "https://github.com/typefully/agent-skills",
+      "note": "Redacción, hilos, programación y publicación multicanal (X, LinkedIn, Threads, Bluesky, Mastodon, Substack Notes) vía la API de Typefully. El CLI scripts/typefully.js no tiene dependencias (Node 18+). Publicar exige TYPEFULLY_API_KEY: sin clave el paquete se puede usar para redactar y previsualizar, no para publicar. Ojo: el repositorio que pidió el Señor, typefully/typefully, no existe; este es el oficial."
+    },
+    {
+      "id": "nextlevelbuilder-ui-design",
+      "title": "Design — NextLevelBuilder (ui-ux-pro-max)",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "commit": "2de1134",
+      "skills_path": ".claude/skills",
+      "include": [
+        "design"
+      ],
+      "license": "MIT",
+      "short": "nx",
+      "attribution": "Copyright (c) 2024 Next Level Builder",
+      "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "patches": [
+        {
+          "glob": "**/*.py",
+          "exclude": "(^|/)tests?/",
+          "pattern": "\"gemini-2\\.5-flash-image\"",
+          "replacement": "\"gemini-3-pro-image\""
+        },
+        {
+          "glob": "**/*.py",
+          "exclude": "(^|/)tests?/",
+          "pattern": "gemini-2\\.5-flash-image",
+          "replacement": "gemini-3-pro-image"
+        }
+      ],
+      "note": "Skill 'design': logotipos en 55 estilos, CIP con 50 entregables, banners con regla de <20% de texto para Meta, iconos vectoriales, slides y fotos sociales. El repo trae además brand, design-system, slides, ui-styling, banner-design y ui-ux-pro-max; aquí entra SÓLO 'design' (campo include) para no duplicar lo que ya existe en local. Sus scripts Python llaman a Gemini con Nano Banana Flash por defecto: el parche declarado cambia el modelo a gemini-3-pro-image (Nano Banana Pro), que es la lista blanca. Los proveedores atlas/muapi/uberllm siguen en el código pero quedan fuera de política."
+    },
+    {
+      "id": "anthropics-skills",
+      "title": "Agent Skills — Anthropic",
+      "repo": "https://github.com/anthropics/skills.git",
+      "commit": "e4bb5d9",
+      "skills_path": "skills",
+      "include": [
+        "canvas-design",
+        "algorithmic-art"
+      ],
+      "license": "Apache-2.0",
+      "license_file": "skills/canvas-design/LICENSE.txt",
+      "short": "anth",
+      "attribution": "Copyright 2026 Anthropic, PBC.",
+      "homepage": "https://github.com/anthropics/skills",
+      "note": "Se toman canvas-design y algorithmic-art, ambas Apache-2.0 con LICENSE propio. El repositorio NO tiene licencia en la raíz: cada skill trae la suya, por eso se declara license_file. canvas-design produce .png/.pdf desde una filosofía visual; algorithmic-art genera arte con p5.js, semillas deterministas y campos de flujo."
+    },
+    {
+      "id": "kajisho-ffmpeg",
+      "title": "FFmpeg Skill — kajisho5",
+      "repo": "https://github.com/kajisho5/ffmpeg-skill.git",
+      "commit": "5055a42",
+      "skills_path": ".",
+      "single": true,
+      "name": "ffmpeg-skill",
+      "license": "MIT",
+      "short": "kajisho",
+      "attribution": "Copyright (c) kajisho5",
+      "homepage": "https://github.com/kajisho5/ffmpeg-skill",
+      "exclude_paths": [
+        "docs",
+        "tests",
+        "site",
+        "assets",
+        "evals",
+        "demos",
+        "fuzz",
+        "brand",
+        "CHANGELOG.md",
+        ".github",
+        ".clusterfuzzlite",
+        ".cursor-plugin",
+        ".claude-plugin"
+      ],
+      "note": "42 herramientas FFmpeg con contrato legible por máquina y servidor MCP: silencios, escenas, loudness, subtítulos, reencuadre y export por plataforma. Sin nube ni claves. El repositorio ES la skill (SKILL.md en la raíz), por eso single=true; se excluyen docs, tests, demos y assets para no arrastrar 50 MB. Necesita FFmpeg 6.1+ y Python 3.10+, sólo stdlib."
+    },
+    {
+      "id": "melvynx-video",
+      "title": "Video Agent Skills — Melvynx",
+      "repo": "https://github.com/Melvynx/video-agent-skills.git",
+      "commit": "f454292",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "mel",
+      "attribution": "Copyright (c) Melvynx",
+      "homepage": "https://github.com/Melvynx/video-agent-skills",
+      "exclude_paths": [
+        "skills/short-editing/examples"
+      ],
+      "note": "13 skills de video corto: guion de estudio, clips, b-roll, outliers, traducción, publicación y auditoría de Instagram. Usa yt-dlp, ffmpeg, node y whisper.cpp; sin ellos la skill debe declararlo, no fingir. Se excluye examples/ (3 MB de muestras) porque ninguna skill lo necesita para ejecutar."
+    },
+    {
+      "id": "hyperframes-media",
+      "title": "HyperFrames — HeyGen",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "commit": "7658831",
+      "skills_path": "skills",
+      "include": [
+        "media-use",
+        "hyperframes"
+      ],
+      "license": "Apache-2.0",
+      "license_file": "LICENSE",
+      "short": "hf",
+      "attribution": "Copyright HeyGen",
+      "homepage": "https://github.com/heygen-com/hyperframes",
+      "note": "media-use orquesta medios para un proyecto HyperFrames: música, SFX, imágenes, iconos, logos, voz, avatar, transcripción, recortes y etalonaje (LUTs), más mezcla de audio. Entra junto a 'hyperframes' porque media-use referencia ../hyperframes/references/plugin-installation.md y el CLI se invoca desde esa skill. AVISO DE POLÍTICA: sus rutas de generación (avatar/video HeyGen, imágenes FLUX local) NO están en la lista blanca del Señor; sólo se usan sus partes de etalonaje, mezcla, transcripción y recorte salvo autorización explícita."
+    },
+    {
+      "id": "wuyoscar-gpt-image-prompt",
+      "title": "GPT-Image2 Skill — wuyoscar (sólo ingeniería inversa de prompt)",
+      "repo": "https://github.com/wuyoscar/GPT-Image2-Skill.git",
+      "commit": "8a1e114",
+      "skills_path": "skills",
+      "include": [
+        "get-prompt-from-image"
+      ],
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "short": "wyo",
+      "attribution": "Copyright (c) wuyoscar",
+      "homepage": "https://github.com/wuyoscar/GPT-Image2-Skill",
+      "note": "Sólo entra get-prompt-from-image: analiza una referencia y extrae arquitectura de iluminación, materiales, lente, color y composición. El repositorio trae además 'gpt-image', que ejecuta generación con GPT Image 2/2.5/2.6 — modelo fuera de la lista blanca — y por eso se excluye con include. El prompt extraído se ejecuta aquí con Nano Banana Pro o Seedream 4.5. El repositorio pesa 527 MB (galería), pero sólo se copia el directorio de la skill."
+    },
+    {
+      "id": "bergside-design-styles",
+      "title": "Awesome Design Skills — bergside",
+      "repo": "https://github.com/bergside/awesome-design-skills.git",
+      "commit": "f631a09",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "berg",
+      "attribution": "Copyright (c) bergside",
+      "homepage": "https://github.com/bergside/awesome-design-skills",
+      "note": "67 estilos de sistema de diseño en formato DESIGN.md/SKILL.md (bento, brutalismo, claymorphism, glass...). Se inyectan como dirección visual en proyectos frontend."
+    },
+    {
+      "id": "mengto-web-design",
+      "title": "MengTo Skills — Web Design",
+      "repo": "https://github.com/MengTo/Skills.git",
+      "commit": "375251a",
+      "skills_path": "agent-skills/web-design",
+      "license": "MIT",
+      "short": "mengto",
+      "attribution": "Copyright (c) MengTo",
+      "homepage": "https://github.com/MengTo/Skills",
+      "note": "97 skills de diseño web de alto nivel: layouts editoriales, sombras, glass, gradientes, micro-interacciones y sistemas en código. El repositorio pesa 96 MB; se copia sólo agent-skills/web-design. Se excluyen los directorios demo/ (unos 25 MB de vídeos de muestra) que no hacen falta para ejecutar.",
+      "exclude_paths": [
+        "demo"
+      ]
+    },
+    {
+      "id": "mengto-ui",
+      "title": "MengTo Skills — UI",
+      "repo": "https://github.com/MengTo/Skills.git",
+      "commit": "375251a",
+      "skills_path": "agent-skills/ui",
+      "license": "MIT",
+      "short": "mengtoui",
+      "attribution": "Copyright (c) MengTo",
+      "homepage": "https://github.com/MengTo/Skills",
+      "note": "3 skills de criterio UI: auditar y evitar 'AI design slop', y prompting de interfaz con intención."
+    },
+    {
+      "id": "haidrrrry-remotion",
+      "title": "Claude Remotion Skill — haidrrrry",
+      "repo": "https://github.com/haidrrrry/claude-remotion-skill.git",
+      "commit": "1dcbe5e",
+      "skills_path": ".",
+      "include": [
+        "remotion-motion-graphics"
+      ],
+      "license": "MIT",
+      "short": "haid",
+      "attribution": "Copyright (c) haidrrrry",
+      "homepage": "https://github.com/haidrrrry/claude-remotion-skill",
+      "note": "Uno de los skills de motion más rigurosos: prohíbe interpolación lineal plana, exige springs/bezier, coreografía escalonada, grano y viñeta, y un bucle obligatorio de verificación con FFmpeg (render → frames → inspección → corrección). 17 patrones de movimiento y theme.ts."
+    },
+    {
+      "id": "remotion-dev-skills",
+      "title": "Remotion Agent Skills",
+      "repo": "https://github.com/remotion-dev/skills.git",
+      "commit": "6f55706",
+      "skills_path": "skills",
+      "license": "",
+      "short": "remotion",
+      "attribution": "Copyright Remotion",
+      "homepage": "https://github.com/remotion-dev/skills",
+      "note": "13 skills oficiales de Remotion: creación, captions, mapas, interactividad, multimedia, render y mejores prácticas. AVISO: el repositorio NO declara licencia (uso local) y Remotion exige licencia de empresa según su propio modelo; la skill remotion-license explica cuál aplica."
+    },
+    {
+      "id": "reason-machines-design",
+      "title": "Design Skills — reason-machines (antes Aradotso)",
+      "repo": "https://github.com/reason-machines/design-skills.git",
+      "commit": "741547f",
+      "skills_path": "skills",
+      "include": [
+        "adobe-indesign-2026-workflow"
+      ],
+      "license": "MIT",
+      "short": "rm",
+      "attribution": "Copyright (c) reason-machines",
+      "homepage": "https://github.com/reason-machines/design-skills",
+      "note": "De 121 skills se toma sólo adobe-indesign-2026-workflow: páginas maestras, estilos anidados, sangrado, CMYK y preflight a 300 DPI. El resto es generación visual genérica que ya cubren otros departamentos. El repositorio Aradotso/design-skills redirige aquí."
+    },
+    {
+      "id": "innei-writing",
+      "title": "Innei SKILL — Writing",
+      "repo": "https://github.com/Innei/SKILL.git",
+      "commit": "277c9ef",
+      "skills_path": "skills/writing",
+      "include": [
+        "generate-design-md"
+      ],
+      "license": "",
+      "short": "innei",
+      "attribution": "Copyright Innei",
+      "homepage": "https://github.com/Innei/SKILL",
+      "note": "generate-design-md: especificación canónica de sistemas editoriales, escalas tipográficas, interlineado y jerarquía de lectura. AVISO: repositorio personal sin licencia declarada → uso local, no redistribuir."
+    },
+    {
+      "id": "elevenlabs-skills",
+      "title": "ElevenLabs Skills",
+      "repo": "https://github.com/elevenlabs/skills.git",
+      "commit": "97478d1",
+      "skills_path": ".",
+      "include": [
+        "music",
+        "sound-effects",
+        "text-to-speech",
+        "dubbing",
+        "speech-to-text",
+        "voice-changer",
+        "voice-isolator"
+      ],
+      "license": "MIT",
+      "short": "11l",
+      "attribution": "Copyright ElevenLabs",
+      "homepage": "https://github.com/elevenlabs/skills",
+      "note": "Composición musical, diseño de SFX, síntesis de voz, doblaje, transcripción, cambio de voz y aislamiento. Requiere clave de API de ElevenLabs: sin ella se redacta y se planifica, no se genera."
+    },
+    {
+      "id": "bitwize-music",
+      "title": "AI Music Skills — bitwize",
+      "repo": "https://github.com/bitwize-music-studio/claude-ai-music-skills.git",
+      "commit": "01463d3",
+      "skills_path": "skills",
+      "license": "CC0-1.0",
+      "short": "bw",
+      "attribution": "CC0 — dominio público",
+      "homepage": "https://github.com/bitwize-music-studio/claude-ai-music-skills",
+      "note": "61 skills de ingeniería musical: letra, ingeniería para Suno, mezcla, mastering con objetivos de LUFS y curvas por plataforma, y flujo de álbum. CC0: sin obligación de atribución, se conserva por cortesía."
+    },
+    {
+      "id": "panaversity-supply-chain",
+      "title": "Supply Chain — Panaversity",
+      "repo": "https://github.com/panaversity/agentfactory-business-plugins.git",
+      "commit": "4497a99",
+      "skills_path": "supply-chain/skills",
+      "license": "Apache-2.0",
+      "short": "pansc",
+      "attribution": "Copyright Panaversity — The AI Agent Factory",
+      "homepage": "https://github.com/panaversity/agentfactory-business-plugins",
+      "note": "8 skills de cadena de suministro: brief ejecutivo, conciliación de facturas, diseño de red, análisis de gasto, riesgo de proveedor, evaluación y comunicación de proveedores, logística. Mismo repositorio que el pack de ventas, otra ruta."
+    },
+    {
+      "id": "ecc-inventory",
+      "title": "ECC — Inventory & Demand",
+      "repo": "https://github.com/affaan-m/ECC.git",
+      "commit": "3f14a10",
+      "skills_path": "skills",
+      "include": [
+        "inventory-demand-planning"
+      ],
+      "license": "MIT",
+      "short": "ecc",
+      "attribution": "Copyright (c) affaan-m",
+      "homepage": "https://github.com/affaan-m/ECC",
+      "note": "De 327 skills se toma sólo inventory-demand-planning: previsión de demanda, presupuesto de inventario, GMROI y equilibrio entre capacidad de almacén y finanzas."
+    },
+    {
+      "id": "agentlogistics",
+      "title": "AgentLogistics",
+      "repo": "https://github.com/jeremylongworth-source/AgentLogistics.git",
+      "commit": "509e6cf",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "alog",
+      "attribution": "Copyright (c) jeremylongworth-source",
+      "homepage": "https://github.com/jeremylongworth-source/AgentLogistics",
+      "note": "Skills atómicas de operación diaria, con dos niveles: skills/<categoría>/<skill>/. El repositorio tiene 143 hojas; se toman cuatro categorías (control de inventario, reposición y picking, logística inversa, almacenamiento) mediante include + depth=2. El resto se puede añadir ampliando include.",
+      "depth": 2,
+      "include": [
+        "inventory-control",
+        "replenishment-picking",
+        "reverse-logistics",
+        "storage-warehousing"
+      ]
+    },
+    {
+      "id": "rampstack-brand",
+      "title": "Claude Skills — rampstackco (familia de marca)",
+      "repo": "https://github.com/rampstackco/claude-skills.git",
+      "commit": "9d281db",
+      "skills_path": "skills",
+      "include": [
+        "brand-identity",
+        "brand-style-guide",
+        "brand-archetype-system",
+        "brand-discovery",
+        "brand-ideation",
+        "brand-voice",
+        "logo-design",
+        "art-direction",
+        "design-standards"
+      ],
+      "license": "MIT",
+      "short": "ramp",
+      "attribution": "Copyright (c) rampstackco",
+      "homepage": "https://github.com/rampstackco/claude-skills",
+      "note": "El repositorio tiene 108 skills de todo el ciclo web (SEO, analítica, QA, experimentación). Entran las 9 de marca. brand-identity exige pruebas duras: legibilidad a 16 px en favicon, reproducción a una tinta, prueba de silueta, contraste AA 4.5:1, licenciamiento de fuentes y entrega en carpetas."
+    },
+    {
+      "id": "arnabbagxd-brand",
+      "title": "Brand Building Skills — arnabbagxd",
+      "repo": "https://github.com/arnabbagxd/brand-building-skills.git",
+      "commit": "4a0a8b5",
+      "skills_path": "skills",
+      "include": [
+        "brand-architecture",
+        "brand-audit",
+        "brand-context",
+        "brand-guidelines",
+        "brand-identity",
+        "brand-launch",
+        "brand-manifesto",
+        "brand-measurement",
+        "brand-messaging",
+        "brand-naming",
+        "brand-packaging",
+        "brand-partnerships",
+        "brand-positioning",
+        "brand-story",
+        "brand-strategy",
+        "brand-voice",
+        "competitor-branding",
+        "rebranding",
+        "target-audience",
+        "personal-brand"
+      ],
+      "license": "MIT",
+      "short": "arnab",
+      "attribution": "Copyright (c) arnabbagxd",
+      "homepage": "https://github.com/arnabbagxd/brand-building-skills",
+      "note": "Brief de marca en 8 módulos, del Identity Strategy Statement a las aplicaciones (packaging, papelería, redes), con prohibición expresa de adjetivos vagos. Se excluyen las 9 skills de medios (google-ads, meta-ads, email, influencer, aso, d2c, ugc, whatsapp) que pertenecen a Marketing Digital."
+    },
+    {
+      "id": "skillmedev-brand",
+      "title": "Brand Visual Identity — SkillMedev",
+      "repo": "https://github.com/SkillMedev/brand-visual-identity.git",
+      "commit": "8b43882",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "smev",
+      "attribution": "Copyright (c) SkillMedev",
+      "homepage": "https://github.com/SkillMedev/brand-visual-identity",
+      "note": "8 skills de identidad visual: manuales accionables con matriz 'es / no es', listas 'di esto / no digas esto' y reglas con ejemplos de mal uso. Incluye paleta, tipografía, iconos, moodboard y jerarquía visual."
+    },
+    {
+      "id": "isometric-game-skills",
+      "title": "Isometric Game Skills — 0xheycat",
+      "repo": "https://github.com/0xheycat/isometric-game-skills.git",
+      "commit": "PLACEHOLDER",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "iso",
+      "attribution": "Copyright (c) 0xheycat",
+      "homepage": "https://github.com/0xheycat/isometric-game-skills",
+      "note": "21 skills de isométrico para agentes: renderer Canvas2D, depth sorting, pathfinding, sprites de personaje/objeto/edificio, autotiling, atlas, picking, cámara y rendimiento. Es la base técnica de la oficina; MIT."
+    },
+    {
+      "id": "leonxlnx-taste-skill",
+      "title": "Taste Skill — Leonxlnx",
+      "repo": "https://github.com/leonxlnx/taste-skill.git",
+      "commit": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "taste",
+      "attribution": "Copyright (c) 2026 Leonxlnx",
+      "homepage": "https://github.com/leonxlnx/taste-skill",
+      "note": "Anti-slop de frontend: dirección de arte con voz propia, fotografía real, UI de producto real y una puerta de calidad que se ejecuta en un navegador de verdad. Trae hook Stop con gate.mjs, referencias de copy, motion y efectos, y una biblioteca de paletas y tipografías.",
+      "department": "diseno-producto-ux-ui"
+    },
+    {
+      "id": "gamedev-skills",
+      "title": "Game Development Skills — gamedev-skills",
+      "repo": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
+      "commit": "c6ca6c4",
+      "skills_path": "skills",
+      "depth": 2,
+      "license": "Apache-2.0",
+      "short": "gd",
+      "attribution": "Copyright (c) gamedev-skills",
+      "homepage": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "note": "80 skills de desarrollo de videojuegos: disciplinas (IA, física, game feel, UI), motores (Godot, Unity, Unreal, Phaser, Roblox, Bevy, Ebitengine, Defold, LÖVE, pygame, three.js), géneros (roguelike, metroidvania, plataformas, terror, RPG) y flujos (publicar en Steam/itch, prototipo rápido, game jam)."
+    },
+    {
+      "id": "vgrichina-re-skill",
+      "title": "RE Session Skill — vgrichina",
+      "repo": "https://github.com/vgrichina/re-skill.git",
+      "commit": "64c3bff",
+      "skills_path": ".",
+      "single": true,
+      "name": "re",
+      "license": "MIT",
+      "short": "re",
+      "attribution": "Copyright (c) 2025 vgrichina",
+      "homepage": "https://github.com/vgrichina/re-skill",
+      "note": "Sesión de ingeniería inversa sobre binarios: desensamblar, anotar, extraer assets, montar emulador y portar a web. Esqueleta REVERSE.md, dead_ends.md, labels.csv y un bucle re_loop.sh."
+    },
+    {
+      "id": "anatomy-isometric",
+      "title": "Anatomy — Anatomy-Skill",
+      "repo": "https://github.com/Anatomy-Skill/Anatomy-Agent-Skill.git",
+      "commit": "56b1800",
+      "skills_path": ".",
+      "single": true,
+      "name": "anatomy",
+      "license": "MIT",
+      "short": "anatomy",
+      "attribution": "Copyright (c) Anatomy Skill",
+      "homepage": "https://github.com/Anatomy-Skill/Anatomy-Agent-Skill",
+      "note": "Figuras isométricas SVG interactivas que explican un concepto técnico como objeto físico, con movimiento easeado y lectura en vivo. Necesita Node 20.10+ y Chrome/Chromium para sus comprobaciones. Excluye la publicación automática en la galería de la comunidad: sólo se usa la pieza local."
+    },
+    {
+      "id": "reanimate",
+      "title": "Reanimate — NiazMorshed2007",
+      "repo": "https://github.com/NiazMorshed2007/reanimate.git",
+      "commit": "3f7a55a",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "reanimate",
+      "attribution": "Copyright (c) Niaz Morshed",
+      "homepage": "https://github.com/NiazMorshed2007/reanimate",
+      "note": "Clona una sección, widget o animación desde una URL, video, gif o Lottie y la reconstruye cuadro a cuadro en el código del usuario; graba el clon y lo compara con la referencia hasta que la curva de tiempo y el layout cuadran. Cierra el hueco entre 'se parece' y 'se mueve igual'."
+    },
+    {
+      "id": "alirezarezvani-ad-creative",
+      "title": "Ad Creative — alirezarezvani (de claude-skills)",
+      "repo": "https://github.com/alirezarezvani/claude-skills.git",
+      "commit": "f565e66",
+      "skills_path": "marketing-skill/skills",
+      "include": [
+        "ad-creative"
+      ],
+      "license": "MIT",
+      "short": "alireza",
+      "attribution": "Copyright (c) Alireza Rezvani",
+      "homepage": "https://github.com/alirezarezvani/claude-skills",
+      "note": "El repositorio tiene más de 400 skills; se toma SÓLO ad-creative (concepto y producción de pieza publicitaria). Choca de nombre con el ad-creative de Corey Haines, que ya está vendoreado: entra como ad-creative-alireza. El resto del catálogo no se instala."
+    },
+    {
+      "id": "realkimbarrett-advertising",
+      "title": "Advertising Skills — Kim Barrett",
+      "repo": "https://github.com/realkimbarrett/advertising-skills.git",
+      "commit": "45f4a4a",
+      "skills_path": "skills",
+      "depth": 2,
+      "license": "None declared (uso local)",
+      "short": "kim",
+      "attribution": "Copyright (c) Kim Barrett",
+      "homepage": "https://github.com/realkimbarrett/advertising-skills",
+      "note": "12 skills de respuesta directa en cinco familias: copy-chief (headline matrix, mechanism builder, objection crusher, mapa de conciencia de Schwartz), foundations (avatar y oferta), operator-os (ángulos, ruta de conversión, diagnóstico, creativo que detiene el scroll), orquestador de embudo completo y QA de lenguaje genérico. No declara licencia: uso local, verificar antes de redistribuir."
+    },
+    {
+      "id": "dragoon-taste-skills",
+      "title": "Taste Skills — Dragoon0x",
+      "repo": "https://github.com/Dragoon0x/taste-skills.git",
+      "commit": "bb8bf6b",
+      "skills_path": "skills",
+      "depth": 2,
+      "license": "MIT",
+      "short": "dragoon",
+      "attribution": "Copyright (c) Dragoon0x",
+      "homepage": "https://github.com/Dragoon0x/taste-skills",
+      "note": "41 skills de criterio visual en 10 familias: percepción, análisis, juicio (taste-vs-tendencias, ranking, trade-offs), lenguaje visual, tipografía, interacción, articulación de la crítica, construcción de referencias y práctica de equipo. Es el marco de 'por qué esto está bien' que faltaba junto a las skills de ejecución."
+    },
+    {
+      "id": "chosen-design-board",
+      "title": "Design Board — Chosen9115",
+      "repo": "https://github.com/Chosen9115/design-board.git",
+      "commit": "0987760",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "board",
+      "attribution": "Copyright (c) Chosen9115",
+      "homepage": "https://github.com/Chosen9115/design-board",
+      "note": "Consejo de crítica: un orquestador más seis personalidades de dirección de diseño que juzgan una UI y luego la corrigen. Las personas están escritas como personajes de crítica, no impersonan a nadie en la entrega; son puntos de vista distintos sobre la misma pantalla."
+    },
+    {
+      "id": "sapling-designer-type",
+      "title": "Designer Type — SaplingSticky",
+      "repo": "https://github.com/SaplingSticky/designer-type.git",
+      "commit": "753d35c",
+      "skills_path": ".",
+      "single": true,
+      "name": "designer-type",
+      "license": "MIT",
+      "short": "sapling",
+      "attribution": "Copyright (c) Sapling",
+      "homepage": "https://github.com/SaplingSticky/designer-type",
+      "note": "Socio de pensamiento de diseño: palabras clave de búsqueda, referencias de estilo, paletas y crítica estructurada. Declara explícitamente que NO genera imágenes ni decide por el diseñador; sirve para abrir territorio, no para cerrar pieza."
+    },
+    {
+      "id": "thecsiz-tastemaker",
+      "title": "Tastemaker — Thecsiz",
+      "repo": "https://github.com/Thecsiz/tastemaker.git",
+      "commit": "e39f724",
+      "skills_path": "skills",
+      "license": "NOASSERTION (ver _licenses/thecsiz-tastemaker-LICENSE.txt)",
+      "short": "thecsiz",
+      "attribution": "Copyright (c) Thecsiz",
+      "homepage": "https://github.com/Thecsiz/tastemaker",
+      "note": "Escalera completa del criterio: reglas medibles de oficio (CR-NNN), principios de taste (TS-NNN) y trade-offs rankeados (TR-NNN). Decide si una pieza está bien hecha, si tiene punto de vista y si debería existir. Licencia no estándar: se guarda el archivo y se revisa antes de redistribuir."
+    },
+    {
+      "id": "cris-taste-skill",
+      "title": "Taste Skill — CrisAlva1414",
+      "repo": "https://github.com/CrisAlva1414/taste-skill.git",
+      "commit": "ce26fc2",
+      "skills_path": "skills",
+      "license": "MIT",
+      "short": "cris",
+      "attribution": "Copyright (c) CrisAlva1414",
+      "homepage": "https://github.com/CrisAlva1414/taste-skill",
+      "note": "13 skills de dirección estética en español: taste-skill y su v1, brandkit, brutalist, minimalist, soft, redesign, image-to-code, generación de frontend web y móvil, stitch y output. Es el paquete en castellano que faltaba; el taste-skill de Leonxlnx ya vendoreado es otro y conserva su carpeta design-taste-frontend-taste."
+    },
+    {
+      "id": "pbakaus-impeccable",
+      "title": "Impeccable — Patrick Bakaus",
+      "repo": "https://github.com/pbakaus/impeccable.git",
+      "commit": "2fc5e14",
+      "skills_path": ".claude/skills",
+      "license": "Apache-2.0",
+      "short": "pbakaus",
+      "attribution": "Copyright (c) Patrick Bakaus",
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "note": "Vocabulario de diseño para el agente: shape, audit, critique, polish, bolder, quieter, typeset y el resto de comandos, con scripts y referencias propias. Choca de nombre con el estilo 'impeccable' del pack bergside (otra cosa, ya instalado), así que entra como impeccable-pbakaus. Sustituye la copia manual 4.1.1 que vivía suelta en ~/.claude/skills y ~/.codex/skills."
+    }
+  ]
+}

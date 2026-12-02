@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MogaGod Agency — Oficina</title>
+<style>
+  :root { --ink:#1b1f27; --paper:#f7f6f2; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--paper); color:var(--ink);
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; overflow:hidden; }
+  #c { display:block; }
+  header { position:fixed; left:22px; top:18px; z-index:5; }
+  h1 { font-size:14px; letter-spacing:.16em; text-transform:uppercase; margin:0 0 3px; font-weight:700; }
+  .sub { font-size:11.5px; opacity:.55; }
+  #hud { position:fixed; right:18px; top:18px; z-index:5; width:248px; background:rgba(255,255,255,.9);
+    border:1px solid #e4e2da; border-radius:12px; padding:12px 14px; backdrop-filter:blur(8px);
+    box-shadow:0 8px 24px rgba(20,25,30,.07); font-size:12px; }
+  #hud .row { display:flex; justify-content:space-between; gap:8px; padding:2px 0; }
+  #hud .k { opacity:.55; }
+  #live { margin-top:8px; padding-top:8px; border-top:1px solid #eae8e0; }
+  #live .eng { font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:10px; }
+  #panel { position:fixed; left:20px; bottom:18px; z-index:5; width:286px; background:#fff;
+    border:1px solid #e4e2da; border-radius:12px; padding:14px; box-shadow:0 10px 30px rgba(20,25,30,.09);
+    font-size:12px; display:none; }
+  #panel h2 { margin:0 0 2px; font-size:14px; }
+  #panel .slug { font-family:ui-monospace,monospace; font-size:10px; opacity:.5; }
+  #panel ul { margin:8px 0 0; padding-left:16px; }
+  #panel li { margin:2px 0; }
+  footer { position:fixed; right:18px; bottom:16px; font-size:11px; opacity:.45; z-index:5; }
+</style>
+</head>
+<body>
+<script type="application/json" id="dept-fallback">{"floor": {"width": 30, "depth": 22, "cell": 2}, "center": {"x": 15, "z": 11}, "departments": [{"n": 1, "slug": "branding-identidad", "name": "Branding e Identidad", "short": "Branding", "color": "#a855f7", "x": 5, "z": 4, "agents": ["creative-director", "research-director"]}, {"n": 2, "slug": "investigacion-analisis", "name": "Investigación y Análisis", "short": "Research", "color": "#38bdf8", "x": 11, "z": 4, "agents": ["research-director", "visual-analyst", "audiovisual-analyst", "trend-analyst"]}, {"n": 3, "slug": "redaccion-publicitaria", "name": "Redacción Publicitaria", "short": "Copy", "color": "#f472b6", "x": 17, "z": 4, "agents": ["creative-director", "research-director"]}, {"n": 4, "slug": "diseno-grafico-digital", "name": "Diseño Gráfico y Digital", "short": "Gráfico", "color": "#f59e0b", "x": 23, "z": 4, "agents": ["creative-director", "visual-analyst"]}, {"n": 5, "slug": "ilustracion-arte-digital", "name": "Ilustración y Arte Digital", "short": "Ilustración", "color": "#fb7185", "x": 5, "z": 8, "agents": ["creative-director"]}, {"n": 6, "slug": "fotografia-producto", "name": "Fotografía de Producto", "short": "Foto", "color": "#22d3ee", "x": 11, "z": 8, "agents": ["creative-director", "visual-analyst"]}, {"n": 7, "slug": "diseno-producto-ux-ui", "name": "Diseño de Producto (UX/UI)", "short": "UX/UI", "color": "#818cf8", "x": 23, "z": 8, "agents": ["luxury-web-architect"]}, {"n": 8, "slug": "animacion-motion", "name": "Animación y Motion", "short": "Motion", "color": "#c084fc", "x": 5, "z": 12, "agents": ["motion-vfx-master"]}, {"n": 9, "slug": "diseno-editorial", "name": "Diseño Editorial", "short": "Editorial", "color": "#d97706", "x": 11, "z": 12, "agents": ["creative-director"]}, {"n": 10, "slug": "produccion-audiovisual", "name": "Producción Audiovisual", "short": "Audiovisual", "color": "#34d399", "x": 19, "z": 12, "agents": ["motion-vfx-master", "audiovisual-analyst"]}, {"n": 11, "slug": "produccion-audio-musica", "name": "Producción de Audio", "short": "Audio", "color": "#2dd4bf", "x": 25, "z": 12, "agents": ["audio-sound-architect"]}, {"n": 12, "slug": "redes-sociales", "name": "Redes Sociales", "short": "Redes", "color": "#60a5fa", "x": 5, "z": 16, "agents": ["creative-director", "trend-analyst"]}, {"n": 13, "slug": "marketing-digital", "name": "Marketing Digital", "short": "Marketing", "color": "#fbbf24", "x": 11, "z": 16, "agents": ["creative-director", "research-director"]}, {"n": 14, "slug": "seo-posicionamiento", "name": "SEO y Posicionamiento", "short": "SEO", "color": "#4ade80", "x": 17, "z": 16, "agents": ["jarvis-code", "research-director"]}, {"n": 15, "slug": "logistica-inventario", "name": "Logística e Inventario", "short": "Logística", "color": "#94a3b8", "x": 23, "z": 16, "agents": ["research-director"]}, {"n": 16, "slug": "diseno-3d", "name": "Diseño 3D", "short": "3D", "color": "#a78bfa", "x": 5, "z": 19, "agents": ["motion-vfx-master"]}, {"n": 17, "slug": "desarrollo-software", "name": "Desarrollo de Software", "short": "Dev", "color": "#64748b", "x": 11, "z": 19, "agents": ["jarvis-code"]}, {"n": 18, "slug": "desarrollo-multimedia", "name": "Desarrollo Multimedia", "short": "Conectores", "color": "#e879f9", "x": 18, "z": 19, "agents": ["jarvis-code"]}, {"n": 19, "slug": "produccion-multimedia-ia", "name": "Producción Multimedia IA", "short": "Prod. IA", "color": "#d946ef", "x": 24, "z": 19, "agents": ["ai-multimedia-producer"], "live": true}, {"n": 20, "slug": "clientes", "name": "Clientes", "short": "Clientes", "color": "#0ea5e9", "x": 17, "z": 19, "agents": ["memory-keeper"]}]}</script>
+<canvas id="c"></canvas>
+<header>
+  <h1>MogaGod Agency</h1>
+  <div class="sub"><span id="s-depts">—</span> departamentos · <span id="s-agents">—</span> agentes · Moga al centro</div>
+</header>
+<div id="hud">
+  <div class="row"><span class="k">Departamentos</span><span id="h-depts">—</span></div>
+  <div class="row"><span class="k">Agentes en planta</span><span id="h-agents">—</span></div>
+  <div class="row"><span class="k">Salas activas</span><span id="h-live">0</span></div>
+  <div id="live">
+    <div class="eng" id="l-eng">sin generación activa</div>
+    <div id="l-text" style="opacity:.65;margin-top:3px">—</div>
+  </div>
+</div>
+<div id="panel">
+  <h2 id="p-name"></h2>
+  <div class="slug" id="p-slug"></div>
+  <ul id="p-agents"></ul>
+  <div id="p-last" style="margin-top:8px;font-size:11px;opacity:.65"></div>
+</div>
+<footer>clic en una sala · arrastrar para mover · rueda para acercar</footer>
+
+<script>
+/* ───────────────────────────────────────────── isométrico y utilidades */
+const ISO = { cos: Math.cos(Math.PI / 6), sin: 0.5 };
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+let data = null, rooms = [], scale = 18, ox = 0, oy = 0, drag = null, hover = null, selected = null;
+let activity = {}, lastLog = {}, live = { engine: "idle", text: "" };
+
+const iso = (x, z, y = 0) => [
+  ox + (x - z) * ISO.cos * scale,
+  oy + (x + z) * ISO.sin * scale - y * scale,
+];
+const shade = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.max(0, Math.min(255, (n >> 16) + a));
+  const g = Math.max(0, Math.min(255, ((n >> 8) & 255) + a));
+  const b = Math.max(0, Math.min(255, (n & 255) + a));
+  return `rgb(${r},${g},${b})`;
+};
+const hexA = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+};
+function poly(pts, fill, stroke, lw = 1) {
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+/** Prisma: cara superior + dos laterales visibles. */
+function box(x, z, w, d, h, top, side, y0 = 0) {
+  const A = iso(x - w / 2, z - d / 2, y0), B = iso(x + w / 2, z - d / 2, y0);
+  const C = iso(x + w / 2, z + d / 2, y0), D = iso(x - w / 2, z + d / 2, y0);
+  const At = iso(x - w / 2, z - d / 2, y0 + h), Bt = iso(x + w / 2, z - d / 2, y0 + h);
+  const Ct = iso(x + w / 2, z + d / 2, y0 + h), Dt = iso(x - w / 2, z + d / 2, y0 + h);
+  poly([D, C, Ct, Dt], shade(side, -8), null);
+  poly([B, C, Ct, Bt], shade(side, -26), null);
+  poly([At, Bt, Ct, Dt], top, null);
+}
+function shadow(x, z, r = 5) {
+  const [px, py] = iso(x, z, 0);
+  ctx.fillStyle = "rgba(28,32,40,.10)";
+  ctx.beginPath(); ctx.ellipse(px, py, r, r * 0.45, 0, 0, 7); ctx.fill();
+}
+function figure(x, z, color, s = 1) {
+  const [px, py] = iso(x, z, 0);
+  const h = 12.5 * s;
+  shadow(x, z, 4.2 * s);
+  ctx.fillStyle = "#31353f";
+  ctx.beginPath(); ctx.roundRect(px - 2.1 * s, py - h * 0.42, 4.2 * s, h * 0.42, 1.5 * s); ctx.fill();
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.roundRect(px - 3.2 * s, py - h * 0.74, 6.4 * s, h * 0.5, 2.2 * s); ctx.fill();
+  ctx.fillStyle = "#cfa47c";
+  ctx.beginPath(); ctx.arc(px, py - h * 0.86, 2.9 * s, 0, 7); ctx.fill();
+}
+function chair(x, z, s = 1) {
+  box(x, z, 0.55 * s, 0.55 * s, 0.35 * s, "#4a4f5a", "#3a3f49");
+  const [px, py] = iso(x, z, 0.7 * s);
+  ctx.fillStyle = "#565c68";
+  ctx.beginPath(); ctx.roundRect(px - 4 * s, py - 8 * s, 8 * s, 7 * s, 2 * s); ctx.fill();
+}
+function deskAt(x, z, w, d, topColor = "#c9a97e") {
+  box(x, z, w, d, 0.55, topColor, "#a88a63");
+  // patas
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const [px, py] = iso(x + sx * (w / 2 - 0.15), z + sz * (d / 2 - 0.15), 0);
+    ctx.fillStyle = "#8f7657"; ctx.fillRect(px - 1, py, 2, 6);
+  }
+  // monitor doble
+  const [mx, my] = iso(x, z, 0.55);
+  const mw = 15;
+  ctx.save(); ctx.translate(mx, my - 2);
+  ctx.fillStyle = "#2b303a"; ctx.beginPath(); ctx.roundRect(-mw - 1, -13, mw * 2 + 2, 12, 2); ctx.fill();
+  ctx.fillStyle = "#111722"; ctx.beginPath(); ctx.roundRect(-mw + 1, -12, mw - 2, 9, 1); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(1, -12, mw - 2, 9, 1); ctx.fill();
+  ctx.restore();
+}
+function rack(x, z) {
+  shadow(x, z, 4);
+  box(x, z, 1.0, 0.85, 1.9, "#20242c", "#161a21");
+  const [px, py] = iso(x, z, 0.95);
+  for (let i = 0; i < 6; i++) {
+    ctx.fillStyle = i % 2 ? "#42e08a" : "#4f9dff";
+    ctx.globalAlpha = 0.8;
+    ctx.fillRect(px - 3, py - 6 + i * 4, 6, 1.4);
+  }
+  ctx.globalAlpha = 1;
+}
+function plant(x, z) {
+  shadow(x, z, 5);
+  const [px, py] = iso(x, z, 0.45);
+  ctx.fillStyle = "#7fa877";
+  for (let i = 0; i < 4; i++) {
+    ctx.beginPath();
+    ctx.ellipse(px + Math.cos(i * 1.6) * 3.2, py - 5 + Math.sin(i * 1.6) * 2.2, 3.6, 5.8, i * 0.7, 0, 7);
+    ctx.fill();
+  }
+  ctx.fillStyle = "#c2b9a8"; ctx.beginPath(); ctx.roundRect(px - 3.6, py + 1, 7.2, 4.6, 1.6); ctx.fill();
+}
+function sofa(x, z, w = 1.8) {
+  box(x, z, w, 0.75, 0.4, "#9aa3b2", "#7d8798");
+  box(x, z - 0.28, w, 0.22, 0.62, "#a8b0be", "#8b95a5");
+}
+function shelf(x, z) {
+  box(x, z, 0.9, 0.35, 1.5, "#8a6f52", "#6f5942");
+  const [px, py] = iso(x, z, 0.75);
+  for (let i = 0; i < 3; i++) {
+    ctx.fillStyle = ["#d9c7a3", "#c9b58e", "#e2d3b4"][i];
+    ctx.fillRect(px - 6, py - 8 + i * 5, 12, 2);
+  }
+}
+function speaker(x, z) {
+  const [px, py] = iso(x, z, 0);
+  ctx.fillStyle = "#3a3f48"; ctx.fillRect(px - 1.2, py - 14, 2.4, 14);
+  box(x, z, 0.5, 0.42, 0.8, "#22262e", "#181c22", 0.7);
+}
+/** Mampara de cristal con marco metálico. */
+function glass(x1, z1, x2, z2, h = 1.7) {
+  const A = iso(x1, z1, 0), B = iso(x2, z2, 0), At = iso(x1, z1, h), Bt = iso(x2, z2, h);
+  ctx.globalAlpha = 0.30;
+  poly([A, B, Bt, At], "#d5e9ef", null);
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = "#5f6a78"; ctx.lineWidth = 1.1;
+  ctx.beginPath(); ctx.moveTo(At[0], At[1]); ctx.lineTo(Bt[0], Bt[1]); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+  for (const t of [0.25, 0.5, 0.75]) {
+    const b = iso(x1 + (x2 - x1) * t, z1 + (z2 - z1) * t, 0);
+    const u = iso(x1 + (x2 - x1) * t, z1 + (z2 - z1) * t, h);
+    ctx.strokeStyle = "rgba(95,106,120,.55)";
+    ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(u[0], u[1]); ctx.stroke();
+  }
+}
+/** Conducto del hall a la sala: ortogonal con esquina redondeada y pulso. */
+function dots(from, to, color, speed = 0, active = false) {
+  // Solo existen cuando hay trabajo en curso
+  if (!active) return;
+  const steps = 12;
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const u = i / steps;
+    let x, z;
+    if (u < 0.5) {
+      const uu = u * 2;
+      x = from.x + (to.x - from.x) * uu;
+      z = from.z;
+    } else {
+      const uu = (u - 0.5) * 2;
+      x = to.x;
+      z = from.z + (to.z - from.z) * uu;
+    }
+    pts.push({ x, z, u });
+  }
+  for (const p of pts) {
+    const [px, py] = iso(p.x, p.z, 0);
+    const glow = 0.3 + 0.7 * p.u;
+    const radius = 2.5 + 1.5 * p.u;
+    const g = ctx.createRadialGradient(px, py, 0, px, py, radius * scale);
+    g.addColorStop(0, hexA(color, glow * 0.6));
+    g.addColorStop(1, hexA(color, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(px, py, radius * scale, 0, 7); ctx.fill();
+    ctx.fillStyle = hexA(color, glow);
+    ctx.beginPath(); ctx.arc(px, py, Math.max(1.2, 1.8 * scale * (0.5 + 0.5 * p.u)), 0, 7); ctx.fill();
+  }
+  const [fx, fy] = iso(to.x, to.z, 0);
+  const pulse = 0.6 + 0.4 * Math.sin(speed / 200);
+  const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, 12 * scale);
+  g.addColorStop(0, hexA(color, pulse * 0.9));
+  g.addColorStop(1, hexA(color, 0));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(fx, fy, 12 * scale, 0, 7); ctx.fill();
+}
+
+/* ───────────────────────────────────────────── planta: perímetro + hall */
+const COL_W = 5.8, ROW_D = 4.8, W = COL_W * 6, D = ROW_D * 6, HALL = { w: W - COL_W * 2, d: D - ROW_D * 2 };
+function buildRooms(deps) {
+  const out = [];
+  const put = (d, x, z, side) => {
+    if (!d) return;
+    out.push({ ...d, cx: x, cz: z, side, w: COL_W - 0.35, d: ROW_D - 0.35 });
+  };
+  for (let i = 0; i < 6; i++) put(deps[i], i * COL_W + COL_W / 2, ROW_D / 2, "top");
+  for (let i = 0; i < 6; i++) put(deps[6 + i], i * COL_W + COL_W / 2, D - ROW_D / 2, "bottom");
+  for (let i = 0; i < 4; i++) put(deps[12 + i], COL_W / 2, ROW_D + i * ROW_D + ROW_D / 2, "left");
+  for (let i = 0; i < 4; i++) put(deps[16 + i], W - COL_W / 2, ROW_D + i * ROW_D + ROW_D / 2, "right");
+  return out.sort((a, b) => (a.cx + a.cz) - (b.cx + b.cz));
+}
+const HALL_C = { x: W / 2, z: D / 2 };
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + "px"; canvas.style.height = innerHeight + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fit();
+}
+function fit() {
+  if (!data) return;
+  const s = Math.min(innerWidth / ((W + D) * ISO.cos) * 0.9, innerHeight / ((W + D) * ISO.sin) * 1.35);
+  scale = s; ox = innerWidth / 2 + 30; oy = innerHeight / 2 - (W + D) * ISO.sin * s * 0.10;
+}
+
+/* ───────────────────────────────────────────── dibujo */
+function draw(t) {
+  requestAnimationFrame(draw);
+  if (!data) return;
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+  // losa y zócalo
+  poly([iso(0, 0), iso(W, 0), iso(W, D), iso(0, D)], "#e9e4d6", null);
+  poly([iso(0, 0), iso(W, 0), iso(W, 0, -0.6), iso(0, 0, -0.6)], "#cfc8b6", null);
+  poly([iso(0, 0), iso(0, D), iso(0, D, -0.6), iso(0, 0, -0.6)], "#c6bfad", null);
+
+  // paredes traseras con ventanas
+  const wallH = 3.2;
+  poly([iso(0, 0), iso(W, 0), iso(W, 0, wallH), iso(0, 0, wallH)], "#f4f1e8", null);
+  poly([iso(0, 0), iso(0, D), iso(0, D, wallH), iso(0, 0, wallH)], "#efebe1", null);
+  for (let i = 0; i < 6; i++) {
+    const x = i * COL_W + 1.2;
+    const a = iso(x, 0, 1.5), b = iso(x + 2.2, 0, 1.5), c = iso(x + 2.2, 0, 2.6), d = iso(x, 0, 2.6);
+    poly([a, b, c, d], "rgba(190,220,235,.75)", "#d8d4c7", 0.8);
+  }
+
+  // suelo de madera en salas + corredor claro
+  for (const r of rooms) {
+    const x0 = r.cx - r.w / 2, x1 = r.cx + r.w / 2, z0 = r.cz - r.d / 2, z1 = r.cz + r.d / 2;
+    poly([iso(x0, z0), iso(x1, z0), iso(x1, z1), iso(x0, z1)], "#e8dcc4", null);
+    for (let k = 0; k < 4; k++) {
+      const zz = z0 + (r.d / 4) * (k + 1);
+      const a = iso(x0, zz), b = iso(x1, zz);
+      ctx.strokeStyle = "rgba(150,125,95,.25)"; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+  }
+  poly([iso(COL_W, ROW_D), iso(W - COL_W, ROW_D), iso(W - COL_W, D - ROW_D), iso(COL_W, D - ROW_D)], "#f3efe4", null);
+
+  // conductos (bajo el mobiliario)
+  for (const r of rooms) {
+    const act = activity[r.slug];
+    dots(HALL_C, { x: r.cx, z: r.cz }, r.color, t, ["working", "blocked"].includes(act?.state));
+  }
+
+  // hall central: caja de cristal y consola
+  const hx0 = HALL_C.x - 3.4, hx1 = HALL_C.x + 3.4, hz0 = HALL_C.z - 2.8, hz1 = HALL_C.z + 2.8;
+  glass(hx0, hz0, hx1, hz0, 2.0); glass(hx0, hz1, hx1, hz1, 2.0);
+  glass(hx0, hz0, hx0, hz1, 2.0); glass(hx1, hz0, hx1, hz1, 2.0);
+  box(HALL_C.x, HALL_C.z, 3.2, 1.2, 0.75, "#3a3f4a", "#2c313a");
+  box(HALL_C.x, HALL_C.z + 0.1, 2.6, 0.5, 0.9, "#454b57", "#343a44");
+  const [hpx, hpy] = iso(HALL_C.x, HALL_C.z, 1.55);
+  const gg = ctx.createRadialGradient(hpx, hpy, 0, hpx, hpy, 46);
+  gg.addColorStop(0, "rgba(125,230,245,.55)"); gg.addColorStop(1, "rgba(125,230,245,0)");
+  ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(hpx, hpy, 46, 0, 7); ctx.fill();
+  ctx.fillStyle = "rgba(170,245,252,.95)";
+  ctx.beginPath(); ctx.arc(hpx, hpy, 9 + Math.sin(t / 400) * 1.3, 0, 7); ctx.fill();
+  ctx.strokeStyle = "rgba(125,230,245,.5)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.ellipse(hpx, hpy + 16, 21, 7.5, 0, 0, 7); ctx.stroke();
+  ctx.font = "700 9px ui-sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#2a6d78";
+  ctx.fillText("MOGA", hpx, hpy + 32);
+
+  // salas (orden por profundidad)
+  for (const r of rooms) {
+    const x0 = r.cx - r.w / 2, x1 = r.cx + r.w / 2, z0 = r.cz - r.d / 2, z1 = r.cz + r.d / 2;
+
+    // mobiliario según oficio
+    if ([15, 17, 18].includes(r.n)) { rack(x1 - 0.85, z0 + 0.85); }
+    if ([10, 11].includes(r.n)) { speaker(x0 + 0.7, z0 + 0.8); speaker(x1 - 0.7, z0 + 0.8); }
+    if ([1, 2, 9].includes(r.n)) { shelf(x0 + 0.7, z1 - 0.7); }
+    if (r.n % 4 === 0) { sofa(x0 + 1.1, z1 - 1.0, 1.6); }
+    plant(x1 - 0.6, z1 - 0.6);
+    if (r.n % 2 === 0) plant(x0 + 0.55, z0 + 0.55);
+
+    deskAt(r.cx, r.cz - 0.5, 2.9, 1.05);
+    for (let i = 0; i < Math.min(r.agents.length, 3); i++) {
+      chair(r.cx - 0.85 + i * 0.85, r.cz + 1.05, 0.85);
+      figure(r.cx - 0.85 + i * 0.85, r.cz + 1.05, r.color, 0.92);
+    }
+
+    // mamparas
+    glass(x0, z0, x1, z0); glass(x0, z1, x1, z1);
+    glass(x0, z0, x0, z1); glass(x1, z0, x1, z1);
+
+    // etiqueta
+    const [lx, ly] = iso(r.cx, z1, 1.78);
+    ctx.font = "600 9.5px ui-sans-serif"; ctx.textAlign = "center";
+    const wl = ctx.measureText(r.short).width + 11;
+    ctx.beginPath(); ctx.roundRect(lx - wl / 2, ly - 10, wl, 14, 4);
+    ctx.fillStyle = "rgba(255,255,255,.94)"; ctx.fill();
+    ctx.strokeStyle = r.color; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = "#1b1f27"; ctx.fillText(r.short, lx, ly);
+
+    // estado
+    const act = activity[r.slug], log = lastLog[r.slug];
+    if (act && act.state !== "idle") {
+      const col = act.state === "blocked" ? "#ef4444" : act.state === "done" ? "#22c55e" : r.color;
+      const [bx, by] = iso(r.cx, r.cz, 2.1);
+      const pulse = 0.45 + 0.35 * Math.abs(Math.sin(t / 320));
+      const g = ctx.createRadialGradient(bx, by, 0, bx, by, 24);
+      g.addColorStop(0, hexA(col, 0.32 * pulse)); g.addColorStop(1, hexA(col, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, 24, 0, 7); ctx.fill();
+      ctx.font = "600 8px ui-sans-serif"; ctx.fillStyle = col;
+      ctx.fillText((act.text || act.state).slice(0, 38), bx, by - 11);
+    } else if (log) {
+      const [bx, by] = iso(r.cx, r.cz, 1.95);
+      ctx.font = "500 7.5px ui-sans-serif"; ctx.fillStyle = "rgba(70,76,88,.55)";
+      ctx.fillText(`último: ${log.action}`.slice(0, 40), bx, by);
+    }
+    if (hover === r.slug) {
+      poly([iso(x0, z0, 2.9), iso(x1, z0, 2.9), iso(x1, z1, 2.9), iso(x0, z1, 2.9)], hexA(r.color, 0.07), hexA(r.color, 0.45), 1.2);
+    }
+    if (selected === r.slug) {
+      poly([iso(x0, z0, 2.95), iso(x1, z0, 2.95), iso(x1, z1, 2.95), iso(x0, z1, 2.95)], null, r.color, 2);
+    }
+  }
+}
+
+/* ───────────────────────────────────────────── interacción */
+canvas.addEventListener("mousemove", (e) => {
+  hover = null;
+  for (const r of rooms) {
+    const [px, py] = iso(r.cx, r.cz, 0.3);
+    if (Math.hypot(e.clientX - px, e.clientY - py) < 42) hover = r.slug;
+  }
+  canvas.style.cursor = hover ? "pointer" : drag ? "grabbing" : "grab";
+});
+canvas.addEventListener("mousedown", (e) => { drag = { x: e.clientX, y: e.clientY, ox, oy }; });
+addEventListener("mouseup", () => { drag = null; });
+addEventListener("mousemove", (e) => {
+  if (!drag) return;
+  ox = drag.ox + (e.clientX - drag.x);
+  oy = drag.oy + (e.clientY - drag.y);
+});
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  scale = Math.min(40, Math.max(8, scale * (e.deltaY > 0 ? 0.94 : 1.06)));
+}, { passive: false });
+canvas.addEventListener("click", () => {
+  selected = hover;
+  const p = document.getElementById("panel");
+  if (!selected) { p.style.display = "none"; return; }
+  const r = rooms.find((x) => x.slug === selected);
+  p.style.display = "block";
+  document.getElementById("p-name").textContent = r.name;
+  document.getElementById("p-slug").textContent = r.slug;
+  document.getElementById("p-agents").innerHTML = r.agents.map((a) => `<li>${a}</li>`).join("");
+  const log = lastLog[r.slug];
+  document.getElementById("p-last").textContent = log ? `Último: ${log.status} · ${log.action}` : "";
+});
+
+/* ───────────────────────────────────────────── datos y estado */
+function useData(json) {
+  data = json;
+  rooms = buildRooms(json.departments);
+  fit();
+  const n = json.departments.length, ua = new Set(json.departments.flatMap((d) => d.agents)).size;
+  document.getElementById("h-depts").textContent = n;
+  document.getElementById("s-depts").textContent = n;
+  document.getElementById("h-agents").textContent = ua;
+  document.getElementById("s-agents").textContent = ua;
+}
+fetch("./data/departments.json").then((r) => r.json()).then(useData)
+  .catch(() => useData(JSON.parse(document.getElementById("dept-fallback").textContent)));
+fetch("http://localhost:8787/worklog").then((r) => r.json()).then((w) => { lastLog = w.departments || {}; }).catch(() => {});
+fetch("http://localhost:8787/state").then((r) => r.json()).then((s) => {
+  activity = s.departments || {};
+  document.getElementById("h-live").textContent = Object.keys(activity).length;
+  if (s.last) applyLive(s.last);
+}).catch(() => {});
+
+function applyLive(p) {
+  live = p;
+  const eng = document.getElementById("l-eng");
+  eng.textContent = p.engine === "idle" ? "sin generación activa" : p.engine;
+  eng.style.color = p.engine === "idle" ? "#6b7280" : "#a855f7";
+  document.getElementById("l-text").textContent = p.text || "—";
+}
+
+try {
+  const es = new EventSource("http://localhost:8787/events");
+  es.onmessage = (e) => {
+    try {
+      const p = JSON.parse(e.data);
+      if (p.kind === "activity") {
+        activity[p.department] = p;
+        document.getElementById("h-live").textContent = Object.keys(activity).length;
+        return;
+      }
+      applyLive(p);
+    } catch {}
+  };
+} catch {}
+
+addEventListener("resize", resize);
+resize();
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

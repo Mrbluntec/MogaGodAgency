@@ -1,0 +1,101 @@
+{
+  "_comment": "Herramientas externas que el paquete usa. No se instala nada sin aprobación explícita: deps.mjs plan muestra el plan, deps.mjs apply exige --yes o confirmación por elemento.",
+  "dependencies": [
+    {
+      "id": "node",
+      "why": "CLI, MCP, scripts y bus de la oficina",
+      "required": true,
+      "check": "node --version",
+      "min": ">=20",
+      "install": {},
+      "note": "Ya presente si esto se ejecuta."
+    },
+    {
+      "id": "python3",
+      "why": "Scripts de ffmpeg-skill y puentes Flue",
+      "required": true,
+      "check": "python3 --version",
+      "min": ">=3.10",
+      "install": {}
+    },
+    {
+      "id": "ffmpeg",
+      "why": "Montaje, loudness, captions, export por plataforma",
+      "required": true,
+      "check": "ffmpeg -version",
+      "min": ">=6.1",
+      "install": {
+        "darwin": "brew install ffmpeg",
+        "linux": "sudo apt-get install -y ffmpeg"
+      },
+      "size": "~70 MB"
+    },
+    {
+      "id": "flue",
+      "why": "Puente shell→Adobe/Blender/Houdini (Premiere, AE, Photoshop, Illustrator, InDesign, Audition)",
+      "required": false,
+      "check": "flue version",
+      "install": {
+        "darwin": "pip3 install --user flue && flue setup",
+        "linux": "pip3 install --user flue && flue setup"
+      },
+      "size": "~15 MB",
+      "note": "Tras instalar, ejecutar `flue setup` para registrar adaptadores. Requiere la app de destino abierta."
+    },
+    {
+      "id": "lighthouse",
+      "why": "seo-gate --browser (accesibilidad, SEO y rendimiento medidos)",
+      "required": false,
+      "check": "lighthouse --version",
+      "install": {
+        "darwin": "npm i -g lighthouse",
+        "linux": "npm i -g lighthouse"
+      },
+      "size": "~120 MB"
+    },
+    {
+      "id": "chrome",
+      "why": "Motor de Lighthouse; sin él, seo-gate --browser sale con código 2",
+      "required": false,
+      "check": "test -d '/Applications/Google Chrome.app'",
+      "install": {
+        "darwin": "brew install --cask google-chrome",
+        "linux": "sudo apt-get install -y google-chrome-stable"
+      },
+      "size": "~300 MB",
+      "note": "También sirve Brave o Chromium; basta con indicar la ruta con CHROME_PATH."
+    },
+    {
+      "id": "yt-dlp",
+      "why": "Referencias de video y clips (skills de Melvynx)",
+      "required": false,
+      "check": "yt-dlp --version",
+      "install": {
+        "darwin": "brew install yt-dlp",
+        "linux": "pip3 install --user yt-dlp"
+      },
+      "size": "~5 MB"
+    },
+    {
+      "id": "whisper-cpp",
+      "why": "Transcripción local sin API (short-editing, clips)",
+      "required": false,
+      "check": "command -v whisper-cli",
+      "install": {
+        "darwin": "brew install whisper-cpp",
+        "linux": "sudo apt-get install -y whisper-cpp"
+      },
+      "size": "~40 MB"
+    },
+    {
+      "id": "git",
+      "why": "Clonar packs en su commit fijado",
+      "required": true,
+      "check": "git --version",
+      "install": {
+        "darwin": "brew install git",
+        "linux": "sudo apt-get install -y git"
+      }
+    }
+  ]
+}

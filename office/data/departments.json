@@ -1,0 +1,265 @@
+{
+  "floor": {
+    "width": 30,
+    "depth": 22,
+    "cell": 2
+  },
+  "center": {
+    "x": 15,
+    "z": 11
+  },
+  "departments": [
+    {
+      "n": 1,
+      "slug": "branding-identidad",
+      "name": "Branding e Identidad",
+      "short": "Branding",
+      "color": "#a855f7",
+      "x": 5,
+      "z": 4,
+      "agents": [
+        "creative-director",
+        "research-director"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "investigacion-analisis",
+      "name": "Investigación y Análisis",
+      "short": "Research",
+      "color": "#38bdf8",
+      "x": 11,
+      "z": 4,
+      "agents": [
+        "research-director",
+        "visual-analyst",
+        "audiovisual-analyst",
+        "trend-analyst"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "redaccion-publicitaria",
+      "name": "Redacción Publicitaria",
+      "short": "Copy",
+      "color": "#f472b6",
+      "x": 17,
+      "z": 4,
+      "agents": [
+        "creative-director",
+        "research-director"
+      ]
+    },
+    {
+      "n": 4,
+      "slug": "diseno-grafico-digital",
+      "name": "Diseño Gráfico y Digital",
+      "short": "Gráfico",
+      "color": "#f59e0b",
+      "x": 23,
+      "z": 4,
+      "agents": [
+        "creative-director",
+        "visual-analyst"
+      ]
+    },
+    {
+      "n": 5,
+      "slug": "ilustracion-arte-digital",
+      "name": "Ilustración y Arte Digital",
+      "short": "Ilustración",
+      "color": "#fb7185",
+      "x": 5,
+      "z": 8,
+      "agents": [
+        "creative-director"
+      ]
+    },
+    {
+      "n": 6,
+      "slug": "fotografia-producto",
+      "name": "Fotografía de Producto",
+      "short": "Foto",
+      "color": "#22d3ee",
+      "x": 11,
+      "z": 8,
+      "agents": [
+        "creative-director",
+        "visual-analyst"
+      ]
+    },
+    {
+      "n": 7,
+      "slug": "diseno-producto-ux-ui",
+      "name": "Diseño de Producto (UX/UI)",
+      "short": "UX/UI",
+      "color": "#818cf8",
+      "x": 23,
+      "z": 8,
+      "agents": [
+        "luxury-web-architect"
+      ]
+    },
+    {
+      "n": 8,
+      "slug": "animacion-motion",
+      "name": "Animación y Motion",
+      "short": "Motion",
+      "color": "#c084fc",
+      "x": 5,
+      "z": 12,
+      "agents": [
+        "motion-vfx-master"
+      ]
+    },
+    {
+      "n": 9,
+      "slug": "diseno-editorial",
+      "name": "Diseño Editorial",
+      "short": "Editorial",
+      "color": "#d97706",
+      "x": 11,
+      "z": 12,
+      "agents": [
+        "creative-director"
+      ]
+    },
+    {
+      "n": 10,
+      "slug": "produccion-audiovisual",
+      "name": "Producción Audiovisual",
+      "short": "Audiovisual",
+      "color": "#34d399",
+      "x": 19,
+      "z": 12,
+      "agents": [
+        "motion-vfx-master",
+        "audiovisual-analyst"
+      ]
+    },
+    {
+      "n": 11,
+      "slug": "produccion-audio-musica",
+      "name": "Producción de Audio",
+      "short": "Audio",
+      "color": "#2dd4bf",
+      "x": 25,
+      "z": 12,
+      "agents": [
+        "audio-sound-architect"
+      ]
+    },
+    {
+      "n": 12,
+      "slug": "redes-sociales",
+      "name": "Redes Sociales",
+      "short": "Redes",
+      "color": "#60a5fa",
+      "x": 5,
+      "z": 16,
+      "agents": [
+        "creative-director",
+        "trend-analyst"
+      ]
+    },
+    {
+      "n": 13,
+      "slug": "marketing-digital",
+      "name": "Marketing Digital",
+      "short": "Marketing",
+      "color": "#fbbf24",
+      "x": 11,
+      "z": 16,
+      "agents": [
+        "creative-director",
+        "research-director"
+      ]
+    },
+    {
+      "n": 14,
+      "slug": "seo-posicionamiento",
+      "name": "SEO y Posicionamiento",
+      "short": "SEO",
+      "color": "#4ade80",
+      "x": 17,
+      "z": 16,
+      "agents": [
+        "jarvis-code",
+        "research-director"
+      ]
+    },
+    {
+      "n": 15,
+      "slug": "logistica-inventario",
+      "name": "Logística e Inventario",
+      "short": "Logística",
+      "color": "#94a3b8",
+      "x": 23,
+      "z": 16,
+      "agents": [
+        "research-director"
+      ]
+    },
+    {
+      "n": 16,
+      "slug": "diseno-3d",
+      "name": "Diseño 3D",
+      "short": "3D",
+      "color": "#a78bfa",
+      "x": 5,
+      "z": 19,
+      "agents": [
+        "motion-vfx-master"
+      ]
+    },
+    {
+      "n": 17,
+      "slug": "desarrollo-software",
+      "name": "Desarrollo de Software",
+      "short": "Dev",
+      "color": "#64748b",
+      "x": 11,
+      "z": 19,
+      "agents": [
+        "jarvis-code"
+      ]
+    },
+    {
+      "n": 18,
+      "slug": "desarrollo-multimedia",
+      "name": "Desarrollo Multimedia",
+      "short": "Conectores",
+      "color": "#e879f9",
+      "x": 18,
+      "z": 19,
+      "agents": [
+        "jarvis-code"
+      ]
+    },
+    {
+      "n": 19,
+      "slug": "produccion-multimedia-ia",
+      "name": "Producción Multimedia IA",
+      "short": "Prod. IA",
+      "color": "#d946ef",
+      "x": 24,
+      "z": 19,
+      "agents": [
+        "ai-multimedia-producer"
+      ],
+      "live": true
+    },
+    {
+      "n": 20,
+      "slug": "clientes",
+      "name": "Clientes",
+      "short": "Clientes",
+      "color": "#0ea5e9",
+      "x": 17,
+      "z": 19,
+      "agents": [
+        "memory-keeper"
+      ]
+    }
+  ]
+}

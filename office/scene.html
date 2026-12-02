@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MogaGod Agency — Oficina</title>
+<style>
+  html,body { margin:0; height:100%; background:#0b0d12; color:#e8eaee; overflow:hidden;
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  #c { display:block; }
+  .pill { position:fixed; z-index:5; background:rgba(16,18,24,.82); border:1px solid rgba(255,255,255,.10);
+    border-radius:14px; padding:12px 16px; backdrop-filter:blur(14px);
+    box-shadow:0 16px 40px rgba(0,0,0,.42); }
+  header { left:22px; top:20px; }
+  h1 { font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin:0 0 3px; font-weight:700; }
+  .sub { font-size:11px; opacity:.6; line-height:1.5; }
+  #hud { right:22px; top:20px; width:268px; }
+  #hud .row { display:flex; justify-content:space-between; padding:3.5px 0;
+    border-bottom:1px solid rgba(255,255,255,.07); }
+  #hud .row:last-of-type { border-bottom:0; }
+  #hud .k { opacity:.5; letter-spacing:.08em; text-transform:uppercase; font-size:9.5px; padding-top:2px; }
+  #live { margin-top:9px; padding-top:9px; border-top:1px solid rgba(255,255,255,.09); }
+  #live .eng { font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:9.5px; }
+  #panel { left:20px; bottom:18px; width:300px; display:none; }
+  #panel h2 { margin:0 0 2px; font-size:15px; }
+  #panel .slug { font-family:ui-monospace,monospace; font-size:10px; opacity:.5; }
+  #panel ul { margin:8px 0 0; padding-left:16px; line-height:1.6; }
+  #panel .agents { font-size:11.5px; opacity:.8; margin-top:6px; }
+  footer { right:18px; bottom:14px; font-size:11px; opacity:.4; z-index:5; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<header class="pill">
+  <h1>MogaGod Agency</h1>
+  <div class="sub">Escena y sprites: <b>Claude Office</b> (MIT) · suelo medido, no adivinado<br>
+    <span id="s-depts">—</span> departamentos · <span id="s-agents">—</span> agentes en plantilla</div>
+</header>
+
+<div id="hud" class="pill">
+  <div class="row"><span class="k">Departamentos</span><span id="h-depts">—</span></div>
+  <div class="row"><span class="k">Trabajando ahora</span><span id="h-live">0</span></div>
+  <div class="row"><span class="k">Turno</span><span id="h-mode">—</span></div>
+  <div id="live">
+    <div class="eng" id="l-eng">sin generación activa</div>
+    <div id="l-text" style="opacity:.65;margin-top:3px">—</div>
+  </div>
+</div>
+
+<div id="panel" class="pill">
+  <h2 id="p-name"></h2>
+  <div class="slug" id="p-slug"></div>
+  <div class="agents" id="p-agents"></div>
+</div>
+
+<footer>clic en una estación · arrastrar · rueda · ⌘⇧R recarga</footer>
+
+<script>
+/* ─────────────────────────────────────────────────────────────────────────
+   MogaGod Agency — oficina virtual
+   Fondo: escena isométrica de Claude Office (MIT).
+   El suelo NO se adivina: se mide (office/data/floor-quad.json) y sobre ese
+   rombo se plantan las 20 estaciones, en profundidad correcta.
+   ───────────────────────────────────────────────────────────────────────── */
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+const AOB = "./assets/agents-office/";
+const ISO = "./assets/iso/";
+
+const ROLES = ["dev-1", "dev-2", "Frontend-dev-1", "employee-1", "employee-2",
+  "employee-3", "explore-1", "security-audit-1", "Me-1", "Claude-1"];
+const DIRS = ["front-left", "front-right", "rear-left", "rear-right"];
+
+const DESK_W = 150;      // ancho del puesto de trabajo, en píxeles de la escena
+const DESK_ANCHOR = 0.62;// cuánto sube el sprite desde su base
+const CHAR_H = 190;      // alto del personaje en píxeles de la escena
+
+let data = null, quad = null, stations = [], people = [], bg = null, bgDark = false;
+let scale = 1, ox = 0, oy = 0, drag = null, hover = null, selected = null;
+let activity = {}, live = { engine: "idle", text: "" };
+const chars = {}, props = {};
+
+/* carga una imagen y la devuelve (null si falla) */
+function loadImg(src) {
+  return new Promise((res) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = () => res(null);
+    i.src = src;
+  });
+}
+
+/* día o noche según la hora local */
+function pickBg() {
+  const h = new Date().getHours();
+  bgDark = h < 7 || h >= 20;
+  return bgDark ? "rooms/office-night.png" : "rooms/office-day.png";
+}
+
+/* ── suelo medido ─────────────────────────────────────────────────────────
+   El rombo isométrico de la escena: norte, este, sur, oeste. */
+function floorPt(u, v) {
+  const N = quad.north, E = quad.east, W = quad.west;
+  return {
+    x: N[0] + u * (E[0] - N[0]) + v * (W[0] - N[0]),
+    y: N[1] + u * (E[1] - N[1]) + v * (W[1] - N[1]),
+  };
+}
+const toScreen = (n) => ({ x: ox + n.x * bg.width * scale, y: oy + n.y * bg.height * scale });
+
+/* ── retícula de 20 estaciones sobre el suelo ───────────────────────────── */
+const COLS = 5, ROWS = 4;
+function gridPos(i) {
+  const col = i % COLS, row = Math.floor(i / COLS);
+  const u = 0.15 + col * (0.70 / (COLS - 1));
+  const v = 0.13 + row * (0.60 / (ROWS - 1));
+  return floorPt(u, v);
+}
+
+function buildStations(deps) {
+  stations = deps.map((d, i) => {
+    const p = gridPos(i);
+    return { ...d, i, nx: p.x, ny: p.y, u: 0.15 + (i % COLS) * (0.70 / (COLS - 1)),
+             v: 0.13 + Math.floor(i / COLS) * (0.60 / (ROWS - 1)), people: [] };
+  });
+  // un agente por estación, más uno suelto que pasea
+  stations.forEach((s, i) => {
+    s.people.push({
+      role: ROLES[i % ROLES.length], dir: "front-left", walk: 0, state: "sit",
+      nx: s.nx + 0.028, ny: s.ny + 0.012, tx: s.nx, ty: s.ny, wait: 1 + Math.random() * 5,
+    });
+  });
+  for (let k = 0; k < 3; k++) {
+    const s = stations[(k * 7) % stations.length];
+    people.push({
+      role: ROLES[(k * 3 + 4) % ROLES.length], dir: "front-left", walk: 0, state: "walk",
+      nx: s.nx, ny: s.ny, tx: s.nx, ty: s.ny, wait: 0, home: s,
+    });
+  }
+}
+
+/* ── animación de la gente ─────────────────────────────────────────────── */
+function updatePeople(dt, now) {
+  const all = [];
+  stations.forEach((s) => all.push(...s.people));
+  all.push(...people);
+  for (const p of all) {
+    const st = p.home || stations.find((s) => s.people.includes(p));
+    const act = st ? activity[st.slug] : null;
+    const busy = act && (act.state === "working" || act.state === "blocked");
+    if (busy && p.state !== "walk") { p.state = "sit"; p.walk = 0; continue; }
+    if (p.state === "sit") {
+      p.wait -= dt;
+      if (p.wait <= 0 && !busy) {
+        const t = stations[Math.floor(Math.random() * stations.length)];
+        p.tx = t.nx + (Math.random() - 0.5) * 0.03;
+        p.ty = t.ny + 0.02 + Math.random() * 0.05;
+        p.state = "walk";
+      }
+    } else if (p.state === "walk") {
+      const dx = p.tx - p.nx, dy = p.ty - p.ny;
+      const d = Math.hypot(dx * bg.width, dy * bg.height);
+      const sp = 0.010 * dt * 6;
+      if (d < 0.004) { p.state = "sit"; p.wait = 2 + Math.random() * 6; p.walk = 0; }
+      else {
+        p.nx += (dx / d) * sp; p.ny += (dy / d) * sp;
+        p.dir = (dy >= 0) ? (dx >= 0 ? "front-right" : "front-left")
+                           : (dx >= 0 ? "rear-right" : "rear-left");
+        p.walk = 1 + (Math.floor(now / 140) % 4);
+      }
+    }
+  }
+}
+
+/* ── dibujo ─────────────────────────────────────────────────────────────── */
+let lastT = 0;
+function draw(now) {
+  requestAnimationFrame(draw);
+  const dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
+  lastT = now;
+  if (!bg || !data || !quad) {
+    ctx.fillStyle = "#0b0d12"; ctx.fillRect(0, 0, innerWidth, innerHeight);
+    return;
+  }
+  updatePeople(dt, now);
+
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  ctx.fillStyle = "#0b0d12";
+  ctx.fillRect(0, 0, innerWidth, innerHeight);
+  ctx.drawImage(bg, ox, oy, bg.width * scale, bg.height * scale);
+
+  const px = bg.width * scale, py = bg.height * scale;
+
+  // aura del departamento que está trabajando
+  for (const s of stations) {
+    const act = activity[s.slug];
+    if (!act || act.state === "idle") continue;
+    const q = toScreen({ x: s.nx, y: s.ny });
+    const col = act.state === "blocked" ? "#ef4444" : act.state === "done" ? "#22c55e" : s.color;
+    const r = (26 + Math.sin(now / 320) * 5) * scale;
+    const g = ctx.createRadialGradient(q.x, q.y, 2, q.x, q.y, r * 2.4);
+    g.addColorStop(0, col + "4d"); g.addColorStop(1, col + "00");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(q.x, q.y, r * 2.4, r * 1.2, 0, 0, 7); ctx.fill();
+  }
+
+  // puestos de trabajo + gente, ordenados en profundidad (u+v)
+  const drawables = [];
+  for (const s of stations) {
+    const desk = props.desk;
+    if (desk && desk.width) {
+      const w = DESK_W * scale, h = desk.height * (w / desk.width);
+      drawables.push({ d: s.u + s.v, fn: () => {
+        const q = toScreen({ x: s.nx, y: s.ny });
+        ctx.drawImage(desk, q.x - w / 2, q.y - h * DESK_ANCHOR, w, h);
+      }});
+    }
+    for (const p of s.people) {
+      const im = chars[p.role + "-" + p.dir + "-walk" + (p.state === "walk" ? p.walk : 1)];
+      if (!im || !im.width) continue;
+      const h = CHAR_H * scale, w = h * (im.width / im.height);
+      const q = toScreen({ x: p.nx, y: p.ny });
+      drawables.push({ d: p.nx + p.ny + 0.01, fn: () => {
+        ctx.drawImage(im, q.x - w / 2, q.y - h * 0.86, w, h);
+      }});
+    }
+  }
+  for (const p of people) {
+    const im = chars[p.role + "-" + p.dir + "-walk" + (p.state === "walk" ? p.walk : 1)];
+    if (!im || !im.width) continue;
+    const h = CHAR_H * scale, w = h * (im.width / im.height);
+    const q = toScreen({ x: p.nx, y: p.ny });
+    drawables.push({ d: p.nx + p.ny + 0.01, fn: () => {
+      ctx.drawImage(im, q.x - w / 2, q.y - h * 0.86, w, h);
+    }});
+  }
+  drawables.sort((a, b) => a.d - b.d);
+  for (const d of drawables) d.fn();
+
+  // etiquetas de estación
+  for (const s of stations) {
+    const q = toScreen({ x: s.nx, y: s.ny });
+    const y = q.y - DESK_W * scale * 0.95;
+    const label = s.short.toUpperCase();
+    ctx.font = "700 10px ui-sans-serif,system-ui";
+    const wl = ctx.measureText(label).width + 22;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 9; ctx.shadowOffsetY = 3;
+    ctx.beginPath(); ctx.roundRect(q.x - wl / 2, y - 11, wl, 19, 6);
+    ctx.fillStyle = "rgba(252,252,253,.95)"; ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = s.color; ctx.beginPath(); ctx.roundRect(q.x - wl / 2, y - 11, 4, 19, [6, 0, 0, 6]); ctx.fill();
+    ctx.fillStyle = "#161a21"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(label, q.x - wl / 2 + 10, y - 1);
+    if (hover === s.slug || selected === s.slug) {
+      ctx.strokeStyle = s.color; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(q.x, q.y, 30 * scale, 13 * scale, 0, 0, 7); ctx.stroke();
+    }
+  }
+}
+
+/* ── interacción ────────────────────────────────────────────────────────── */
+function nearest(e) {
+  let best = null, bd = 1e9;
+  for (const s of stations) {
+    const q = toScreen({ x: s.nx, y: s.ny });
+    const d = Math.hypot(e.clientX - q.x, e.clientY - (q.y - 18 * scale));
+    if (d < 46 * scale && d < bd) { bd = d; best = s; }
+  }
+  return best;
+}
+canvas.addEventListener("mousemove", (e) => {
+  if (drag) {
+    ox = drag.ox + (e.clientX - drag.x); oy = drag.oy + (e.clientY - drag.y);
+    return;
+  }
+  const s = nearest(e);
+  hover = s ? s.slug : null;
+  canvas.style.cursor = hover ? "pointer" : "grab";
+});
+canvas.addEventListener("mousedown", (e) => { drag = { x: e.clientX, y: e.clientY, ox, oy }; });
+addEventListener("mouseup", () => { drag = null; });
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const z = e.deltaY > 0 ? 0.94 : 1.06;
+  const mx = e.clientX - ox, my = e.clientY - oy;
+  scale = Math.min(3, Math.max(0.25, scale * z));
+  ox -= mx * (z - 1); oy -= my * (z - 1);
+}, { passive: false });
+canvas.addEventListener("click", () => {
+  selected = hover;
+  const p = document.getElementById("panel");
+  if (!selected) { p.style.display = "none"; return; }
+  const s = stations.find((x) => x.slug === selected);
+  p.style.display = "block";
+  document.getElementById("p-name").textContent = s.name;
+  document.getElementById("p-slug").textContent = s.slug;
+  document.getElementById("p-agents").innerHTML =
+    `<div class="agents">Agentes: ${s.agents.join(", ")}</div>`;
+});
+
+/* ── encuadre ───────────────────────────────────────────────────────────── */
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + "px"; canvas.style.height = innerHeight + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fit();
+}
+function fit() {
+  if (!bg) return;
+  const s = Math.min(innerWidth / bg.width, innerHeight / bg.height) * 0.94;
+  scale = s;
+  ox = (innerWidth - bg.width * s) / 2;
+  oy = (innerHeight - bg.height * s) / 2;
+}
+
+/* ── arranque ───────────────────────────────────────────────────────────── */
+window.addEventListener("error", (e) => {
+  const d = document.getElementById("s-depts");
+  if (d) d.textContent = "ERROR: " + (e.message || e.error);
+});
+window.__diag = {};
+async function boot() {
+  try {
+  bg = await loadImg(AOB + pickBg());
+  if (!bg) { document.body.innerHTML = "<p style='padding:40px'>No se encuentra la escena base.</p>"; return; }
+
+  try { quad = await (await fetch("./data/floor-quad.json")).json(); }
+  catch { quad = { north: [0.625, 0.2262], east: [0.993, 0.4727], south: [0.4645, 0.8266], west: [0.0965, 0.5802] }; }
+
+  try { data = await (await fetch("./data/departments.json")).json(); }
+  catch { data = JSON.parse(document.getElementById("dept-fallback").textContent); }
+
+  const jobs = [];
+  for (const r of ROLES) for (const d of DIRS) {
+    for (const w of [1, 2, 3, 4]) {
+      jobs.push(loadImg(AOB + "characters/" + r + "-" + d + "-walk" + w + ".webp")
+        .then((im) => { if (im) chars[r + "-" + d + "-walk" + w] = im; }));
+    }
+  }
+  props.desk = await loadImg(AOB + "furniture/standing-desk-left-front.png");
+  await Promise.all(jobs);
+
+  buildStations(data.departments);
+  fit();
+  document.getElementById("h-depts").textContent = data.departments.length;
+  document.getElementById("s-depts").textContent = data.departments.length;
+  document.getElementById("s-agents").textContent = stations.length + people.length;
+  document.getElementById("h-mode").textContent = bgDark ? "noche" : "día";
+  requestAnimationFrame(draw);
+  } catch (err) {
+    window.__diag.error = String(err && err.stack || err);
+    const d = document.getElementById("s-depts");
+    if (d) d.textContent = "ERROR: " + String(err);
+  }
+}
+
+/* ── bus de actividad ───────────────────────────────────────────────────── */
+const BUS = "http://localhost:8787";
+fetch(BUS + "/state").then((r) => r.json()).then((s) => {
+  activity = s.departments || {};
+  document.getElementById("h-live").textContent = Object.keys(activity).length;
+  if (s.last) applyLive(s.last);
+}).catch(() => {});
+function applyLive(p) {
+  live = p;
+  const eng = document.getElementById("l-eng");
+  eng.textContent = p.engine === "idle" ? "sin generación activa" : p.engine;
+  eng.style.color = p.engine === "idle" ? "#8b93a7" : "#e879f9";
+  document.getElementById("l-text").textContent = p.text || "—";
+}
+try {
+  const es = new EventSource(BUS + "/events");
+  es.onmessage = (e) => {
+    try {
+      const p = JSON.parse(e.data);
+      if (p.kind === "activity") {
+        activity[p.department] = p;
+        document.getElementById("h-live").textContent = Object.keys(activity).length;
+        return;
+      }
+      applyLive(p);
+    } catch { /* dato corrupto: se ignora */ }
+  };
+} catch { /* sin bus: la oficina es una maqueta */ }
+
+addEventListener("resize", resize);
+resize();
+boot();
+</script>
+<script type="application/json" id="dept-fallback">{"departments":[]}</script>
+</body>
+</html>

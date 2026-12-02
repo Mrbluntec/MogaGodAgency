@@ -1,0 +1,73 @@
+{
+  "name": "mogagod",
+  "version": "1.0.0",
+  "description": "MogaGod Agency — sistema multi-agente para Claude Code, Codex, OpenCode y Antigravity: memoria compartida, MCP, 13 agentes, 12 departamentos y oficina 3D.",
+  "license": "MIT",
+  "author": {
+    "name": "Miguel Ángel Ordóñez Ramos",
+    "url": "https://github.com/Mrbluntec"
+  },
+  "type": "module",
+  "bin": {
+    "mogagod": "./bin/mogagod.mjs"
+  },
+  "exports": {
+    ".": "./bin/mogagod.mjs"
+  },
+  "files": [
+    "install.sh",
+    "bin/",
+    "scripts/",
+    "core/",
+    "agents/",
+    "departments/",
+    "integrations/",
+    "mcp-memory-server/",
+    "templates/",
+    "office/",
+    "!office/assets/agents-office/",
+    "!office/.state/",
+    "skills/",
+    "!skills/vendor/",
+    "!**/*.bak",
+    "!**/*.bak-*",
+    "!**/*.bak.*",
+    "!**/__pycache__/",
+    "!**/*.pyc",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md",
+    "COMO-INSTALAR.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mrbluntec/MogaGodAgency.git"
+  },
+  "homepage": "https://github.com/Mrbluntec/MogaGodAgency#readme",
+  "bugs": {
+    "url": "https://github.com/Mrbluntec/MogaGodAgency/issues"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "mcp",
+    "claude-code",
+    "codex",
+    "opencode",
+    "antigravity",
+    "agency",
+    "creative",
+    "guayaquil"
+  ],
+  "scripts": {
+    "notice": "node scripts/gen-notice.mjs",
+    "notice:check": "node scripts/gen-notice.mjs --check",
+    "test": "node scripts/test-gate.mjs"
+  }
+}

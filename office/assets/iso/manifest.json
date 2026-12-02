@@ -1,0 +1,9 @@
+{
+ "desk": 1.3,
+ "chair": 0.62,
+ "pc": 0.34,
+ "shelf": 0.77,
+ "plant": 0.5,
+ "sofa": 1.3,
+ "whiteboard": 0.89
+}
