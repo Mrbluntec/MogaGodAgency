@@ -162,6 +162,11 @@ env = { AI_AGENCY_CORE = "/AGENCY", MI_VAR = "propio-del-usuario" }
   }
 }
 `,
+  /* Las dependencias de blender-mcp y ae-mcp: sin ellas, el instalador no
+     registra esos servidores (un cliente mal configurado es peor que un
+     cliente sin servidor). El banco prueba las dos ramas. */
+  ".claude/aemcp/index.standalone.js": "// stand-in del panel CEP de After Effects\n",
+  "blender_mcp/mcp/__init__.py": "# stand-in del servidor MCP de Blender\n",
 };
 
 function seed() {
@@ -631,6 +636,40 @@ ok("restore: el fichero vuelve BYTE A BYTE", read(".codex/config.toml") === base
 const g29 = run("mcp-gate.mjs", ["defer", "context-mode", "--cliente", "codex"]);
 ok("defer de context-mode se RECHAZA", g29.status === 1 && /infraestructura/.test(g29.stdout + g29.stderr), `status=${g29.status}`);
 ok("  y no toca el fichero", read(".codex/config.toml") === base29);
+
+/* ═══ 30. servidor sin su dependencia: NO se registra ════════════════════
+   En otra máquina sin Blender o sin After Effects, registrar esos servidores
+   dejaría al cliente apuntando a un binario inexistente. Un cliente mal
+   configurado es peor que un cliente sin servidor. */
+console.log("\n▸ 30. dependencia ausente → no se registra");
+seed();
+fs.rmSync(path.join(SANDBOX, ".claude/aemcp"), { recursive: true, force: true });
+fs.rmSync(path.join(SANDBOX, "blender_mcp"), { recursive: true, force: true });
+const before30 = json(".claude.json").mcpServers;
+const i30 = run("install-mcp.mjs");
+ok("install sale con 0", i30.status === 0, `status=${i30.status}`);
+ok("  y avisa de la dependencia ausente", /dependencia ausente/.test(i30.stdout), i30.stdout.slice(0, 200));
+const c30 = json(".claude.json").mcpServers || {};
+ok("  agency-core sí se registra", "agency-core" in c30, JSON.stringify(Object.keys(c30)));
+/* Las entradas que ya había en el fichero NO se reescriben: el install no
+   añadió ni un argumento nuevo a un servidor que no puede arrancar. */
+ok("  ae-mcp queda como estaba", JSON.stringify(c30["ae-mcp"]) === JSON.stringify(before30["ae-mcp"]), JSON.stringify(c30["ae-mcp"]));
+ok("  blender-mcp queda como estaba", JSON.stringify(c30["blender-mcp"]) === JSON.stringify(before30["blender-mcp"]), JSON.stringify(c30["blender-mcp"]));
+/* Y en un cliente virgen (sin entradas previas) no aparece ninguna. */
+seed();
+fs.rmSync(path.join(SANDBOX, ".claude/aemcp"), { recursive: true, force: true });
+fs.rmSync(path.join(SANDBOX, "blender_mcp"), { recursive: true, force: true });
+fs.writeFileSync(path.join(SANDBOX, ".claude.json"), '{ "numStartups": 1 }\n');
+run("install-mcp.mjs");
+const v30 = json(".claude.json").mcpServers || {};
+ok("  en un cliente virgen sólo queda agency-core", Object.keys(v30).join(",") === "agency-core", Object.keys(v30).join(","));
+/* El vault sigue ganando: un servidor diferido se informa como diferido aunque
+   además le falte la dependencia. */
+seed();
+fs.rmSync(path.join(SANDBOX, ".claude/aemcp"), { recursive: true, force: true });
+run("mcp-gate.mjs", ["defer", "ae-mcp", "--cliente", "claude"]);
+const i30b = run("install-mcp.mjs");
+ok("el vault gana aunque falte la dependencia", i30b.stdout.includes("diferido (en el vault)"), "");
 
 console.log(`\n═══ ${pass} pruebas ok · ${fail} fallos(s) ═══\n`);
 process.exit(fail ? 1 : 0);

@@ -527,21 +527,25 @@ for (const s of SERVERS) {
   console.log(`\n${s.name}`);
   console.log(`  ${s.command} ${s.args.join(" ")}`);
   if (s.warning) console.log(`  ⚠ ${s.warning}`);
-  // Un servidor cuyas rutas requeridas NO existen no puede arrancar. Registrarlo
-  // dejaría al cliente apuntando a un binario inexistente: se declara ausente.
+  // Un servidor cuyas rutas requeridas NO existen no puede arrancar: registrarlo
+  // dejaría al cliente apuntando a un binario inexistente ("un cliente mal
+  // configurado es peor que un cliente sin servidor"). En otra máquina sin
+  // Blender o sin After Effects, esos servidores simplemente no se registran.
   const missingReq = (s.requires || []).filter((p) => !fs.existsSync(p));
   if (missingReq.length) {
-    console.log(`  ⚠ falta ${missingReq.join(", ")}: ese servidor no puede arrancar → NO se registra`);
-    for (const label of Object.keys(TARGETS)) {
-      console.log(`    · ${label.padEnd(20)} no se registra (dependencia ausente)`);
-    }
-    continue;
+    console.log(`  ⚠ falta ${missingReq.join(", ")}: ese servidor no puede arrancar`);
   }
   for (const [label, fn] of Object.entries(TARGETS)) {
     const f = FILES[label];
     const vkey = `${CLIENT_ID[label]}:${s.name}`;
+    // El vault gana siempre: un servidor diferido se informa como diferido,
+    // aunque además le falte una dependencia.
     if (vault[vkey]) {
       console.log(`    · ${label.padEnd(20)} diferido (en el vault) — no se toca`);
+      continue;
+    }
+    if (missingReq.length) {
+      console.log(`    · ${label.padEnd(20)} no se registra (dependencia ausente)`);
       continue;
     }
     if (s.installable === false) {
