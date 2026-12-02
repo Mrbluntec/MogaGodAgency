@@ -85,7 +85,22 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
     cp -R "$cached" "$work"
     say "   · clon en caché: $cslug"
   else
-    git clone --quiet --no-checkout "$repo" "$work" 2>/dev/null || die "no se pudo clonar $repo"
+    # Clon PARCIAL y DISPERSO: --filter=blob:none trae commits y árboles pero
+    # no los blobs (los pide al vuelo), y --sparse deja materializado sólo la
+    # carpeta de skills y los ficheros de la raíz (LICENSE, NOTICE). Sin esto,
+    # clonar el historial completo de repos con medios (ffmpeg-skill,
+    # hyperframes) baja cientos de MB que luego no se usan y tarda media hora.
+    # Si el git es antiguo o el servidor no lo admite, se cae al clon completo:
+    # el resultado final es idéntico.
+    if [ "$skills_path" != "." ] \
+       && git clone --quiet --filter=blob:none --sparse --no-checkout "$repo" "$work" 2>/dev/null \
+       && git -C "$work" sparse-checkout set "$skills_path" 2>/dev/null; then
+      say "   · clon parcial: commits + $skills_path"
+    else
+      rm -rf "$work"
+      git clone --quiet --no-checkout "$repo" "$work" 2>/dev/null || die "no se pudo clonar $repo"
+      say "   · clon completo"
+    fi
     mkdir -p "$cache_root" 2>/dev/null || true
     cp -R "$work" "$cached" 2>/dev/null || true
   fi

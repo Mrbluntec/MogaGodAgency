@@ -36,7 +36,8 @@ LOCAL_LIB_MODE="default"
 DEST="${AI_AGENCY_CORE:-$HOME/ai-agency-core}"
 
 usage() {
-  sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'
+  # La cabecera de este fichero es la ayuda: se imprime tal cual, sin código.
+  awk 'NR>1 && /^#/ { sub(/^# ?/, ""); print; next } NR>1 { exit }' "$0"
   cat <<'TXT'
 
 Ejemplos:
