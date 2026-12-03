@@ -9,7 +9,7 @@
   },
   "type": "module",
   "bin": {
-    "mogagod": "./bin/mogagod.mjs"
+    "mogagod": "bin/mogagod.mjs"
   },
   "exports": {
     ".": "./bin/mogagod.mjs"

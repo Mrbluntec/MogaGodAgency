@@ -403,8 +403,10 @@ cmd_doctor() {
     local last=0
     [ -f "$stamp" ] && last=$(node -e 'try{process.stdout.write(String(require(process.argv[1]).at||0))}catch(e){process.stdout.write("0")}' "$stamp" 2>/dev/null || echo 0)
     if [ "$newest" -gt "$last" ]; then
-      local out rc
-      out="$(node "$CORE/scripts/test-gate.mjs" 2>&1)"; rc=$?
+      local out rc=0
+      # `|| rc=$?`: con 'set -e' una asignación cuyo comando sale con 1 aborta
+      # el script, y el doctor se quedaba sin su veredicto.
+      out="$(node "$CORE/scripts/test-gate.mjs" 2>&1)" || rc=$?
       # El CÓDIGO DE SALIDA es la señal fiable: buscar una cadena en el texto
       # del banco se rompió en cuanto la redacción del resumen cambió.
       if [ "$rc" -eq 0 ]; then

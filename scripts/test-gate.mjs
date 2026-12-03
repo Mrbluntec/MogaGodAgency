@@ -21,7 +21,10 @@ import { fileURLToPath } from "node:url";
 
 const CORE =
   process.env.AI_AGENCY_CORE || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SANDBOX = path.join(os.tmpdir(), "gate-test-v2", "home");
+// El sandbox es ÚNICO por ejecución: con una ruta fija, dos bancos corriendo a
+// la vez se pisan (uno borra los fixtures mientras el otro instala) y ambos
+// fallan por culpa del otro.
+const SANDBOX = path.join(os.tmpdir(), "gate-test-v2", `home-${process.pid}`);
 
 let pass = 0;
 let fail = 0;
