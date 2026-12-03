@@ -1,6 +1,6 @@
 ---
-name: flow-web
-description: Operar Google Flow por su website (labs.google/flow) para generar escenas, keyframes y exportar clips con Gemini Omni 1.2. Use when the user asks for Flow, scene-by-scene generation, first/last frame control or a browser-only Google video workflow. No API, no CLI: the website is the only route.
+name: "flow-web"
+description: "Operar Google Flow por su website (labs.google/flow) para generar escenas, keyframes y exportar clips con Gemini Omni 1.2. Use when the user asks for Flow, scene-by-scene generation, first/last frame control or a browser-only Google video workflow. No API, no CLI: the website is the only route."
 ---
 
 # Google Flow — website
@@ -21,7 +21,7 @@ anotan como excepción en la procedencia.
 3. **Una escena, una generación.** Variantes en tandas separadas y numeradas.
 4. **Continuidad:** misma descripción de personaje, vestuario y luz entre escenas. Si cambia el
    prompt, cambia el mundo.
-5. **Descarga** a `assets/video/escena_##_flow.mp4`. Nomenclatura con dos dígitos para que el montaje
+5. **Descarga** a `./assets/video/escena_##_flow.mp4`. Nomenclatura con dos dígitos para que el montaje
    ordene solo.
 
 ## Ajustes de la interfaz que importan

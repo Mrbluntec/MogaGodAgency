@@ -1,6 +1,6 @@
 ---
-name: flow-browser
-description: Operate Google Flow through its website (labs.google/flow) to generate and download AI video. Use when the user asks to make a video in Flow or produce clips in Google's browser studio. Flow has no API and no CLI: the website is the only route. Covers session handling, model selection, download and provenance. Requires an interactive signed-in browser session.
+name: "flow-browser"
+description: "Operate Google Flow through its website (labs.google/flow) to generate and download AI video. Use when the user asks to make a video in Flow or produce clips in Google's browser studio. Flow has no API and no CLI: the website is the only route. Covers session handling, model selection, download and provenance. Requires an interactive signed-in browser session."
 license: uso interno — escrito para ai-agency-core
 ---
 
