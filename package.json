@@ -24,6 +24,7 @@
     "integrations/",
     "mcp-memory-server/",
     "templates/",
+    "clients/_template/",
     "office/",
     "!office/assets/agents-office/",
     "!office/.state/",
