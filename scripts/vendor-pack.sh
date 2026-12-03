@@ -25,6 +25,19 @@ say() { printf '%s\n' "$*"; }
 die() { printf '✗ %s\n' "$*" >&2; exit 1; }
 warn() { printf '%s\n' "$*" >&2; }
 
+# run_timeout <segundos> <cmd...> — corta el comando si se pasa de tiempo.
+# macOS no trae `timeout`: se usa gtimeout si existe, y si no, perl con alarm.
+run_timeout() {
+  local secs="$1"; shift
+  if command -v gtimeout >/dev/null 2>&1; then
+    gtimeout "$secs" "$@"
+  elif command -v timeout >/dev/null 2>&1; then
+    timeout "$secs" "$@"
+  else
+    perl -e 'alarm shift; exec @ARGV' "$secs" "$@"
+  fi
+}
+
 command -v git >/dev/null 2>&1 || die "git no está disponible."
 command -v node >/dev/null 2>&1 || die "node no está disponible."
 [ -f "$PACKS" ] || die "falta $PACKS"
@@ -82,120 +95,168 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
 
   work="$TMP/$id"
   rm -rf "$work"
-  # Caché de clones: dos packs del mismo repositorio (MengTo web-design y ui) no deben
-  # descargar 96 MB dos veces. Se reutiliza por repo+commit y se copia al directorio de trabajo.
-  cache_root="${XDG_CACHE_HOME:-$HOME/.cache}/ai-agency-core/clones"
-  cslug="$(printf '%s' "$repo" | sed 's#^https://github.com/##; s#\.git$##; s#/#-#g')-$commit"
-  cached="$cache_root/$cslug"
-  if [ -d "$cached/.git" ]; then
-    cp -R "$cached" "$work"
-    say "   · clon en caché: $cslug"
-    # El clon en caché puede venir de OTRO pack del mismo repo (MengTo trae dos
-    # packs, panaversity otros dos) con un patrón disperso distinto: hay que
-    # volver a poner el que pide ESTE pack, o la carpeta de skills no aparece.
-    if [ "$single" != "1" ] && [ -n "$skills_path" ]; then
-      git -C "$work" config core.sparseCheckout true 2>/dev/null || true
-      git -C "$work" sparse-checkout set "$skills_path" 2>/dev/null || true
+  mkdir -p "$work"
+
+  # ── transporte ──────────────────────────────────────────────────────────────
+  # El protocolo git de github.com se estrangula en algunas redes (se queda
+  # colgado minutos y luego falla); la API HTTP de api.github.com no. Por eso
+  # la vía PRINCIPAL es el tarball de la API: una petición, sin historial, sin
+  # protocolo git. El git queda como respaldo (con timeout duro para que un
+  # intento colgado no se coma el minuto).
+  cache_root="${XDG_CACHE_HOME:-$HOME/.cache}/ai-agency-core"
+  tar_dir="$cache_root/tarballs"
+  clone_dir="$cache_root/clones"
+  owner_repo="$(printf '%s' "$repo" | sed 's#^https://github.com/##; s#\.git$##')"
+  cslug="$(printf '%s' "$owner_repo" | sed 's#/#-#g')-$commit"
+
+  # Token de GitHub si lo hay: la API sin autenticar limita a 60 peticiones por
+  # hora y es la que más se estrangula. No es obligatorio: sin token también
+  # entran los 41 packs, sólo que más despacio.
+  TOKEN=""
+  [ -n "${GH_TOKEN:-}" ] && TOKEN="$GH_TOKEN"
+  [ -z "$TOKEN" ] && [ -n "${GITHUB_TOKEN:-}" ] && TOKEN="$GITHUB_TOKEN"
+  if [ -z "$TOKEN" ] && command -v gh >/dev/null 2>&1; then
+    TOKEN="$(gh auth token 2>/dev/null || true)"
+  fi
+  AUTH=()
+  [ -n "$TOKEN" ] && AUTH=(-H "Authorization: Bearer $TOKEN")
+
+  root=""
+  method=""
+  fetch_err=""
+
+  # El tarball se descarga FUERA del directorio de extracción: extract_tarball
+  # borra el destino antes de extraer, y si el .tgz estuviera dentro, se
+  # borraría con él.
+  dl_dir="$TMP/dl"
+  mkdir -p "$dl_dir" 2>/dev/null || true
+
+  # Extrae un tarball y devuelve la raíz del repo: la única carpeta de primer
+  # nivel que contiene skills_path. Si hay varias, se prueba cada una.
+  extract_tarball() {
+    local tgz="$1" dest="$2" sp="$3" d
+    rm -rf "$dest"; mkdir -p "$dest"
+    tar xzf "$tgz" -C "$dest" 2>/dev/null || return 1
+    for d in "$dest"/*/; do
+      [ -d "$d" ] || continue
+      if [ "$sp" = "." ] || [ -d "$d/$sp" ]; then
+        printf '%s' "${d%/}"
+        return 0
+      fi
+    done
+    d="$(find "$dest" -mindepth 1 -maxdepth 1 -type d | head -1)"
+    [ -n "$d" ] || return 1
+    printf '%s' "$d"
+    return 0
+  }
+
+  # 1) TARBALL POR API — la vía principal.
+  tgz="$tar_dir/$cslug.tgz"
+  if [ -f "$tgz" ]; then
+    root="$(extract_tarball "$tgz" "$work" "$skills_path")" && method="tarball (caché)"
+  else
+    mkdir -p "$tar_dir" 2>/dev/null || true
+    if curl -fsSL --retry 3 --retry-delay 2 --max-time 300 \
+         "${AUTH[@]+"${AUTH[@]}"}" \
+         -o "$dl_dir/$cslug.tgz" \
+         "https://api.github.com/repos/$owner_repo/tarball/$commit" 2>/dev/null; then
+      root="$(extract_tarball "$dl_dir/$cslug.tgz" "$work" "$skills_path")" \
+        && method="tarball API" \
+        || { fetch_err="el tarball no trae la ruta $skills_path"; rm -f "$dl_dir/$cslug.tgz"; }
+      if [ -n "$root" ] && [ -f "$dl_dir/$cslug.tgz" ]; then
+        mv -f "$dl_dir/$cslug.tgz" "$tgz" 2>/dev/null || true
+      fi
     else
-      git -C "$work" sparse-checkout disable 2>/dev/null || true
+      fetch_err="la API de GitHub no devolvió el tarball"
     fi
-  else
-    # ── descarga del commit fijado ───────────────────────────────────────────
-    # NO se clona el historial: se hace `fetch --depth 1` del commit exacto, y
-    # con `--filter=blob:none` los blobs se piden al vuelo (un repo con medios
-    # pasa de cientos de MB a unos pocos). El checkout es DISPERSO: sólo se
-    # materializa skills_path/, que es lo único que se copia. Medido con
-    # heygen-com/hyperframes: 7:44 sin terminar → 1,7 s y 5,7 MB.
-    #
-    # Tres intentos, con degradación: el servidor puede no admitir --filter,
-    # y un SHA puede no ser alcanzable por fetch directo. El último recurso es
-    # el clon completo, que siempre funciona.
-    fetch_ok=0
-    method=""
-    rm -rf "$work"
-    if git init -q "$work" 2>/dev/null \
-       && git -C "$work" remote add origin "$repo" 2>/dev/null; then
-      # Checkout disperso: sólo skills_path/*. En modo cone, git deja además
-      # los ficheros de la raíz (LICENSE, NOTICE), que el script necesita.
-      if [ "$single" != "1" ] && [ -n "$skills_path" ]; then
-        git -C "$work" config core.sparseCheckout true 2>/dev/null || true
-        git -C "$work" sparse-checkout set "$skills_path" 2>/dev/null || true
-      fi
-      # 1) parcial: el bueno.
-      if git -C "$work" fetch --depth 1 --filter=blob:none --quiet origin "$commit" 2>/dev/null \
-         && git -C "$work" checkout -q FETCH_HEAD 2>/dev/null; then
-        fetch_ok=1; method="fetch --depth 1 --filter=blob:none"
-      fi
-      # 2) sin filtro: el repo entero de ese commit (~83 MB en hyperframes).
-      if [ "$fetch_ok" -eq 0 ]; then
-        say "   · el filtro de blobs no funcionó; reintento sin él"
-        rm -rf "$work"; git init -q "$work" 2>/dev/null || true
-        git -C "$work" remote add origin "$repo" 2>/dev/null || true
-        if [ "$single" != "1" ] && [ -n "$skills_path" ]; then
-          git -C "$work" config core.sparseCheckout true 2>/dev/null || true
-          git -C "$work" sparse-checkout set "$skills_path" 2>/dev/null || true
-        fi
-        if git -C "$work" fetch --depth 1 --quiet origin "$commit" 2>/dev/null \
-           && git -C "$work" checkout -q FETCH_HEAD 2>/dev/null; then
-          fetch_ok=1; method="fetch --depth 1"
-        fi
-      fi
-      # 3) clon completo: el método viejo, como último recurso.
-      if [ "$fetch_ok" -eq 0 ]; then
-        say "   · el fetch por SHA no funcionó; cloneo el repo completo"
-        rm -rf "$work"
-        if git clone --quiet --no-checkout "$repo" "$work" 2>/dev/null \
-           && git -C "$work" checkout -q "$commit" 2>/dev/null; then
-          fetch_ok=1; method="clone + checkout"
-        fi
-      fi
-    fi
-
-    if [ "$fetch_ok" -ne 1 ]; then
-      warn "✗ el pack '$id' no se pudo traer (repo: $repo, commit: $commit)"
-      warn "  la agencia sigue funcionando: faltan las skills de este pack"
-      failed_packs=$((failed_packs + 1))
-      failed_ids+=("$id")
-      continue
-    fi
-    say "   ✓ commit $commit ($method)"
-    mkdir -p "$cache_root" 2>/dev/null || true
-    rm -rf "$cached" 2>/dev/null || true
-    cp -R "$work" "$cached" 2>/dev/null || true
   fi
 
-  if ! git -C "$work" cat-file -e "$commit^{commit}" 2>/dev/null; then
-    say "   · commit $commit no está en el clon; trayendo"
-    git -C "$work" fetch --quiet --depth 1 origin "$commit" 2>/dev/null \
-      || git -C "$work" fetch --quiet origin 2>/dev/null \
-      || true
+  # 2) GIT CON FILTRO de blobs y profundidad 1 — la vía que baja menos.
+  #    Con timeout duro: si github.com se estrangula, cae en segundos.
+  if [ -z "$root" ]; then
+    say "   · el tarball no funcionó; intento git con filtro (timeout 60 s)"
+    rm -rf "$work/gitw"; mkdir -p "$work/gitw"
+    if git init -q "$work/gitw" 2>/dev/null \
+       && git -C "$work/gitw" remote add origin "$repo" 2>/dev/null; then
+      if [ "$single" != "1" ] && [ "$skills_path" != "." ] && [ -n "$skills_path" ]; then
+        git -C "$work/gitw" config core.sparseCheckout true 2>/dev/null || true
+        git -C "$work/gitw" sparse-checkout set "$skills_path" 2>/dev/null || true
+      fi
+      fetch_err="$(run_timeout 60 git -C "$work/gitw" fetch --depth 1 --filter=blob:none origin "$commit" 2>&1)" \
+        && git -C "$work/gitw" checkout -q FETCH_HEAD 2>/dev/null \
+        && { root="$work/gitw"; method="git --filter=blob:none"; }
+    fi
   fi
 
-  if git -C "$work" cat-file -e "$commit^{commit}" 2>/dev/null; then
-    git -C "$work" checkout --quiet "$commit" 2>/dev/null || true
-    real_commit="$(git -C "$work" rev-parse HEAD 2>/dev/null || echo desconocido)"
-    say "   · checkout en $(printf '%.7s' "$real_commit")"
-  else
-    git -C "$work" checkout --quiet 2>/dev/null || true
-    real_commit="$(git -C "$work" rev-parse HEAD 2>/dev/null || echo desconocido)"
-    warn "⚠ commit $commit no alcanzable; se usa HEAD $(printf '%.7s' "$real_commit") (actualice packs.json)"
+  # 3) CLON COMPLETO — último recurso, con timeout de 300 s.
+  if [ -z "$root" ]; then
+    say "   · el fetch por SHA no funcionó; clono el repo completo (timeout 300 s)"
+    rm -rf "$work/gitw"
+    fetch_err="$(run_timeout 300 git clone --no-checkout "$repo" "$work/gitw" 2>&1)" \
+      && git -C "$work/gitw" checkout -q "$commit" 2>/dev/null \
+      && { root="$work/gitw"; method="clone completo"; }
+  fi
+
+  # Un fallo de red no puede costingle el pack: se reintenta una vez más.
+  if [ -z "$root" ]; then
+    say "   · reintento en 5 s"
+    sleep 5
+    rm -rf "$work/gitw"
+    root=""
+    if [ -f "$tgz" ]; then
+      root="$(extract_tarball "$tgz" "$work" "$skills_path")" && method="tarball (caché)"
+    else
+      mkdir -p "$tar_dir" 2>/dev/null || true
+      if curl -fsSL --retry 3 --retry-delay 2 --max-time 300 \
+           "${AUTH[@]+"${AUTH[@]}"}" \
+           -o "$dl_dir/$cslug.tgz" \
+           "https://api.github.com/repos/$owner_repo/tarball/$commit" 2>/dev/null; then
+        root="$(extract_tarball "$dl_dir/$cslug.tgz" "$work" "$skills_path")" \
+          && method="tarball API" \
+          || { fetch_err="el tarball no trae la ruta $skills_path"; rm -f "$dl_dir/$cslug.tgz"; }
+        if [ -n "$root" ] && [ -f "$dl_dir/$cslug.tgz" ]; then
+          mv -f "$dl_dir/$cslug.tgz" "$tgz" 2>/dev/null || true
+        fi
+      else
+        fetch_err="la API de GitHub no devolvió el tarball"
+      fi
+    fi
+  fi
+
+  if [ -z "$root" ]; then
+    warn "✗ el pack '$id' no se pudo traer"
+    warn "  repo:   $repo"
+    warn "  commit: $commit"
+    [ -n "$fetch_err" ] && warn "  error:  $(printf '%s' "$fetch_err" | tail -2 | tr '\n' ' ')"
+    warn "  la agencia sigue funcionando: faltan las skills de este pack"
+    failed_packs=$((failed_packs + 1))
+    failed_ids+=("$id")
+    continue
+  fi
+  say "   ✓ commit $commit ($method)"
+
+  # El commit real, para la procedencia. Con el tarball no hay repositorio git:
+  # el commit es el que se pidió (y está fijado en packs.json).
+  real_commit="$commit"
+  if [ -d "$root/.git" ]; then
+    real_commit="$(git -C "$root" rev-parse HEAD 2>/dev/null || echo "$commit")"
   fi
 
   # Licencia y NOTICE del pack: obligatorios cuando la licencia lo exige (Apache-2.0)
   lic_found=0
-  for cand in "$work/LICENSE" "$work/LICENSE.txt" "$work/LICENSE.md" \
-              "$work/$(dirname "$skills_path")/LICENSE"; do
+  for cand in "$root/LICENSE" "$root/LICENSE.txt" "$root/LICENSE.md" \
+              "$root/$(dirname "$skills_path")/LICENSE"; do
     if [ -f "$cand" ]; then
       cp "$cand" "$LICDIR/$id-LICENSE.txt"
       lic_found=1
       break
     fi
   done
-  for cand in "$work/NOTICE" "$work/NOTICE.txt" "$work/$(dirname "$skills_path")/NOTICE"; do
+  for cand in "$root/NOTICE" "$root/NOTICE.txt" "$root/$(dirname "$skills_path")/NOTICE"; do
     [ -f "$cand" ] && cp "$cand" "$LICDIR/$id-NOTICE.txt" && break
   done
-  if [ "$lic_found" = 0 ] && [ -n "$license_file" ] && [ -f "$work/$license_file" ]; then
-    cp "$work/$license_file" "$LICDIR/$id-LICENSE.txt"
+  if [ "$lic_found" = 0 ] && [ -n "$license_file" ] && [ -f "$root/$license_file" ]; then
+    cp "$root/$license_file" "$LICDIR/$id-LICENSE.txt"
     lic_found=1
     say "   ✓ licencia declarada en $license_file"
   fi
@@ -205,7 +266,7 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
     say "   ⚠ el pack no trae archivo de licencia; revisar antes de redistribuir"
   fi
 
-  src="$work/$skills_path"
+  src="$root/$skills_path"
   if [ ! -d "$src" ]; then
     warn "✗ el pack '$id' no tiene la ruta $skills_path"
     warn "  se omite: la agencia sigue funcionando sin estas skills"
@@ -444,6 +505,27 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
 done
 
 [ "$TARGET" = "--check" ] && exit 0
+
+# ── segundo intento para los packs que quedaron fuera ────────────────────────
+# Si la API de GitHub estrangula a media instalación, lo que falla es la red,
+# no el pack. Se espera un poco y se reintentan los que faltaron: con el
+# tarball en caché, el reintento es instantáneo.
+if [ "$failed_packs" -gt 0 ] && [ "$TARGET" = "" ]; then
+  say ""
+  say "── segundo intento para los ${failed_packs} pack(s) que faltaron (pausa 20 s)"
+  sleep 20
+  antes="$(node -e 'const fs=require("node:fs");try{const p=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.stdout.write(String(Object.keys(p).length))}catch{process.stdout.write("0")}' "$PROV" 2>/dev/null || echo 0)"
+  for fid in ${failed_ids[@]+"${failed_ids[@]}"}; do
+    say ""
+    say "── pack: $fid (segundo intento)"
+    bash "$0" "$fid" 2>&1 | grep -E "✓ [0-9]+ skills|✗|no se pudo traer" || true
+  done
+  despues="$(node -e 'const fs=require("node:fs");try{const p=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.stdout.write(String(Object.keys(p).length))}catch{process.stdout.write("0")}' "$PROV" 2>/dev/null || echo 0)"
+  if [ "$despues" -gt "$antes" ]; then
+    say ""
+    say "  ✓ el segundo intento traje $((despues - antes)) skill(s) más"
+  fi
+fi
 
 say ""
 node "$SELF/scripts/build-skill-manifest.mjs"
