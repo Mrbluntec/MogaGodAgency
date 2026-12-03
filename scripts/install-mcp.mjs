@@ -73,7 +73,7 @@ const AE_MCP_SCRIPT = path.join(HOME, ".claude", "aemcp", "index.standalone.js")
    intérprete que sí puede importarlos, o el servidor muere al arrancar.
    El resultado se cachea: `status` lo llama en cada ejecución y no debe
    lanzar cinco procesos de Python para responder. */
-const PROBE_CACHE = path.join(CORE, "state", "python-probe.json");
+const PROBE_CACHE = process.env.MGA_PROBE_CACHE || path.join(CORE, "state", "python-probe.json");
 
 function pythonForBlender() {
   const cached = (() => {
@@ -92,10 +92,17 @@ function pythonForBlender() {
     "/usr/local/bin/python3",
     "/usr/bin/python3",
   ].filter(Boolean);
+  // La sonda se lanza con el entorno LIMPIO: si el shell del usuario arrastra
+  // un PYTHONPATH de otro Python, el import falla y la sonda da un falso
+  // negativo ("no hay ningún Python con mcp y docutils") que además se cachea
+  // durante 24 h. Aquí se midió: el 3.14 del framework sí los tenía.
+  const cleanEnv = { ...process.env };
+  delete cleanEnv.PYTHONPATH;
+  delete cleanEnv.PYTHONHOME;
   let found = null;
   for (const c of candidates) {
     try {
-      const r = spawnSync(c, ["-c", "import mcp, docutils"], { stdio: "ignore" });
+      const r = spawnSync(c, ["-c", "import mcp, docutils"], { stdio: "ignore", env: cleanEnv });
       if (r.status === 0) {
         found = c;
         break;

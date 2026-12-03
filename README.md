@@ -45,11 +45,24 @@ agencia ocurre cuando se pide.
 |---|---|---|
 | Descarga | el repo completo (~12 MB + 44 MB de assets de oficina) | el paquete npm (~770 KB) |
 | Sprites de la oficina 3D | sí | **no** (la oficina funciona, sin los personajes animados) |
-| Skills externas | se clonan al instalar | se clonan al instalar |
+| Skills externas | se descargan al instalar (41 packs, 641 skills) | se descargan al instalar |
 | Requiere red | sí | sí (para los packs) |
 
-### Requisitos
+### Cuánto tarda
 
+Medido en frío (caché vacía, máquina nueva):
+
+| Paso | Tiempo | Qué descarga |
+|---|---|---|
+| Descargar el repo | ~20 s | ~12 MB + 44 MB de assets de oficina |
+| Los 41 packs de skills | ~2 min 30 s | ~87 MB (641 skills), vía el tarball de la API de GitHub |
+| **Total** | **~3 min** | |
+
+Los packs se bajan como tarball de la API de GitHub (`api.github.com`), no
+clonando: el protocolo git de `github.com` se estrangula en algunas redes.
+Con `--no-skills` la instalación baja de 30 segundos.
+
+### Requisitos
 | Herramienta | Para qué | Obligatoria |
 |---|---|---|
 | **node ≥ 18** | MCP, CLI, scripts | sí |

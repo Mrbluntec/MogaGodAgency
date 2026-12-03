@@ -170,6 +170,11 @@ env = { AI_AGENCY_CORE = "/AGENCY", MI_VAR = "propio-del-usuario" }
      cliente sin servidor). El banco prueba las dos ramas. */
   ".claude/aemcp/index.standalone.js": "// stand-in del panel CEP de After Effects\n",
   "blender_mcp/mcp/__init__.py": "# stand-in del servidor MCP de Blender\n",
+  /* Un Python de mentira que SÍ tiene 'mcp' y 'docutils': el juego de
+     herramientas real está en el user site del Python del usuario, y en el
+     sandbox (HOME propio) no se ve. Sin este stand-in, la sonda acierta al
+     decir que no hay ningún Python utilizable, y blender-mcp no se registra. */
+  "bin/python3": "#!/bin/sh\nexit 0\n",
 };
 
 function seed() {
@@ -178,6 +183,7 @@ function seed() {
     const p = path.join(SANDBOX, rel);
     fs.mkdirSync(path.dirname(p), { recursive: true });
     fs.writeFileSync(p, content);
+    if (rel === "bin/python3") fs.chmodSync(p, 0o755);
   }
 }
 
@@ -185,7 +191,17 @@ const VAULT = path.join(SANDBOX, "mcp-vault.json");
 const USERSITE = spawnSync("python3", ["-c", "import site;print(site.getusersitepackages())"], {
   encoding: "utf8",
 }).stdout.trim();
-const ENV = { ...process.env, HOME: SANDBOX, MGA_VAULT: VAULT, BLENDER_MCP_PYTHON: "/usr/bin/python3" };
+// MGA_PROBE_CACHE: la sonda de Python del instalador cachea su resultado. Sin
+// esta variable el banco escribía en el state/ REAL de la agencia (el del
+// repo, no el del sandbox) y dejaba ahí un resultado contaminado por el
+// PYTHONPATH que el propio banco impone.
+const ENV = {
+  ...process.env,
+  HOME: SANDBOX,
+  MGA_VAULT: VAULT,
+  MGA_PROBE_CACHE: path.join(SANDBOX, "python-probe.json"),
+  BLENDER_MCP_PYTHON: path.join(SANDBOX, "bin", "python3"),
+};
 if (USERSITE) ENV.PYTHONPATH = USERSITE;
 
 const run = (script, args = []) =>
