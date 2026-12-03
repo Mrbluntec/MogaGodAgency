@@ -115,7 +115,8 @@ if [ "$MODE" = "remote" ]; then
   mkdir -p "$TMP/x"
   tar -xzf "$TMP/repo.tar.gz" -C "$TMP/x" || die "el tarball descargado no se pudo extraer."
 
-  ROOT="$(find "$TMP/x" -mindepth 1 -maxdepth 1 -type d | head -1)"
+  # `find | head -1` mata a find con SIGPIPE: con pipefail eso abortaría el script.
+  ROOT="$(find "$TMP/x" -mindepth 1 -maxdepth 1 -type d | head -1 || true)"
   [ -n "$ROOT" ] || die "el tarball no trae la raíz del repositorio."
   [ -f "$ROOT/install.sh" ] || die "el tarball no trae install.sh."
 

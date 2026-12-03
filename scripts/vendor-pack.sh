@@ -144,7 +144,7 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
         return 0
       fi
     done
-    d="$(find "$dest" -mindepth 1 -maxdepth 1 -type d | head -1)"
+    d="$(find "$dest" -mindepth 1 -maxdepth 1 -type d | head -1 || true)"
     [ -n "$d" ] || return 1
     printf '%s' "$d"
     return 0
@@ -404,11 +404,15 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
     # `name:` se pisan en el entorno sin que nadie lo advierta. Se compara con las
     # skills ya instaladas y, si choca, se renombra carpeta y frontmatter.
     if [ -f "$VENDOR/$dest/SKILL.md" ]; then
+      # Un grep sin coincidencias sale con 1: con 'set -o pipefail' eso
+      # abortaba el script entero. En una instalación limpia (sin skills
+      # heredadas) es justo lo que pasa: el nombre declarado no está en
+      # ninguna otra skill. El `|| true` neutraliza sólo ese estado de salida.
       declared="$(grep -m1 '^name:' "$VENDOR/$dest/SKILL.md" \
-        | sed 's/^name:[[:space:]]*//' | tr -d "\"'" | tr -d '\r' | sed 's/[[:space:]]*$//')"
+        | sed 's/^name:[[:space:]]*//' | tr -d "\"'" | tr -d '\r' | sed 's/[[:space:]]*$//' || true)"
       if [ -n "$declared" ] && [ "$declared" != "$dest" ]; then
         other="$(grep -rlE "^name:[[:space:]]*${declared}[[:space:]]*$" "$VENDOR"/*/SKILL.md 2>/dev/null \
-          | grep -v "^$VENDOR/$dest/SKILL.md$" | head -1)"
+          | grep -v "^$VENDOR/$dest/SKILL.md$" | head -1 || true)"
         if [ -n "$other" ]; then
           newdest="$declared-$short"
           if [ -e "$VENDOR/$newdest" ] && [ "$(cat "$VENDOR/$newdest/.pack" 2>/dev/null || echo)" != "$id" ]; then

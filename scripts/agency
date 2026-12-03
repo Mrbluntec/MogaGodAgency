@@ -178,7 +178,7 @@ cmd_audit() {
   local fname="$dir/AUDITS/$(today)-$(slugify "$subject").md"
   [ -e "$fname" ] && die "Ya existe: $fname"
 
-  export CLIENT_NAME; CLIENT_NAME="$(sed -n 's/^# BRAND_DNA — //p' "$dir/BRAND_DNA.md" 2>/dev/null | head -1)"
+  export CLIENT_NAME; CLIENT_NAME="$(sed -n 's/^# BRAND_DNA — //p' "$dir/BRAND_DNA.md" 2>/dev/null | head -1 || true)"
   [ -n "$CLIENT_NAME" ] || CLIENT_NAME="$slug"
   export SLUG="$slug" TODAY="$(today)" SUBJECT="$subject" AUDITOR="$auditor"
   perl -pe 's/__CLIENT__/$ENV{CLIENT_NAME}/g; s/__SLUG__/$ENV{SLUG}/g; s/__DATE__/$ENV{TODAY}/g; s/__SUBJECT__/$ENV{SUBJECT}/g; s/__AUDITOR__/$ENV{AUDITOR}/g' "$tpl" > "$fname"
