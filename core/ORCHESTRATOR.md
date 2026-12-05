@@ -17,7 +17,7 @@ Inventario completo de skills por departamento: `departments/ROUTING.md`.
 | # | Departamento | Agentes que despliega | Puerta principal |
 |---|---|---|---|
 | 1 | Branding e Identidad | `creative-director`, `research-director` | 16 px, una tinta, silueta, AA 4.5:1 |
-| 2 | Investigación y Análisis | `research-director`, `visual-analyst`, `audiovisual-analyst`, `trend-analyst` | `creative-audit` con evidencia |
+| 2 | Investigación y Análisis | `research-director`, `visual-analyst`, `audiovisual-analyst`, `trend-analyst`, `visual-trend-architect` | `creative-audit` con evidencia |
 | 3 | Redacción Publicitaria | `creative-director`, `research-director` | gancho + `humanizer` + claim con prueba |
 | 4 | Diseño Gráfico y Digital | `creative-director`, `visual-analyst` | <20 % de texto en Meta; export verificado |
 | 5 | Ilustración y Arte Digital | `creative-director` | semilla declarada; mecanismo, no firma |
@@ -27,7 +27,7 @@ Inventario completo de skills por departamento: `departments/ROUTING.md`.
 | 9 | Diseño Editorial | `creative-director` | línea base, sangrado, preflight 300 dpi |
 | 10 | Producción Audiovisual | `motion-vfx-master`, `audiovisual-analyst` | −14 LUFS medido; frames revisados |
 | 11 | Producción de Audio y Música | `audio-sound-architect` | loudness medido; stems entregados |
-| 12 | Redes Sociales | `creative-director`, `trend-analyst` | canal, formato y objetivo declarados |
+| 12 | Redes Sociales | `creative-director`, `trend-analyst`, `visual-trend-architect` | canal, formato y objetivo declarados |
 | 13 | Marketing Digital | `creative-director`, `research-director` | medición real; sin datos no hay conclusión |
 | 14 | SEO y Posicionamiento | `jarvis-code`, `research-director` | `seo-gate` en verde antes de publicar |
 | 15 | Logística e Inventario | `research-director` | número con fuente, fecha y fórmula |
@@ -64,6 +64,7 @@ entra como apoyo puntual, nunca como dueño del encargo.
 | `visual-analyst` | Pieza estática, identidad, impreso | 6 Fotografía de Producto | tabla de 10 dimensiones |
 | `audiovisual-analyst` | Video, edición, color, mezcla | 10 Producción Audiovisual | tabla con timecode |
 | `trend-analyst` | Concepto, benchmark, tendencia | apoyo de 2 Investigación | mapa con evidencia fechada |
+| `visual-trend-architect` | Ingeniería inversa de motion, gráfica, campaña y concepto; biblioteca de patrones | apoyo de 2 Investigación (transversal) | patrón `PAT-*` + hoja de adaptación |
 | `memory-keeper` | Contexto, handoff, tokens | 20 Clientes | `PROJECT_MAP.md`, `CHANGELOG_LOG.md` |
 | `search-director` | Investigación web + bibliotecario de archivos | apoyo transversal (todas) | evidencia + `ASSETS_INDEX.md` |
 

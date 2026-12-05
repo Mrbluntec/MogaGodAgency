@@ -1,7 +1,7 @@
 # Departamento — Producción Audiovisual
 `slug: produccion-audiovisual` · `estado: operativo`
 
-> **Agente responsable:** `audiovisual-analyst` · **Apoyo:** `motion-vfx-master`
+> **Agente responsable:** `audiovisual-analyst` · **Apoyo:** `motion-vfx-master`, `visual-trend-architect`
 > **Fuera de su alcance:** `jarvis-code` — entra sólo como apoyo puntal.
 
 ## Mandato

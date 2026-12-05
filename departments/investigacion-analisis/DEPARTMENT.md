@@ -1,7 +1,7 @@
 # Departamento — Investigación y Análisis Gráfico
 `slug: investigacion-analisis` · `estado: operativo`
 
-> **Agente responsable:** `research-director` · **Apoyo:** `trend-analyst`, `visual-analyst`
+> **Agente responsable:** `research-director` · **Apoyo:** `trend-analyst`, `visual-analyst`, `visual-trend-architect`
 
 ## Mandato
 Ver lo que hay antes de opinar. Diagnóstico objetivo de piezas, campañas y mercados, con evidencia
@@ -19,6 +19,7 @@ señalable y sin complacencia.
 | Informe de auditoría con 10 dimensiones y veredicto | `clients/<slug>/AUDITS/*.md` | research-director |
 | Tabla de puntuación con evidencia por nota | Dentro del informe | visual-analyst / audiovisual-analyst |
 | Mapa de tendencias con evidencia fechada | Doc | trend-analyst |
+| Patrón visual/conceptual `PAT-*` + hoja de adaptación de marca | `library/visual-patterns/patterns/*.md` | visual-trend-architect |
 | Tres correcciones ordenadas por impacto / esfuerzo | Dentro del informe | research-director |
 
 ## Puertas de calidad
@@ -28,7 +29,8 @@ señalable y sin complacencia.
 - Se declara el soporte analizado (original o captura) y qué evidencia invalida.
 
 ## Roles del sistema
-`research-director` (jefe), `visual-analyst`, `audiovisual-analyst`, `trend-analyst`.
+`research-director` (jefe), `visual-analyst`, `audiovisual-analyst`, `trend-analyst`,
+`visual-trend-architect`.
 Método: `skills/creative-audit`.
 
 ## Skills asignadas

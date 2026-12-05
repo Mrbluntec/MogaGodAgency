@@ -1,7 +1,7 @@
 # Departamento — Animación y Motion
 `slug: animacion-motion` · `estado: operativo`
 
-> **Agente responsable:** `motion-vfx-master` · **Apoyo:** `ai-multimedia-producer`
+> **Agente responsable:** `motion-vfx-master` · **Apoyo:** `visual-trend-architect`, `ai-multimedia-producer`
 > **Fuera de su alcance:** `jarvis-code` — entra sólo como apoyo puntal.
 
 ## Mandato

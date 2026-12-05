@@ -8,17 +8,17 @@ Fuente de verdad: `departments/OWNERS.json`.
 | # | Departamento | Dueño | Apoyo |
 |---|---|---|---|
 | 1 | Branding e Identidad | `creative-director` | research-director |
-| 2 | Investigación y Análisis | `research-director` | trend-analyst, visual-analyst, search-director |
+| 2 | Investigación y Análisis | `research-director` | trend-analyst, visual-analyst, visual-trend-architect, search-director |
 | 3 | Redacción Publicitaria | `creative-director` | audio-sound-architect |
-| 4 | Diseño Gráfico y Digital | `creative-director` | visual-analyst, ai-multimedia-producer |
+| 4 | Diseño Gráfico y Digital | `creative-director` | visual-analyst, visual-trend-architect, ai-multimedia-producer |
 | 5 | Ilustración y Arte Digital | `creative-director` | ai-multimedia-producer |
 | 6 | Fotografía de Producto | `visual-analyst` | ai-multimedia-producer |
 | 7 | Diseño de Producto (UX/UI) | `luxury-web-architect` | creative-director, research-director |
-| 8 | Animación y Motion | `motion-vfx-master` | ai-multimedia-producer |
+| 8 | Animación y Motion | `motion-vfx-master` | visual-trend-architect, ai-multimedia-producer |
 | 9 | Diseño Editorial | `creative-director` | visual-analyst |
-| 10 | Producción Audiovisual | `audiovisual-analyst` | motion-vfx-master |
+| 10 | Producción Audiovisual | `audiovisual-analyst` | visual-trend-architect, motion-vfx-master |
 | 11 | Producción de Audio | `audio-sound-architect` | motion-vfx-master |
-| 12 | Redes Sociales | `creative-director` | motion-vfx-master, ai-multimedia-producer |
+| 12 | Redes Sociales | `creative-director` | motion-vfx-master, visual-trend-architect, ai-multimedia-producer |
 | 13 | Marketing Digital | `creative-director` | luxury-web-architect, research-director |
 | 14 | SEO y Posicionamiento | `research-director` | luxury-web-architect |
 | 15 | Logística e Inventario | `research-director` | memory-keeper |

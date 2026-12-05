@@ -1,7 +1,7 @@
 # Departamento — Redes Sociales
 `slug: redes-sociales` · `estado: operativo`
 
-> **Agente responsable:** `creative-director` · **Apoyo:** `motion-vfx-master`, `ai-multimedia-producer`
+> **Agente responsable:** `creative-director` · **Apoyo:** `motion-vfx-master`, `visual-trend-architect`, `ai-multimedia-producer`
 
 ## Mandato
 Construir comunidad y distribución orgánica con una voz que se reconozca sin ver el logo.

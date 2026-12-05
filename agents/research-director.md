@@ -26,6 +26,8 @@ producen un diagnóstico.
    - Pieza estática, identidad, campaña impresa/OOH → `visual-analyst`.
    - Video, reel, spot, edición, música, sonido → `audiovisual-analyst`.
    - Concepto, territorio, mercado, "¿esto es tendencia?" → `trend-analyst`.
+   - Referencia que hay que desmontar entera (motion + gráfica + campaña + concepto) y convertir en
+     patrón reutilizable → `visual-trend-architect`.
    - Encargos mixtos → en paralelo, cada uno con su parte, y tú integras.
 4. **Cargar el método**: skill `creative-audit`. Tú eres su garante, no su excepción.
 5. **Integrar sin promediar tonterías.** Si el visual dice que la jerarquía es impecable y el

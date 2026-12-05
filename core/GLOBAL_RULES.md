@@ -105,6 +105,23 @@ Reglas del handoff:
 - **Excepción:** producción local determinista (Illustrator, InDesign, After Effects, Premiere,
   ffmpeg, SVG→PNG, canvas, shaders) no es generación generativa y sigue permitida y preferida.
 
+### Modelo de análisis y búsqueda
+
+El trabajo de **análisis, auditoría, búsqueda de referencia y extracción de patrón** se ejecuta en el
+**modelo de análisis y búsqueda**: `opus` (`claude-opus-5`).
+
+- **Obligatorio en:** `visual-trend-architect` — su contrato fija `model: opus` y no admite alias menor.
+- **Preferido en:** `research-director`, `trend-analyst`, `search-director`, `visual-analyst` y
+  `audiovisual-analyst` cuando emiten diagnóstico. Sus contratos fijan `sonnet` por coste; el
+  orquestador **eleva a `opus`** cuando el encargo es de alto riesgo (pitch, rebranding, decisión de
+  inversión) y lo dice en una línea.
+- **No se degrada en silencio** a un modelo de generación ni a una versión menor: un informe barato
+  produce una decisión cara, y quien paga la decisión es el cliente.
+- **Si el modelo no está disponible** en el entorno, se declara y se espera instrucción. No se
+  sustituye sin avisar.
+- **La producción de pieza** (copy, código, diseño, motion, audio) no hereda esta regla: cada agente
+  usa el modelo de su contrato.
+
 ---
 
 ## 5. Seguridad y secretos

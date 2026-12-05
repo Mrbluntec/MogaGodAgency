@@ -47,7 +47,7 @@ done
 [ "$incomplete" = "0" ] && ok "$docs departamentos con las 6 secciones" || bad "$incomplete secciones faltantes"
 
 # 6. agentes citados existen
-for a in $(grep -rhoE '`(moga-god-agent|jarvis-code|creative-director|luxury-web-architect|motion-vfx-master|audio-sound-architect|research-director|visual-analyst|audiovisual-analyst|trend-analyst|memory-keeper)`' departments/*/DEPARTMENT.md core/*.md | tr -d '`' | sort -u); do
+for a in $(grep -rhoE '`(moga-god-agent|jarvis-code|creative-director|luxury-web-architect|motion-vfx-master|audio-sound-architect|research-director|visual-analyst|audiovisual-analyst|trend-analyst|visual-trend-architect|memory-keeper)`' departments/*/DEPARTMENT.md core/*.md | tr -d '`' | sort -u); do
   [ -f "agents/$a.md" ] || bad "agente citado sin contrato: $a"
 done
 ok "contratos de agentes verificados"

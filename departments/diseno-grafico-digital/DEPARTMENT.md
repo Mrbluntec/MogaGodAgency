@@ -1,7 +1,7 @@
 # Departamento — Diseño Gráfico y Digital
 `slug: diseno-grafico-digital` · `estado: operativo`
 
-> **Agente responsable:** `creative-director` · **Apoyo:** `visual-analyst`, `ai-multimedia-producer`
+> **Agente responsable:** `creative-director` · **Apoyo:** `visual-analyst`, `visual-trend-architect`, `ai-multimedia-producer`
 
 ## Mandato
 Piezas que se entienden, se leen y se recuerdan en el canal donde viven. Si hay que explicar el

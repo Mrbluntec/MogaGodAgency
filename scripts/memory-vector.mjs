@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CORE = process.env.AI_AGENCY_CORE || join(HERE, "..");
 const CLIENTS = join(CORE, "clients");
+const LIBRARY = join(CORE, "library");   // corpus transversal (patrones visuales y conceptuales)
 
 const DIM = 1024;
 const CHUNK = 900;      // caracteres por fragmento
@@ -109,19 +110,27 @@ function walk(dir, out = []) {
   return out;
 }
 
+function clientBase(client) {
+  return client === "library" ? LIBRARY : join(CLIENTS, client);
+}
+
 function clientDirs() {
-  if (!existsSync(CLIENTS)) return [];
-  return readdirSync(CLIENTS, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && !e.name.startsWith("_"))
-    .map((e) => e.name);
+  const dirs = [];
+  if (existsSync(CLIENTS)) {
+    for (const e of readdirSync(CLIENTS, { withFileTypes: true }))
+      if (e.isDirectory() && !e.name.startsWith("_")) dirs.push(e.name);
+  }
+  // La biblioteca de patrones es transversal: se indexa como un corpus más.
+  try { if (statSync(LIBRARY).isDirectory()) dirs.unshift("library"); } catch {}
+  return dirs;
 }
 
 function indexFile(client) {
-  return join(CLIENTS, client, "memory", "index.json");
+  return join(clientBase(client), "memory", "index.json");
 }
 
 function reindex(client) {
-  const dir = join(CLIENTS, client);
+  const dir = clientBase(client);
   if (!existsSync(dir)) { console.error(`✗ cliente inexistente: ${client}`); return null; }
   const files = walk(dir);
   const raw = [];
@@ -208,7 +217,7 @@ if (cmd === "reindex") {
   if (!targets.length) { console.error("✗ no hay clientes en clients/"); process.exit(1); }
   for (const c of targets) {
     const p = reindex(c);
-    if (p) console.log(`✓ ${c}: ${p.chunks} fragmentos de ${p.files} archivos → clients/${c}/memory/index.json`);
+    if (p) console.log(`✓ ${c}: ${p.chunks} fragmentos de ${p.files} archivos → ${relative(CORE, indexFile(c))}`);
   }
 } else if (cmd === "search") {
   const clients = a1 === "--all" || !a1 ? clientDirs() : [a1];

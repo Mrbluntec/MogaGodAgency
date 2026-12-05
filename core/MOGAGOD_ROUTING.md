@@ -8,7 +8,8 @@ Mapa de enrutamiento (por TEMA; cada departamento tiene un dueño — tabla can�
 - [AUDIO / MÚSICA / LOCUCIÓN / SFX] → audio-sound-architect: Producción de Audio.
 - [EDICIÓN / MONTAJE / COLOR / MEZCLA] → audiovisual-analyst: Producción Audiovisual.
 - [IMAGEN / VIDEO / AVATAR GENERADOS CON IA] → ai-multimedia-producer: Producción Multimedia IA.
-- [INVESTIGACIÓN / ANÁLISIS / SEO / LOGÍSTICA] → research-director, con trend-analyst y visual-analyst: Investigación y Análisis, SEO, Logística.
+- [INVESTIGACIÓN / ANÁLISIS / SEO / LOGÍSTICA] → research-director, con trend-analyst, visual-analyst y visual-trend-architect: Investigación y Análisis, SEO, Logística.
+- [TENDENCIA DE REELS / ESTILO PUBLICITARIO / CONCEPTO] → visual-trend-architect: apoyo transversal (Investigación, Gráfico, Motion, Audiovisual, Redes).
 - [MEMORIA / HANDOFF / ONBOARDING / CONTABILIDAD DE CLIENTES] → memory-keeper: Clientes.
 - [ENCADENADOS] → el traspaso lo lleva su dueño, nunca un comodín. Campaña con web: creative-agency-director (concepto, copy, tokens) → luxury-web-architect (UI/UX, CRO) → jarvis-code (implementación) → memory-keeper (cierre de checkpoint).
 - [OPTIMIZAR CONSUMO] → mogaagent (siempre activo en segundo plano).

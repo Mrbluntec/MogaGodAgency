@@ -111,6 +111,7 @@ ese dueño es el que responde. Tabla canónica: `departments/OWNERS.json` (y `OW
 | `research-director` | auditoría, diagnóstico, evidencia, estrategia | Investigación y Análisis, SEO, Logística |
 | `visual-analyst` | pieza estática, identidad, impreso | Fotografía de Producto |
 | `trend-analyst` | concepto, benchmark, tendencia | apoyo de Investigación |
+| `visual-trend-architect` | análisis profundo de motion, gráfica, campaña y concepto; biblioteca de patrones | apoyo de Investigación (transversal) |
 | `memory-keeper` | contexto, handoff, onboarding, clientes | Clientes |
 | `mogaagent` | portero, indexación, FinOps de tokens | en segundo plano, siempre |
 | `search-director` | investigación web + bibliotecario de archivos | apoyo transversal (todas) |

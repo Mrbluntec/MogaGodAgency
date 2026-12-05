@@ -18,6 +18,7 @@
       "apoyo": [
         "trend-analyst",
         "visual-analyst",
+        "visual-trend-architect",
         "search-director"
       ],
       "fuera": []
@@ -37,6 +38,7 @@
       "dueño": "creative-director",
       "apoyo": [
         "visual-analyst",
+        "visual-trend-architect",
         "ai-multimedia-producer"
       ],
       "fuera": []
@@ -74,6 +76,7 @@
       "n": 8,
       "dueño": "motion-vfx-master",
       "apoyo": [
+        "visual-trend-architect",
         "ai-multimedia-producer"
       ],
       "fuera": [
@@ -94,6 +97,7 @@
       "n": 10,
       "dueño": "audiovisual-analyst",
       "apoyo": [
+        "visual-trend-architect",
         "motion-vfx-master"
       ],
       "fuera": [
@@ -115,6 +119,7 @@
       "dueño": "creative-director",
       "apoyo": [
         "motion-vfx-master",
+        "visual-trend-architect",
         "ai-multimedia-producer"
       ],
       "fuera": []

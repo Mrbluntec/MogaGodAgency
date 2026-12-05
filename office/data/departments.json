@@ -34,7 +34,8 @@
         "research-director",
         "visual-analyst",
         "audiovisual-analyst",
-        "trend-analyst"
+        "trend-analyst",
+        "visual-trend-architect"
       ]
     },
     {
@@ -60,7 +61,8 @@
       "z": 4,
       "agents": [
         "creative-director",
-        "visual-analyst"
+        "visual-analyst",
+        "visual-trend-architect"
       ]
     },
     {
@@ -109,7 +111,8 @@
       "x": 5,
       "z": 12,
       "agents": [
-        "motion-vfx-master"
+        "motion-vfx-master",
+        "visual-trend-architect"
       ]
     },
     {
@@ -134,7 +137,8 @@
       "z": 12,
       "agents": [
         "motion-vfx-master",
-        "audiovisual-analyst"
+        "audiovisual-analyst",
+        "visual-trend-architect"
       ]
     },
     {
@@ -159,7 +163,8 @@
       "z": 16,
       "agents": [
         "creative-director",
-        "trend-analyst"
+        "trend-analyst",
+        "visual-trend-architect"
       ]
     },
     {

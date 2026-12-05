@@ -97,7 +97,8 @@ El enrutamiento se decide **por tema**, no por conveniencia. Cada departamento t
 | [AUDIO / MÚSICA / LOCUCIÓN / SFX] | `audio-sound-architect` | Producción de Audio |
 | [EDICIÓN / MONTAJE / COLOR / MEZCLA] | `audiovisual-analyst` | Producción Audiovisual |
 | [IMAGEN / VIDEO / AVATAR GENERADOS CON IA] | `ai-multimedia-producer` | Producción Multimedia IA |
-| [INVESTIGACIÓN / ANÁLISIS / SEO / LOGÍSTICA] | `research-director` (+ `trend-analyst`, `visual-analyst`) | Investigación y Análisis, SEO, Logística |
+| [INVESTIGACIÓN / ANÁLISIS / SEO / LOGÍSTICA] | `research-director` (+ `trend-analyst`, `visual-analyst`, `visual-trend-architect`) | Investigación y Análisis, SEO, Logística |
+| [TENDENCIA DE REELS / ESTILO PUBLICITARIO / CONCEPTO] | `visual-trend-architect` | apoyo transversal: Investigación, Gráfico, Motion, Audiovisual, Redes |
 | [MEMORIA / HANDOFF / ONBOARDING / CLIENTES] | `memory-keeper` | Clientes |
 | [ENCADENADOS] | el traspaso lo lleva su dueño, nunca un comodín | — |
 
@@ -235,6 +236,7 @@ Reglas:
 | `research-director` | Auditoría, diagnóstico, evidencia, estrategia |
 | `visual-analyst` | Pieza estática, identidad, impreso |
 | `trend-analyst` | Concepto, benchmark, tendencia |
+| `visual-trend-architect` | Ingeniería inversa de motion, gráfica, campaña y concepto; biblioteca de patrones aplicables a cualquier marca |
 | `audio-sound-architect` | Música, locución, SFX, mezcla |
 | `audiovisual-analyst` | Edición, ritmo, color, mezcla |
 | `ai-multimedia-producer` | Imagen, video, avatar y voz generados con IA |
