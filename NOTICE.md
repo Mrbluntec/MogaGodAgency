@@ -12,7 +12,7 @@ copian a `skills/vendor/_licenses/` y su procedencia a
 
 Este aviso se genera con `node scripts/gen-notice.mjs`: no lo edites a mano.
 
-## Packs externos (41)
+## Packs externos (42)
 
 | Pack | Repositorio | Commit | Licencia | Atribución | Homepage |
 |---|---|---|---|---|---|
@@ -41,6 +41,7 @@ Este aviso se genera con `node scripts/gen-notice.mjs`: no lo edites a mano.
 | `melvynx-video` | Melvynx/video-agent-skills | `f4542923f7f796a1fa0e544cbfc1109d5eec87d8` | MIT | Copyright (c) Melvynx | https://github.com/Melvynx/video-agent-skills |
 | `mengto-ui` | MengTo/Skills | `375251afecfe7b6606505ce7ca0b2b966134b21f` | MIT | Copyright (c) MengTo | https://github.com/MengTo/Skills |
 | `mengto-web-design` | MengTo/Skills | `375251afecfe7b6606505ce7ca0b2b966134b21f` | MIT | Copyright (c) MengTo | https://github.com/MengTo/Skills |
+| `motiondivision-ai-kit` | motiondivision/ai-kit | `293de53a125d2f1626a5a315fe33d99b0b5349a6` | no declarada (uso local) | Copyright (c) Motion (https://motion.dev) B.V. | https://github.com/motiondivision/ai-kit |
 | `nextlevelbuilder-ui-design` | nextlevelbuilder/ui-ux-pro-max-skill | `2de1134dc4d1cfe112934611ae5803ae17a1bd7e` | MIT | Copyright (c) 2024 Next Level Builder | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill |
 | `opace-ui-motion` | OpaceDigitalAgency/ai-ui-ux-motion-engine | `c656647a82617b06095a88d6928678d0252e1691` | MIT | Copyright (c) Opace Digital Agency | https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine |
 | `panaversity-sales-marketing` | panaversity/agentfactory-business-plugins | `4497a99e149ffe2447eeaeed1d7706cd91c2edfb` | Apache-2.0 | Copyright Panaversity — The AI Agent Factory | https://github.com/panaversity/agentfactory-business-plugins |
@@ -50,7 +51,7 @@ Este aviso se genera con `node scripts/gen-notice.mjs`: no lo edites a mano.
 | `realkimbarrett-advertising` | realkimbarrett/advertising-skills | `45f4a4a1dabe24113193369b55b929b1de4ff04a` | None declared (uso local) | Copyright (c) Kim Barrett | https://github.com/realkimbarrett/advertising-skills |
 | `reanimate` | NiazMorshed2007/reanimate | `3f7a55a2986a84ca2173e86ee9127eefe31d046d` | MIT | Copyright (c) Niaz Morshed | https://github.com/NiazMorshed2007/reanimate |
 | `reason-machines-design` | reason-machines/design-skills | `741547f75f6bdc36ba57c6b68f0c97a5bfc6fd63` | MIT | Copyright (c) reason-machines | https://github.com/reason-machines/design-skills |
-| `remotion-dev-skills` | remotion-dev/skills | `6f55706d1069e512430582ad86e4e57dc07afe1b` | — | Copyright Remotion | https://github.com/remotion-dev/skills |
+| `remotion-dev-skills` | remotion-dev/skills | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` | Remotion License (source-available, NO MIT) | Copyright Remotion | https://github.com/remotion-dev/skills |
 | `sapling-designer-type` | SaplingSticky/designer-type | `753d35c3de508a15c246e7cf55feedf1539a30ff` | MIT | Copyright (c) Sapling | https://github.com/SaplingSticky/designer-type |
 | `skillmedev-brand` | SkillMedev/brand-visual-identity | `8b438821942c9651719926b86a4a66dd0c150cee` | MIT | Copyright (c) SkillMedev | https://github.com/SkillMedev/brand-visual-identity |
 | `thecsiz-tastemaker` | Thecsiz/tastemaker | `e39f724b0596e73931ab2884c812d945f4bb0cbc` | NOASSERTION (ver _licenses/thecsiz-tastemaker-LICENSE.txt) | Copyright (c) Thecsiz | https://github.com/Thecsiz/tastemaker |
@@ -60,7 +61,7 @@ Este aviso se genera con `node scripts/gen-notice.mjs`: no lo edites a mano.
 
 ## Packs sin licencia declarada
 
-`remotion-dev-skills`, `innei-writing`
+`innei-writing`
 
 Estos packs no declaran licencia en `packs.json`. Se instalan **sólo**
 como referencia de trabajo local y **no** se redistribuyen con la agencia:
