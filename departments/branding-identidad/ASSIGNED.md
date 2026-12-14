@@ -1,7 +1,7 @@
 # Inventario asignado — Branding e Identidad
 > Generado por `scripts/route-skills.mjs`. No editar a mano: se regenera.
 
-**55 skills** empaquetadas asignadas a este departamento.
+**54 skills** empaquetadas asignadas a este departamento.
 
 | Skill | Origen | Licencia | Función (extraída de la descripción) |
 |---|---|---|---|
@@ -38,7 +38,6 @@
 | `competitive-brief` | local | no declarada | Research competitors and generate a positioning and messaging comparison with content gaps |
 | `concept-selection` | local | no declarada | Choose between competing concepts against criteria fixed in advance, and record what each  |
 | `corporate` | bergside-design-styles | MIT | Professional, brand-aligned design with structured grids, minimalist layouts, and consiste |
-| `create-pet` | local | no declarada | Create, repair, validate, preview, upload, or activate an animated v2 pet in ChatGPT Work  |
 | `creative-director` | local | no declarada | AI creative director with recursive self-assessment: 20+ methodologies (SIT, TRIZ, Bisocia |
 | `design-token` | local | no declarada | Define and organise tokens for colour, spacing, type, and elevation with naming and usage  |
 | `domain-name-brainstormer` | local | no declarada | Generates creative domain name ideas for your project and checks availability across multi |

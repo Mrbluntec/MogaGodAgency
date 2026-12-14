@@ -270,13 +270,50 @@
       "id": "remotion-dev-skills",
       "title": "Remotion Agent Skills",
       "repo": "https://github.com/remotion-dev/skills.git",
-      "commit": "6f55706d1069e512430582ad86e4e57dc07afe1b",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skills_path": "skills",
-      "license": "",
+      "license": "Remotion License (source-available, NO MIT)",
       "short": "remotion",
       "attribution": "Copyright Remotion",
       "homepage": "https://github.com/remotion-dev/skills",
-      "note": "13 skills oficiales de Remotion: creación, captions, mapas, interactividad, multimedia, render y mejores prácticas. AVISO: el repositorio NO declara licencia (uso local) y Remotion exige licencia de empresa según su propio modelo; la skill remotion-license explica cuál aplica."
+      "note": "14 skills oficiales de Remotion (creación, captions, mapas, interactividad, multimedia, render, elements, mejores prácticas). AVISO DE LICENCIA: no es MIT. La Remotion License es de dos niveles: Free License (individuo, for-profit con ≤3 empleados, nonprofit, evaluación) permite uso comercial; por encima obliga la Company License. Prohíbe vender derivados de Remotion. El repo gemelo remotion-dev/skills NO trae fichero de licencia: el texto se toma de remotion-dev/remotion LICENSE.md y se guarda en skills/vendor/_licenses/. Riesgo añadido: el paraguas remotion-best-practices ya embuelve anidadas 11 sub-skills — auditar solape."
+    },
+    {
+      "id": "motiondivision-ai-kit",
+      "title": "Motion AI Kit — Motion (ex-Framer Motion)",
+      "repo": "https://github.com/motiondivision/ai-kit.git",
+      "commit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+      "skills_path": "skills",
+      "include": [
+        "animate",
+        "docs",
+        "css-spring",
+        "upgrade"
+      ],
+      "rename": {
+        "animate": "animate-motion",
+        "docs": "docs-motion",
+        "upgrade": "upgrade-motion"
+      },
+      "license": "no declarada (uso local)",
+      "short": "motion",
+      "attribution": "Copyright (c) Motion (https://motion.dev) B.V.",
+      "homepage": "https://github.com/motiondivision/ai-kit",
+      "note": "Rellena el hueco de API de Motion/Framer Motion (v15.x) que no cubrimos. SUBCONJUNTO: 4 de las 8 skills oficiales — animate (API JS/React/Vue, gestos, springs, stagger, reduced-motion), docs (búsqueda de API y ejemplos), css-spring (curvas linear() de spring/bounce) y upgrade (framer-motion→motion, GSAP→Motion). FUERA por ahora: performance-audit (exige Motion+ de pago), add-component y transition-preview (dependen del MCP). NOTA DE LICENCIA: ai-kit NO trae fichero LICENSE (API devuelve null) — uso local, no redistribuir. El repo motiondivision/motion NO aporta skills: es la librería; sus skills de dominio viven en ai-kit. Los nombres de destino están fijados en `rename` (instalación determinista, no dependen de colisiones). MCP `motion` REGISTRADO en los 4 entornos de esta máquina (gratis, sin cuenta): expone `search-motion-docs` e `insert-motion-component`. Lo que exige Motion+ de pago (search-motion-source, editor de transiciones, performance-audit/MotionScore) NO está disponible y sus skills no se instalan. Fallback sin MCP: https://motion.dev/llms.txt.",
+      "patches": [
+        {
+          "glob": "SKILL.md",
+          "pattern": "^# Codex: Documentation, examples & Motion UI search$",
+          "replacement": "# Codex: Documentation, examples & Motion UI search\n\n> **MCP `motion`:** registrado en los 4 entornos de esta máquina (gratis, sin cuenta).\n> Herramientas: `search-motion-docs` (documentación, ejemplos y catálogo Motion UI) e\n> `insert-motion-component` (abre el panel de insertado). Se invocan bajo `tools[\"motion\"]`.\n>\n> **Lo que NO está disponible** (exige Motion+ de pago): `search-motion-source`, el editor de\n> transiciones (`open-transition-editor`), `save-transition` y `performance-audit` con MotionScore.\n> Las skills `performance-audit` y `transition-preview` **no están instaladas**: no las prometas.\n>\n> **Si el MCP no estuviera disponible en la sesión**, la documentación oficial sigue siendo pública\n> y sin cuenta: `https://motion.dev/llms.txt` (índice) y `https://motion.dev/llms-full.txt` (completa).\n> Descárgalas o consúltalas con `webfetch` y usa `grep` dirigido — **nunca** las vuelques enteras en el\n> contexto. Si tampoco hay red, dilo con claridad en lugar de responder de memoria.\n",
+          "flags": "gm"
+        },
+        {
+          "glob": "SKILL.md",
+          "pattern": "^# Upgrade Motion$",
+          "replacement": "# Upgrade Motion\n\n> **MCP `motion`:** registrado en los 4 entornos de esta máquina (gratis, sin cuenta).\n> Herramientas: `search-motion-docs` (documentación, ejemplos y catálogo Motion UI) e\n> `insert-motion-component` (abre el panel de insertado). Se invocan bajo `tools[\"motion\"]`.\n>\n> **Lo que NO está disponible** (exige Motion+ de pago): `search-motion-source`, el editor de\n> transiciones (`open-transition-editor`), `save-transition` y `performance-audit` con MotionScore.\n> Las skills `performance-audit` y `transition-preview` **no están instaladas**: no las prometas.\n>\n> **Si el MCP no estuviera disponible en la sesión**, la documentación oficial sigue siendo pública\n> y sin cuenta: `https://motion.dev/llms.txt` (índice) y `https://motion.dev/llms-full.txt` (completa).\n> Descárgalas o consúltalas con `webfetch` y usa `grep` dirigido — **nunca** las vuelques enteras en el\n> contexto. Si tampoco hay red, dilo con claridad en lugar de responder de memoria.\n",
+          "flags": "gm"
+        }
+      ]
     },
     {
       "id": "reason-machines-design",

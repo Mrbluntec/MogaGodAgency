@@ -93,6 +93,12 @@ Que lo imaginado tenga volumen, peso y escala, y que se abra en otro programa si
 `lighting`, `hud`, `inventory`, `player-controllers`, `world-environment`,
 `procedural-scene-props`, `diegetic-world-text`.
 
+### Propias: entrega de 3D al navegador
+| Skill | Función |
+|---|---|
+| `web3d-asset-pipeline` (**propia**) | Cadena DCC → navegador: limpieza, export GLB, glTF Transform, Draco/Meshopt, KTX2/BasisU, colisión, LOD y verificación en runtime. Presupuesto de HUD 3D y pipeline de sprites 2D. |
+| `threejs-official-docs` (**propia**) | API oficial de three.js r187 en disco (`llms.txt` + `llms-full.txt`): se busca con `grep`, nunca se vuelca. Frena las APIs alucinadas y el patrón `three.min.js` r128. |
+
 ### Puente de escritorio (Flue)
 | Skill | Función |
 |---|---|

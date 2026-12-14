@@ -1,7 +1,7 @@
 # Inventario asignado — Animación y Motion
 > Generado por `scripts/route-skills.mjs`. No editar a mano: se regenera.
 
-**116 skills** empaquetadas asignadas a este departamento.
+**120 skills** empaquetadas asignadas a este departamento.
 
 | Skill | Origen | Licencia | Función (extraída de la descripción) |
 |---|---|---|---|
@@ -11,6 +11,7 @@
 | `after-effects-pro` | local | no declarada | Build, edit, review and render Adobe After Effects work at senior motion-designer level th |
 | `ai-ui-ux-motion-engine` | opace-ui-motion | MIT | Design, redesign, build, audit and validate distinctive production websites with cinematic |
 | `animate` | local | MIT | Implement purposeful interface animations: easing, springs, interruption, exits, and reduc |
+| `animate-motion` | motiondivision-ai-kit | no declarada (uso local) | Add, change or fix an animation in JS, React or Vue, with CSS or Motion (motion, motion/re |
 | `animate-react` | local | no declarada | Animation patterns and best practices for Next.js/React applications. Use this skill when  |
 | `animation-on-scroll` | mengto-web-design | MIT | Create an on-scroll animation trigger using IntersectionObserver with Tailwind-friendly an |
 | `animation-principles` | local | no declarada | Apply animation principles — easing, staging, follow-through — to one specific UI motion.  |
@@ -25,7 +26,9 @@
 | `cinematic-gsap-lenis-motion-system` | mengto-web-design | MIT | Create premium cinematic web motion systems with GSAP, ScrollTrigger, and Lenis. Use for l |
 | `cinematic-scroll-storytelling` | mengto-web-design | MIT | Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigg |
 | `color-motion` | local | no declarada | This skill should be used when the user asks to "build a color palette for a motion piece" |
+| `css-spring` | motiondivision-ai-kit | no declarada (uso local) | Generate a CSS spring or bounce easing as a linear() function. Use when the user asks for  |
 | `cut-the-curve` | local | no declarada | The technique catalog: five velocity-matched SEAMS (zoom-through, INVERSE zoom-through, cu |
+| `docs-motion` | motiondivision-ai-kit | no declarada (uso local) | Look up Motion's API, options and working examples, and find example or Motion UI source t |
 | `effectcraft-motion` | local | no declarada | Use when making vertical 9:16 motion graphics or infographics (numbers, charts, lists, kin |
 | `emil-design-eng` | local | no declarada | This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation de |
 | `emilkowalski-motion` | local | no declarada | Motion-design follow-up skill inspired by Emil Kowalski's animation guidance. Use after an |
@@ -90,18 +93,18 @@
 | `pulse` | bergside-design-styles | MIT | Dynamic, vibrant style with thick borders, geometric shapes, high-contrast colors, and exp |
 | `reanimate` | reanimate | MIT | Clone a section, widget, page or animation from any reference (a live website URL, a scree |
 | `remotion` | local | no declarada | Programmatic video creation with React. Useful for branded explainers, social cuts, dashbo |
-| `remotion-best-practices` | remotion-dev-skills | no declarada | Router for all Remotion skills |
-| `remotion-captions` | remotion-dev-skills | no declarada | Transcribing, displaying and animating captions |
-| `remotion-docs` | remotion-dev-skills | no declarada | Search Remotion documentation |
-| `remotion-interactivity` | remotion-dev-skills | no declarada | Structures Remotion markup so layers, timing and styles are editable in Remotion Studio. U |
-| `remotion-license` | remotion-dev-skills | no declarada | Find Remotion license information, FAQs, terms, and where to buy a license. |
-| `remotion-maps` | remotion-dev-skills | no declarada | Remotion Map animation knowledge |
-| `remotion-markup` | remotion-dev-skills | no declarada | Content, animation and effects best practices |
+| `remotion-best-practices` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Router for all Remotion skills |
+| `remotion-captions` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Transcribing, displaying and animating captions |
+| `remotion-docs` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Search Remotion documentation |
+| `remotion-interactivity` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Structures Remotion markup so layers, timing and styles are editable in Remotion Studio. U |
+| `remotion-license` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Answer Remotion licensing questions, create a project for checkout, open checkout for a co |
+| `remotion-maps` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Remotion Map animation knowledge |
+| `remotion-markup` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Content, animation and effects best practices |
 | `remotion-motion-graphics` | haidrrrry-remotion | MIT | Create and edit professional motion graphics videos with Remotion (React-based video). Use |
-| `remotion-multimedia` | remotion-dev-skills | no declarada | Interacting with Mediabunny |
-| `remotion-saas` | remotion-dev-skills | no declarada | Build an app with Remotion |
+| `remotion-multimedia` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Interacting with Mediabunny |
+| `remotion-saas` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Build an app with Remotion |
 | `remotion-to-hyperframes` | local | no declarada | Port an existing Remotion (React) composition''s source to HyperFrames HTML. Use ONLY on a |
-| `remotion-upgrade` | remotion-dev-skills | no declarada | Upgrade Remotion, and related packages |
+| `remotion-upgrade` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Upgrade Remotion, and related packages |
 | `remotion-video` | local | no declarada | This skill should be used when the user asks to "make a video with Remotion", "create a pr |
 | `remotion-video-agent` | local | no declarada | Use when creating or editing Remotion videos, programmatic explainers, motion graphics, MP |
 | `responsive-craft` | local | no declarada | Implement responsive design for websites and web apps — from standard mobile-first layouts |
@@ -117,6 +120,7 @@
 | `site-motion-excellence-director` | local | no declarada | Use when planning, auditing, specifying, implementing, or improving premium website/app mo |
 | `slack-gif-creator` | local | Apache-2.0 | Toolkit for creating animated GIFs optimized for Slack, with validators for size constrain |
 | `ui-animation` | local | MIT | Implement, review, and measure UI motion. Reconstruct easing, springs and gestures from a  |
+| `upgrade-motion` | motiondivision-ai-kit | no declarada (uso local) | Upgrade Motion or migrate to it: framer-motion to motion, one Motion version to the next,  |
 | `user-preference-respect` | local | no declarada | Design interfaces that detect and respond to system-level user preferences. Use when imple |
 | `vfx-text-cursor` | local | no declarada | Cursor light trail, chromatic rays, and directional flares for word-by-word quote reveals  |
 | `visionos` | local | no declarada | visionOS skills — spatial design (layout ergonomics, eyes-and-hands input, motion comfort, |

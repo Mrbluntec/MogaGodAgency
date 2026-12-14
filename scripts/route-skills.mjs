@@ -169,6 +169,35 @@ const OVERRIDES = {
   "cross-domain-seeing": "investigacion-analisis",
   "taste-vs-trends": "investigacion-analisis",
   "version-archaeology": "investigacion-analisis",
+  // ── Cierre del reparto: 17 skills que ni las reglas por palabra ni los prefijos
+  // alcanzaban. Se asignan por sustancia, en la familia donde ya viven sus primas.
+  // Diseño de juego engine-neutral (misma familia que game-feel, level-design, game-jam).
+  "platformer": "diseno-3d",
+  "puzzle": "diseno-3d",
+  "roguelike": "diseno-3d",
+  "rpg": "diseno-3d",
+  "survival-crafting": "diseno-3d",
+  "tower-defense": "diseno-3d",
+  "visual-novel": "diseno-3d",
+  "dialogue-systems": "diseno-3d",
+  // Motores y lenguajes (Lua, Luau, Phaser): código y runtime, como web-games o save-systems.
+  "defold-core": "desarrollo-software",
+  "phaser-core": "desarrollo-software",
+  "phaser-arcade-physics": "desarrollo-software",
+  "roblox-characters": "desarrollo-software",
+  "roblox-datastores": "desarrollo-software",
+  "roblox-physics": "desarrollo-software",
+  "roblox-simulator-economy": "desarrollo-software",
+  // Webs que parecen designed: diseño de interfaz en navegador.
+  "hallmark": "diseno-producto-ux-ui",
+  // Desglose estructurado de productos reales: observación → juicio, con evidencia.
+  "field-notes": "investigacion-analisis",
+  // Mascotas animadas (sprites, atlas, avatares): son activos gráficos de marca,
+  // no "sistema" ni "clientes". Las cuatro comparten contrato y familia.
+  "create-pet": "ilustracion-arte-digital",
+  "update-pet": "ilustracion-arte-digital",
+  "hatch-pet": "ilustracion-arte-digital",
+  "pets": "ilustracion-arte-digital",
 };
 
 // Familias por prefijo: cuando la descripción no basta, el nombre ya dice a qué se dedica.

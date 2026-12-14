@@ -1,7 +1,7 @@
 # Inventario asignado — Desarrollo de Software
 > Generado por `scripts/route-skills.mjs`. No editar a mano: se regenera.
 
-**411 skills** empaquetadas asignadas a este departamento.
+**417 skills** empaquetadas asignadas a este departamento.
 
 | Skill | Origen | Licencia | Función (extraída de la descripción) |
 |---|---|---|---|
@@ -198,6 +198,7 @@
 | `debug` | local | no declarada | Structured debugging session — reproduce, isolate, diagnose, and fix. Trigger with an erro |
 | `decision-documentation` | local | no declarada | Document accessibility decisions and the reasoning behind them so they survive team change |
 | `decision-tracing` | dragoon-taste-skills | MIT | Reverse-engineer why a design decision was made. Move from observation to inference. Use w |
+| `defold-core` | gamedev-skills | Apache-2.0 | Builds and debugs Defold 1.14 games in Lua: collections, game objects, input focus, msg.po |
 | `deploy-checklist` | local | no declarada | Pre-deployment verification checklist. Use when about to ship a release, deploying a chang |
 | `depth-sorting-occlusion` | isometric-game-skills | MIT | Use when sprites draw in the wrong order so characters appear in front of objects they sho |
 | `design-cycle-count-program` | agentlogistics | MIT | Design cycle count programs from inventory classes, risk, count capacity, accuracy history |
@@ -286,7 +287,6 @@
 | `mapkit` | local | no declarada | MapKit and GeoToolbox skills — PlaceDescriptor patterns, geocoding, and cross-service plac |
 | `marketing-ideas` | coreyhaines-marketing | MIT | When the user wants marketing ideas or growth tactics for a software product, or asks what |
 | `ml-best-practices` | local | Apache-2.0 | CRITICAL RULE: You MUST use this skill whenever the task involves any machine learning tas |
-| `moga-god-agent` | local | no declarada | MogaGodAgent, orquestador supremo del Señor Ordóñez con identidad J.A.R.V.I.S.: clasifica  |
 | `monitoring-background-jobs` | local | no declarada | Monitors CockroachDB background job health by identifying failed, paused, and long-running |
 | `ncbi_sequence_fetch` | local | no declarada | Retrieve protein and nucleotide sequences from NCBI databases using E-utilities. Supports  |
 | `notebook-guidance` | local | Apache-2.0 | This skill guides the use of Jupyter notebooks for data analysis, exploration, and visuali |
@@ -303,6 +303,8 @@
 | `pattern-library` | local | no declarada | Structure a pattern entry — problem context, solution, usage examples, and related pattern |
 | `pdb_database` | local | no declarada | Use when you want to search for or download experimentally-determined 3D structures for bi |
 | `performing-cluster-maintenance` | local | no declarada | Manages planned cluster maintenance across all tiers. Self-Hosted covers node drain proced |
+| `phaser-arcade-physics` | gamedev-skills | Apache-2.0 | Phaser 4 Arcade Physics movement and collision: bodies, velocity, gravity, colliders vs ov |
+| `phaser-core` | gamedev-skills | Apache-2.0 | Sets up and debugs Phaser 4 games (and pinned Phaser 3.90): Game config, Scene lifecycle,  |
 | `pixelbin-media` | local | no declarada | Generate and edit images and videos with an 85+ API portfolio and build visually appealing |
 | `pr-feedback-quality-gate` | local | no declarada | Safely track pull request feedback, resolve review comments or merge conflicts, validate f |
 | `pr-to-video` | local | no declarada | Turn a GitHub pull request (a PR URL, owner/repo#N, or 'this PR' in a checked-out repo) in |
@@ -334,7 +336,11 @@
 | `reverse-engineer-anything` | local | no declarada | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser tar |
 | `reverse-engineer-marketing` | coreyhaines-marketing | MIT | When the user wants to know how another company grew and what to copy, or asks what a comp |
 | `review-agent` | local | no declarada | Perform a read-only, defect-first review of a specified code change and return every actio |
+| `roblox-characters` | gamedev-skills | Apache-2.0 | Roblox player characters: CharacterAdded lifecycle, Humanoid and HumanoidRootPart, R6, R15 |
+| `roblox-datastores` | gamedev-skills | Apache-2.0 | Roblox DataStoreService persistence: load on join, save on leave and BindToClose, UpdateAs |
 | `roblox-luau` | gamedev-skills | Apache-2.0 | Roblox Luau scripting and code structure: services, Instances, Script vs LocalScript vs Mo |
+| `roblox-physics` | gamedev-skills | Apache-2.0 | Roblox physics and spatial queries: assemblies, constraints, collision groups, Raycast and |
+| `roblox-simulator-economy` | gamedev-skills | Apache-2.0 | Roblox simulator, tycoon and idle-game economies in Luau: upgrade cost curves, income per  |
 | `save-systems` | gamedev-skills | Apache-2.0 | Engine-neutral save and load with Godot and Python code: what to serialize, slots and auto |
 | `scene-assembly` | local | MIT | Large scene layout in Blender with collections, linking, overrides, streaming-friendly org |
 | `self-assessment` | dragoon-taste-skills | MIT | Diagnose your taste gaps across six skill areas. Know what to practice. Use when starting  |

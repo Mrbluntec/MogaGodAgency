@@ -1,7 +1,7 @@
 # Inventario asignado — Diseño de Producto (UX/UI)
 > Generado por `scripts/route-skills.mjs`. No editar a mano: se regenera.
 
-**281 skills** empaquetadas asignadas a este departamento.
+**282 skills** empaquetadas asignadas a este departamento.
 
 | Skill | Origen | Licencia | Función (extraída de la descripción) |
 |---|---|---|---|
@@ -157,6 +157,7 @@
 | `globe-particles` | mengto-web-design | MIT | Create a globe-like 3D particle visualization with a dense luminous spherical core and thi |
 | `gooey-blob-system` | mengto-web-design | MIT | Create a gooey blob system using SVG filters where multiple shapes merge into a single flu |
 | `google-fonts` | local | no declarada | Google Fonts typography system generator. Suggests single fonts (strict mode) and font pai |
+| `hallmark` | local | no declarada | Design skill for websites and new pages that look designed, not generated. Use when the us |
 | `heading-structure` | local | no declarada | Design heading hierarchies and content structure that work for screen readers and cognitiv |
 | `heuristic-evaluation` | local | no declarada | Run an expert review against Nielsen's heuristics and domain criteria, with severity ratin |
 | `hicks-law` | local | no declarada | Apply Hick's Law — decision time grows with the number of simultaneous choices. Use when a |

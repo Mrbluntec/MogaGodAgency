@@ -1,7 +1,7 @@
 # Inventario asignado — Diseño 3D
 > Generado por `scripts/route-skills.mjs`. No editar a mano: se regenera.
 
-**191 skills** empaquetadas asignadas a este departamento.
+**199 skills** empaquetadas asignadas a este departamento.
 
 | Skill | Origen | Licencia | Función (extraída de la descripción) |
 |---|---|---|---|
@@ -48,6 +48,7 @@
 | `cozy-wholesome-mood` | local | MIT | Cozy, cute, wholesome, relaxing, and peaceful mood direction for Blender assets and scenes |
 | `creature-artist` | local | MIT | AAA creature modeling for fantasy, aliens, monsters, and organic creature design with beli |
 | `dark-gritty-mood` | local | MIT | Dark, grim, gritty, rusty, abandoned, decayed, industrial, lonely, and melancholic mood di |
+| `dialogue-systems` | gamedev-skills | Apache-2.0 | Builds engine-neutral branching dialogue with Ink, Yarn Spinner or a small JSON graph runn |
 | `dither-background` | mengto-web-design | MIT | Create a dark monochrome procedural background with enlarged square pixels and visible Bay |
 | `dream-surreal-mood` | local | MIT | Dreamlike, surreal, mysterious, mystical, hopeful, and chaotic mood direction for Blender  |
 | `dream-weirdcore-style` | local | MIT | Dreamcore, weirdcore, and traumacore-inspired art direction for Blender with nostalgic wro |
@@ -134,19 +135,23 @@
 | `physics-sim` | local | MIT | Rigid body, soft body, and destruction setups in Blender including constraints, cell fract |
 | `physics-tuning` | gamedev-skills | Apache-2.0 | Engine-neutral physics tuning with Godot checks: fixed timestep and interpolation, CCD aga |
 | `pixel-art-style` | local | MIT | Pixel-art and texel-constrained art direction for Blender assets destined for pixel render |
+| `platformer` | gamedev-skills | Apache-2.0 | Designs 2D platformers in any engine: jump feel (coyote time, jump buffering, variable hei |
 | `player-controllers` | local | no declarada | Use this skill when implementing interchangeable player controllers for a 3D web game. |
 | `procedural-gen` | gamedev-skills | Apache-2.0 | Engine-neutral procedural generation in Python with Godot and Unity mappings: seeded RNG,  |
 | `procedural-modeling` | local | MIT | Procedural asset creation for rocks, buildings, vegetation, roads, terrain, pipes, cables, |
 | `procedural-scene-props` | local | no declarada | Use this skill when adding lightweight procedural props to a stylized 3D world without rel |
 | `prop-artist` | local | MIT | Everyday and hero prop modeling for furniture, tools, household objects, kitbash parts, an |
 | `psx-horror-style` | local | MIT | PS1/PSX-era horror art direction combining low-poly affine textures, limited color depth,  |
+| `puzzle` | gamedev-skills | Apache-2.0 | Designs grid and logic puzzle games in any engine: match-3 cascades, Sokoban pushing, uniq |
 | `qa-review` | local | MIT | Production QA gate for Blender assets using viewport screenshots, validation checklists, n |
 | `realistic-style` | local | MIT | Photorealistic AAA art direction for Blender including photogrammetry cleanup, real-world  |
 | `rendering` | local | MIT | Blender rendering with Cycles and Eevee including sampling, denoising, camera setup, rende |
 | `retro-16bit-style` | local | MIT | Retro 16-bit art direction for Blender-assisted SNES/Genesis-era color richness, dither cu |
 | `retro-8bit-style` | local | MIT | Retro 8-bit art direction for Blender-assisted pixel/low-res aesthetics inspired by NES-er |
 | `rigging` | local | MIT | Production rigging in Blender with armatures, IK/FK, constraints, weight painting, mechani |
+| `roguelike` | gamedev-skills | Apache-2.0 | Designs run-based roguelikes and roguelites in any engine: run structure, permadeath, meta |
 | `router` | gamedev-skills | Apache-2.0 | Routes any game-development request to the right skills: detects the engine (Godot, Unity, |
+| `rpg` | gamedev-skills | Apache-2.0 | Designs RPG progression and combat numbers in any engine: stats with a modifier stack, XP  |
 | `sci-fi-punk-worlds` | local | MIT | Sci-fi and punk world art direction for Blender including hard sci-fi, space, cyberpunk, s |
 | `sculpting` | local | MIT | Blender sculpting for organic and hard surface detail using Dyntopo, multiresolution, brus |
 | `seamless-isometric-terrain` | isometric-game-skills | MIT | Generate seamless, tileable isometric terrain tiles (Hay Day / farm-game style) with Comfy |
@@ -157,6 +162,7 @@
 | `sky-box` | local | no declarada | Use this skill when creating a reusable dynamic sky for a web-based 3D game. |
 | `stop-motion-craft-style` | local | MIT | Stop-motion and craft aesthetics for Blender including claymation, paper craft, and handma |
 | `stylized-style` | local | MIT | Stylized art direction for Blender with shape language, exaggeration, color harmony, NPR r |
+| `survival-crafting` | gamedev-skills | Apache-2.0 | Designs survival-crafting loops in any engine: gathering, recipes and tech trees, carry we |
 | `threejs` | mengto-web-design | MIT | Use when building or debugging interactive 3D scenes on the web with Three.js (scene/camer |
 | `threejs-gltf-loading` | gamedev-skills | Apache-2.0 | Loads glTF/GLB models into three.js r187 and plays their animations: GLTFLoader, DRACO, Me |
 | `threejs-landscape` | mengto-web-design | MIT | Build a live Three.js landscape that stays quiet behind a subject — a noise heightfield on |
@@ -164,6 +170,7 @@
 | `threejs-scene-setup` | gamedev-skills | Apache-2.0 | Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, Perspective |
 | `threejs-towers` | mengto-web-design | MIT | Generate architecture procedurally in Three.js and film it assembling — a small geometry v |
 | `threejs-weather` | mengto-web-design | MIT | Put weather into a Three.js scene that reads as weather — rain anchored inside the frustum |
+| `tower-defense` | gamedev-skills | Apache-2.0 | Designs tower defense games in any engine: lane and maze pathing, wave pacing, targeting p |
 | `transparent-cutout-cleanup` | isometric-game-skills | MIT | Use when removing backgrounds from generated sprites to get clean alpha edges with no halo |
 | `unity-ai-game-creator` | local | no declarada | Transform raw game ideas into complete Unity projects with AI-powered asset generation, sc |
 | `unity-animation` | gamedev-skills | Apache-2.0 | Unity 6.3 LTS character animation with the Animator (Mecanim): states and transitions, ble |
@@ -188,6 +195,7 @@
 | `vehicle-artist` | local | MIT | Dedicated vehicle modeling for cars, trucks, aircraft, ships, boats, mechs, and transit as |
 | `vfx-fx` | local | MIT | Cinematic and game VFX in Blender including smoke, fire, particles, trails, and Geometry N |
 | `visual-console-eras` | local | MIT | Visual era art direction for Blender covering PS1–PS5 stylistic cues, retro arcade, DOS, C |
+| `visual-novel` | gamedev-skills | Apache-2.0 | Builds visual novels and choice-driven stories in Ren'Py or any engine: routes and endings |
 | `voxel-style` | local | MIT | Voxel and Minecraft-adjacent art direction for Blender with block grid modeling, limited p |
 | `vr-ar` | local | no declarada | VR/AR development principles. Comfort, interaction, performance requirements. |
 | `web-aaa-game-development` | local | no declarada | Use when building, optimizing, or reviewing high-end 3D browser games targeting 90 FPS wit |

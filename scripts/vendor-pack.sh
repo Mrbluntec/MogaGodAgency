@@ -46,8 +46,9 @@ mkdir -p "$VENDOR" "$LICDIR"
 
 TARGET="${1:-}"
 
-# id<US>repo<TAB>commit<TAB>skills_path<TAB>license<TAB>short<TAB>attribution<TAB>homepage<TAB>single<TAB>name<TAB>include<TAB>license_file
+# id<US>repo<TAB>commit<TAB>skills_path<TAB>license<TAB>short<TAB>attribution<TAB>homepage<TAB>single<TAB>name<TAB>include<TAB>license_file<TAB>exclude_paths<TAB>depth<TAB>rename
 # single=1 → el repositorio ES la skill (un único SKILL.md en la raíz, sin carpeta por skill).
+# rename  → mapa JSON {nombre_origen: nombre_destino} que fija el nombre de forma determinista.
 ROWS=()
 while IFS= read -r line; do
   [ -n "$line" ] && ROWS+=("$line")
@@ -60,7 +61,8 @@ done < <(node -e '
                  x.short || "ext", x.attribution || "", x.homepage || "",
                  x.single ? "1" : "", x.name || "",
                  (x.include || []).join(","), x.license_file || "",
-                 (x.exclude_paths || []).join(","), String(x.depth || 1)].map(f).join("\u001f"));
+                 (x.exclude_paths || []).join(","), String(x.depth || 1),
+                 JSON.stringify(x.rename || {})].map(f).join("\u001f"));
   }
 ' "$PACKS")
 
@@ -76,7 +78,7 @@ processed=0
 failed_ids=()
 
 for row in ${ROWS[@]+"${ROWS[@]}"}; do
-  IFS=$'\x1f' read -r id repo commit skills_path license short attribution homepage single skill_name include_list license_file exclude_list depth <<<"$row"
+  IFS=$'\x1f' read -r id repo commit skills_path license short attribution homepage single skill_name include_list license_file exclude_list depth rename_json <<<"$row"
 
   if [ -n "$TARGET" ] && [ "$TARGET" != "--check" ] && [ "$TARGET" != "$id" ]; then
     continue
@@ -370,7 +372,25 @@ for row in ${ROWS[@]+"${ROWS[@]}"}; do
     [ -f "$d/SKILL.md" ] || { say "   ⚠ $name sin SKILL.md, omitida"; continue; }
 
     dest="$name"
-    if [ -e "$VENDOR/$name" ] || [ -L "$VENDOR/$name" ]; then
+    # Nombre forzado desde packs.json (`rename`): hace la instalación determinista.
+    # Sin esto el nombre dependía de una colisión con skills ya presentes, de modo que
+    # en una máquina limpia entraban `docs`, `upgrade` y `animate` con nombre genérico.
+    forced=""
+    if [ -n "${rename_json:-}" ] && [ "$rename_json" != "{}" ]; then
+      forced="$(RENAME_JSON="$rename_json" NAME="$name" node -e '
+        try { const m = JSON.parse(process.env.RENAME_JSON || "{}"); process.stdout.write(m[process.env.NAME] || ""); }
+        catch (e) { process.stdout.write(""); }
+      ')"
+    fi
+    if [ -n "$forced" ]; then
+      dest="$forced"
+      say "   · nombre fijado en packs.json: '$name' → '$dest'"
+      printf '%s\t%s\n' "$dest" "$name" >> "$renames"
+      if [ -e "$VENDOR/$dest" ] && [ "$(cat "$VENDOR/$dest/.pack" 2>/dev/null || echo)" != "$id" ]; then
+        say "   ✗ '$dest' está ocupado por otro dueño; se omite '$name'"
+        continue
+      fi
+    elif [ -e "$VENDOR/$name" ] || [ -L "$VENDOR/$name" ]; then
       owner=""
       [ -f "$VENDOR/$name/.pack" ] && owner="$(cat "$VENDOR/$name/.pack")"
       if [ "$owner" != "$id" ]; then

@@ -1,7 +1,7 @@
 # Inventario asignado — Investigación y Análisis
 > Generado por `scripts/route-skills.mjs`. No editar a mano: se regenera.
 
-**67 skills** empaquetadas asignadas a este departamento.
+**68 skills** empaquetadas asignadas a este departamento.
 
 | Skill | Origen | Licencia | Función (extraída de la descripción) |
 |---|---|---|---|
@@ -36,6 +36,7 @@
 | `egm-review-loop` | local | Apache-2.0 | Executes the Antagonistic-Review process from the Elephant-Goldfish Model (EGM) via an aut |
 | `event-planning` | local | no declarada | Help plan an event — from a birthday dinner to a wedding. Scales to the size of the occasi |
 | `experience-map` | local | no declarada | Map the full ecosystem of touchpoints, channels, and relationships across a service. Use w |
+| `field-notes` | dragoon-taste-skills | MIT | Structured taste breakdowns of real products. The format for making taste observations leg |
 | `generate-project-plan` | local | no declarada | Generate a FigJam project plan board from a PRD plus codebase context. Interactive flow: r |
 | `investigate-inventory-discrepancy` | agentlogistics | MIT | Investigate inventory discrepancies by tracing receiving, WMS balance, physical count, pic |
 | `jobs-to-be-done` | local | no declarada | Map functional, emotional, and social jobs with outcome expectations. Use when reframing d |

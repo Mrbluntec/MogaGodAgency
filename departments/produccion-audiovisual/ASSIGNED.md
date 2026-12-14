@@ -1,7 +1,7 @@
 # Inventario asignado — Producción Audiovisual
 > Generado por `scripts/route-skills.mjs`. No editar a mano: se regenera.
 
-**69 skills** empaquetadas asignadas a este departamento.
+**70 skills** empaquetadas asignadas a este departamento.
 
 | Skill | Origen | Licencia | Función (extraída de la descripción) |
 |---|---|---|---|
@@ -43,9 +43,10 @@
 | `product-launch-video` | local | no declarada | Turn a product or marketing URL, pasted script, or brief into a product launch / promo vid |
 | `publish` | melvynx-video | MIT | Gets a finished video out on YouTube (Shorts or long), Instagram Reels and TikTok - picks  |
 | `quote-post` | charlie947-social | MIT | Two-step workflow for creating quote posts on LinkedIn. The assistant drafts original shor |
-| `remotion-create` | remotion-dev-skills | no declarada | Create a new Remotion video |
-| `remotion-render` | remotion-dev-skills | no declarada | Export a Remotion video, still image, or editable OpenTimelineIO timeline |
-| `remotion-studio` | remotion-dev-skills | no declarada | Preview a Remotion video |
+| `remotion-create` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Create a new Remotion video |
+| `remotion-elements` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Installs Elements, reusable video components such as titles, backgrounds, charts and capti |
+| `remotion-render` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Export a Remotion video, still image, or editable OpenTimelineIO timeline |
+| `remotion-studio` | remotion-dev-skills | Remotion License (source-available, NO MIT) | Preview a Remotion video |
 | `scroll-scrubbed-visual-sequence` | mengto-web-design | MIT | Build reversible scroll-controlled visual transformations with a pinned or sticky stage, n |
 | `scroll-stopping-creative` | realkimbarrett-advertising | MIT | Create ad concepts that stop attention in the first 3 seconds. Trigger on "ad creative", " |
 | `shorts` | local | no declarada | Interactive longform-to-shortform video creator. Extracts viral-ready short clips from lon |

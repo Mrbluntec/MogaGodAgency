@@ -244,6 +244,27 @@ Reglas:
 | `search-director` | Investigación web + bibliotecario de archivos del proyecto |
 | `mogaagent` | FinOps de tokens: portero, vigilante y panel /consumo |
 
+## REFERENCIA WEB (inspiración y consulta — no es whitelist de media)
+
+Cinco direcciones de referencia para criterio visual, prompts y tipografía. **Verificadas activas
+el 2026-12-14.** Detalle y reglas en `{{CORE}}/library/references-web/INDEX.md`.
+
+| Dirección | Qué aporta |
+|---|---|
+| `design.recordmee.com` | Prompts listos y destacados para **sitios web tridimensionales** |
+| `recordmee.com` | **Sitios web galardonados** e inspiración curada por secciones (3D, Agency, AI Product, Finance) |
+| `skill.lounchpad.com` | **300 habilidades** con prompts de un clic: el camino corto a Lovable |
+| `recent.design` | Galería de inspiración: webs, vídeos de lanzamiento, OG images, app screenshots, app icons |
+| `fontinlogo.com` | Las **tipografías que usan las marcas** |
+
+- **No es la whitelist de media.** Nada se genera desde aquí: la imagen sigue siendo Nano Banana Pro
+  o Seedream 4.5, y el video Kling 4, Gemini Omni 1.2 o Seedance 2 Mini.
+- **Se copia el criterio, no el activo.** Estas piezas son de sus autores; antes de tomar una como
+  referencia de producción se verifica la licencia o se reconstruye.
+- Cuándo se consulta: `research-director` y `search-director` (búsqueda), `visual-trend-architect`
+  (si la referencia es señal o moda), `luxury-web-architect` y `creative-agency-director` (criterio
+  visual y tipográfico).
+
 ## MEMORIA DE AGENCIA (compartida entre los cuatro clientes)
 
 Fuente única de verdad: `{{CORE}}/core/GLOBAL_RULES.md`.

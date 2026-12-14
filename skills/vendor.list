@@ -13,7 +13,7 @@ motion-design
 # Tier B — licencia no declarada en el original: uso local, verificar antes de redistribuir.
 motion-art-direction
 shot-composition
-color-motion
+color-motion|~/.claude/skills
 beat-sync-editing
 sound-design
 sound-effects
@@ -22,7 +22,7 @@ multimedia-accessibility
 video-shotcraft
 social-video-editor
 animate-react
-3d-web-experience
+3d-web-experience|~/.claude/skills
 spline-3d-integration
 
 # Tier C — copy y voz para Redacción Publicitaria. Viven en otros entornos; se declara la ruta.
@@ -46,7 +46,7 @@ design-system|~/.codex/skills
 adobe-illustrator-logo-designer|~/.codex/skills
 
 # Tier C — producción audiovisual. Ninguna declara licencia en el original: uso local.
-video-ingest|~/.config/opencode/skills
+video-ingest|~/.claude/skills
 video-trim|~/.config/opencode/skills
 video-graphics|~/.config/opencode/skills
 video-render|~/.config/opencode/skills
@@ -68,11 +68,11 @@ flue-figma|~/.config/opencode/skills
 flue-houdini|~/.config/opencode/skills
 flue-illustrator|~/.config/opencode/skills
 flue-indesign|~/.config/opencode/skills
-flue-photoshop|~/.config/opencode/skills
+flue-photoshop|~/.claude/skills
 
 # Tier C — huecos de Producción Audiovisual detectados al barrer los entornos.
 # Sólo dos declaran licencia (Apache-2.0, Adobe); el resto queda como uso local.
-transcribe|~/.config/opencode/skills
+transcribe|~/.claude/skills
 embedded-captions|~/.codex/skills
 captions-overlay|~/.codex/skills
 talking-head-recut|~/.codex/skills
@@ -281,7 +281,7 @@ adobe-document-review|~/.codex/skills
 adobe-fonts|~/.codex/skills
 adobe-illustrator-operator|~/.codex/skills
 adobe-resize-photos-and-videos|~/.config/opencode/skills
-ae-mcp|~/.config/opencode/skills
+ae-mcp|~/.claude/skills
 ae-motion-expert|~/.config/opencode/skills
 ae-visual-workflow|~/.config/opencode/skills
 aesthetic-usability|~/.codex/skills
@@ -992,7 +992,7 @@ mobile-games|~/.config/opencode/skills
 mode-creator|~/.codex/skills
 modern-c2023-memory-safety-high-performance|~/.codex/skills
 modern-web-guidance|~/.codex/skills
-moga-god-agent|~/.config/opencode/skills
+moga-god-agent|~/.claude/skills
 moga-reel-animation|~/.config/opencode/skills
 molt-fetch|~/.codex/skills
 molt-replicator|~/.codex/skills

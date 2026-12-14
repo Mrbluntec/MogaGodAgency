@@ -310,11 +310,61 @@ link_skills() {
 link_one() {
   local src_dir="$1" target_dir="$2" name="$3"
   local dest="$target_dir/$name"
-  if [ -e "$dest" ] || [ -L "$dest" ]; then
-    say "· skill $name ya existe en $target_dir (respetado)"
-  else
-    ln -sfn "$src_dir" "$dest"; say "✓ skill $name → $target_dir"
+
+  # Un enlace ya puesto es una decisión de otra sesión: se respeta siempre.
+  if [ -L "$dest" ]; then
+    say "· skill $name ya enlazada en $target_dir (respetada)"
+    return 0
   fi
+
+  # Un directorio real sólo se toca si es una COPIA DE UN PACK (lo declara su
+  # `.pack`) y no una skill personal. Sin esa prueba, no se toca nada.
+  if [ -d "$dest" ]; then
+    local owner_src="" owner_dst=""
+    [ -f "$src_dir/.pack" ] && owner_src="$(cat "$src_dir/.pack" 2>/dev/null || true)"
+    [ -f "$dest/.pack" ] && owner_dst="$(cat "$dest/.pack" 2>/dev/null || true)"
+    # El pack manda: si el origen lleva `.pack`, el destino es una copia —haya
+    # o no la marca— y la fuente de verdad es el pack. Una copia sin marca
+    # propia es un resto de una instalación anterior: se sustituye.
+    local is_pack_copy=0
+    if [ -n "$owner_src" ] && [ "$owner_src" = "$owner_dst" ]; then is_pack_copy=1; fi
+    if [ -n "$owner_src" ] && [ -z "$owner_dst" ]; then is_pack_copy=1; fi
+    if [ "$is_pack_copy" = "1" ]; then
+      if diff -rq "$src_dir" "$dest" >/dev/null 2>&1; then
+        # Copia idéntica: se cambia por enlace para que no vuelva a derivar.
+        rm -rf "$dest" && ln -sfn "$src_dir" "$dest" \
+          && say "↻ skill $name convertida en enlace (copia idéntica)" \
+          || say "✗ $name: no se pudo convertir la copia en enlace"
+      else
+        # Copia desfasada: el entorno serviría una versión vieja para siempre.
+        # El respaldo vive FUERA de la carpeta de skills: dentro, el entorno la
+        # anunciaría como una skill más.
+        local bakdir="$HOME/.moga-stale-skills/$(basename "$(dirname "$target_dir")")/$(date +%Y%m%d-%H%M%S)"
+        mkdir -p "$bakdir" 2>/dev/null
+        local bak="$bakdir/$name"
+        if mv "$dest" "$bak" 2>/dev/null && ln -sfn "$src_dir" "$dest"; then
+          say "↻ skill $name ACTUALIZADA (copia desfasada → enlace; respaldo fuera del catálogo)"
+        else
+          say "✗ $name: no se pudo actualizar la copia desfasada"
+        fi
+      fi
+      return 0
+    fi
+    # Biblioteca local (el origen no lleva `.pack`): aquí el maestro puede estar
+    # en el propio destino. Sólo se toca si la copia es IDÉNTICA al vendor: en
+    # ese caso el enlace es seguro y evita que vuelva a derivar. Si difieren,
+    # el destino puede ser el maestro: no se toca.
+    if [ -z "$owner_src" ] && diff -rq "$src_dir" "$dest" >/dev/null 2>&1; then
+      rm -rf "$dest" && ln -sfn "$src_dir" "$dest" \
+        && say "↻ skill $name convertida en enlace (copia local idéntica)" \
+        || say "✗ $name: no se pudo convertir la copia local en enlace"
+      return 0
+    fi
+    say "· skill $name ya existe en $target_dir (respetada: no es copia de pack)"
+    return 0
+  fi
+
+  ln -sfn "$src_dir" "$dest"; say "✓ skill $name → $target_dir"
 }
 
 # Solo se enlazan dentro de carpetas que YA existan: nunca se crean mundos nuevos sin permiso.

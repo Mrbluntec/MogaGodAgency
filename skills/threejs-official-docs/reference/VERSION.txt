@@ -1,0 +1,4 @@
+tag: r187
+dev_commit: 3aa5a9dd62b4f17087edbcc8a60a2477f12662d5
+refrescado: 2026-12-14T17:15:06Z
+origen: https://github.com/mrdoob/three.js

@@ -1,7 +1,7 @@
 # Inventario asignado — Clientes
 > Generado por `scripts/route-skills.mjs`. No editar a mano: se regenera.
 
-**97 skills** empaquetadas asignadas a este departamento.
+**96 skills** empaquetadas asignadas a este departamento.
 
 | Skill | Origen | Licencia | Función (extraída de la descripción) |
 |---|---|---|---|
@@ -68,7 +68,6 @@
 | `onboarding-design` | local | no declarada | Design the first-run experience — activation path, progressive disclosure, and time to fir |
 | `outliers` | melvynx-video | MIT | Finds the outlier reels of Instagram accounts or videos of TikTok accounts (3x their own a |
 | `ov-memory-doctor` | local | no declarada | Diagnose and fix the OpenViking memory plugin for Codex on this machine: the plugin instal |
-| `pets` | local | no declarada | List, inspect, select, download, or delete animated pets in ChatGPT Work mode. Use for an  |
 | `plain-language-design` | local | no declarada | Write and review content for plain language accessibility. Use when writing interface copy |
 | `plan-zone-picking` | agentlogistics | MIT | Plan zone picking from zones, order profiles, labor, handoff rules, replenishment readines |
 | `pre-call-brief` | panaversity-sales-marketing | Apache-2.0 | Activate for: pre-call brief, before the call, prepare for call, meeting prep, call prep,  |
