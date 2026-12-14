@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía del Chat, Peticiones y Capacidades · MogaGod Agency</title>
+<style>
+@page{size:A4;margin:0}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;
+  font-size:8.4pt;line-height:1.38;color:#11131C;background:#fff;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.page{
+  width:210mm;height:297mm;padding:12mm 13mm 8mm;background:#fff;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+  break-after:page;page-break-after:always;
+}
+.page:last-of-type{break-after:auto;page-break-after:auto}
+.wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+
+/* ---------- tipografía ---------- */
+.disp{font-family:"Arial Rounded MT Bold","Arial Rounded MT","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.015em}
+.mono{font-family:Menlo,"SF Mono",Monaco,"DejaVu Sans Mono","Courier New",monospace;font-variant-ligatures:none}
+.hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5pt solid #E3E5EE;padding-bottom:2mm;margin-bottom:4mm}
+.hd span{font-family:Menlo,"SF Mono",Monaco,"DejaVu Sans Mono",monospace;font-size:6.1pt;letter-spacing:.12em;text-transform:uppercase;color:#464D5E}
+.hd span:last-child{color:#4C1D95;text-align:right}
+.eyebrow{font-family:Menlo,"SF Mono",Monaco,"DejaVu Sans Mono",monospace;font-size:6.7pt;letter-spacing:.17em;text-transform:uppercase;color:#4C1D95;margin:0 0 1.8mm}
+h1{font-family:"Arial Rounded MT Bold","Arial Rounded MT","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:18pt;line-height:1.08;margin:0 0 2.2mm;color:#11131C;letter-spacing:-.018em}
+h1.wide{font-size:17pt}
+.lead{font-size:8.7pt;line-height:1.42;color:#464D5E;margin:0 0 1mm;max-width:180mm}
+.lead b{color:#11131C}
+
+h2.sec{display:flex;align-items:baseline;gap:2.4mm;margin:5.4mm 0 2.6mm;padding-bottom:1.4mm;border-bottom:.5pt solid #E2E8F0;
+  font-family:"Arial Rounded MT Bold","Arial Rounded MT","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:9.2pt;color:#11131C;letter-spacing:-.01em}
+h2.sec .n{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6pt;letter-spacing:.14em;color:#7C3AED}
+
+/* ---------- rejillas ---------- */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4mm}
+
+/* ---------- tarjetas ---------- */
+.card{background:#fff;border:.5pt solid #E2E8F0;padding:2.9mm 3.1mm 3.1mm;display:flex;flex-direction:column}
+.card.alt{background:#EEF0F6;border-color:#E3E5EE}
+.card.ink{background:#11131C;border-color:#11131C;color:#EEF0F6}
+.ktag{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:5.8pt;letter-spacing:.13em;text-transform:uppercase;color:#4C1D95;margin:0 0 1.4mm}
+.card.ink .ktag{color:#E2BE66}
+.ctitle{font-family:"Arial Rounded MT Bold","Arial Rounded MT","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:8.7pt;line-height:1.2;margin:0 0 1.4mm;color:#11131C;letter-spacing:-.01em}
+.card.ink .ctitle{color:#fff}
+.cdesc{font-size:7.9pt;line-height:1.37;color:#464D5E;margin:0}
+.cdesc b{color:#11131C}
+.card.ink .cdesc{color:#C9CEDD}
+.ghost{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:11pt;line-height:1;color:#E3E5EE;letter-spacing:-.02em;margin:0 0 1mm}
+.hr{height:.5pt;background:#E3E5EE;margin:1.8mm 0}
+
+/* ---------- petición ---------- */
+.p{font-family:Menlo,"SF Mono",Monaco,"DejaVu Sans Mono",monospace;font-size:6.9pt;line-height:1.48;
+  background:#EEF0F6;border-left:1.6pt solid #7C3AED;padding:1.9mm 2.2mm;color:#11131C;margin:1.6mm 0 0;white-space:pre-wrap}
+.p .cmd{color:#4C1D95}
+.card.ink .p{background:#1B1E2A;border-left-color:#E2BE66;color:#EEF0F6}
+.p.flat{background:#fff;border:.5pt solid #E3E5EE;border-left:1.6pt solid #7C3AED}
+
+/* ---------- bloques oscuros / código ---------- */
+.band{background:#11131C;color:#EEF0F6;padding:3.2mm 3.6mm}
+.band .ktag{color:#E2BE66}
+.band h3{font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;font-size:9pt;margin:0 0 2mm;color:#fff;letter-spacing:-.01em}
+.code{background:#11131C;color:#EEF0F6;font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6.7pt;line-height:1.55;
+  padding:2.6mm 3mm;margin:0;white-space:pre-wrap}
+.code .c{color:#E2BE66}
+.code .k{color:#B79BF5}
+
+/* ---------- tablas ---------- */
+.tbl{width:100%;display:grid}
+.tbl .th,.tbl .td{border-bottom:.5pt solid #E3E5EE}
+.th{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;color:#464D5E;
+  padding:1.6mm 2.2mm 1.6mm 0}
+.td{font-size:7.6pt;line-height:1.34;color:#464D5E;padding:1.9mm 2.4mm 1.9mm 0;vertical-align:top}
+.td b,.td strong{color:#11131C}
+.td.area{font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;font-size:7.6pt;color:#11131C;line-height:1.25}
+.tbl .r{display:contents}
+.hdrow{background:#E3E5EE}
+.hdrow .th{color:#11131C;padding-left:2.2mm;border-bottom-color:#E3E5EE}
+.hdrow .th:first-child{padding-left:2.2mm}
+.cols5{grid-template-columns:26mm 62mm 96mm}
+.cols6{grid-template-columns:30mm 74mm 80mm}
+.cols7{grid-template-columns:34mm 78mm 72mm}
+.cols8{grid-template-columns:38mm 66mm 80mm}
+
+/* ---------- etiquetas de veredicto ---------- */
+.badge{display:inline-block;background:#E2BE66;color:#11131C;font-family:Menlo,"SF Mono",Monaco,monospace;
+  font-size:5.6pt;letter-spacing:.13em;text-transform:uppercase;padding:.7mm 1.5mm;margin:0 0 1.2mm}
+.badge.v{background:#4C1D95;color:#fff}
+.badge.g{background:#E3E5EE;color:#464D5E}
+.badge.k{background:#11131C;color:#E2BE66}
+.q{border-left:2pt solid #E3E5EE;padding-left:2.2mm;margin:1.2mm 0 0}
+.q.best{border-left-color:#4C1D95}
+
+/* ---------- regla de oro ---------- */
+.gold{border:.7pt solid #E2BE66;background:#fff;padding:2.8mm 3.2mm;display:flex;flex-direction:column}
+.gold .ktag{color:#11131C;background:#E2BE66;align-self:flex-start;padding:.7mm 1.5mm;margin-bottom:1.6mm}
+.gold p{margin:0;font-size:7.9pt;line-height:1.4;color:#464D5E}
+.gold p b{color:#11131C}
+.gold .mono{color:#4C1D95}
+
+/* ---------- pie ---------- */
+.ft{display:flex;justify-content:space-between;align-items:baseline;border-top:.5pt solid #E3E5EE;
+  padding-top:2mm;margin-top:3.4mm}
+.ft span{font-size:6.2pt;color:#464D5E;letter-spacing:.02em}
+.ft .mono{font-size:5.9pt;letter-spacing:.1em;text-transform:uppercase;color:#4C1D95;text-align:right}
+
+/* ---------- portada ---------- */
+.cover{padding:0;background:#fff}
+.cover .top{background:#11131C;color:#fff;padding:16mm 15mm 15mm;display:flex;flex-direction:column;flex:1 1 auto}
+.wordmark{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0}
+.wordmark .w{font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;font-size:10pt;letter-spacing:.34em;color:#fff}
+.wordmark .loc{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6pt;letter-spacing:.16em;text-transform:uppercase;color:#E2BE66}
+.cover .ed{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6.6pt;letter-spacing:.2em;text-transform:uppercase;color:#E2BE66;margin:auto 0 4mm}
+.cover h1.ct{font-size:52pt;line-height:.98;color:#fff;margin:0 0 6mm;letter-spacing:-.03em}
+.cover .rule{width:44mm;height:.9pt;background:#E2BE66;margin:0 0 5mm}
+.cover .sub{font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;
+  font-size:13.5pt;line-height:1.18;color:#fff;margin:0;letter-spacing:.01em;max-width:150mm}
+.cover .rest{flex:0 0 auto;padding:11mm 15mm 12mm;display:flex;flex-direction:column;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;border-bottom:.5pt solid #E3E5EE;padding-bottom:7mm;margin-bottom:6mm}
+.stat .v{font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;font-size:25pt;line-height:.95;color:#4C1D95;letter-spacing:-.03em}
+.stat .v small{font-size:9.5pt;letter-spacing:0;color:#464D5E;display:block;margin-top:1.6mm}
+.stat .l{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:5.7pt;letter-spacing:.13em;text-transform:uppercase;color:#464D5E;margin-top:2.6mm;line-height:1.5}
+.meta{display:flex;flex-direction:column;gap:1.8mm}
+.meta .row{font-size:7.8pt;color:#464D5E}
+.meta .row b{color:#11131C;font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;font-size:8pt}
+.meta .inv{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:7pt;color:#11131C;letter-spacing:.02em}
+.meta .inv .sl{color:#7C3AED}
+.cover .stamp{display:flex;justify-content:space-between;align-items:baseline;border-top:.5pt solid #E3E5EE;padding-top:4mm;margin-top:8mm}
+.cover .stamp .d{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:#11131C}
+.cover .stamp .d b{background:#E2BE66;padding:.8mm 1.8mm;font-weight:normal}
+.cover .stamp .e{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;color:#464D5E}
+
+/* ---------- página con más aire ---------- */
+.page.airy .card{padding:3.5mm 3.8mm 3.8mm}
+.page.airy .ktag{margin-bottom:1.9mm}
+.page.airy .cdesc{font-size:8.4pt;line-height:1.46}
+.page.airy .p{font-size:7.4pt;line-height:1.56}
+.page.airy .g2{gap:3.6mm}
+.page.airy .g3{gap:3.6mm}
+.page.airy .td{font-size:8pt;line-height:1.42;padding:2.2mm 2.6mm 2.2mm 0}
+.page.airy .td.area{font-size:8pt}
+.page.airy .gold p{font-size:8.4pt;line-height:1.46}
+.page.airy .small{font-size:8pt}
+.page.airy h2.sec{margin-top:6mm;margin-bottom:3mm}
+.page.airy .q{margin-top:1.6mm}
+.page.pocket .card{min-height:41mm}
+
+/* ---------- utilidades ---------- */
+.mt2{margin-top:2.4mm}
+.mt3{margin-top:3mm}
+.tight .cdesc{font-size:7.5pt;line-height:1.32}
+.small{font-size:7.4pt;line-height:1.38;color:#464D5E;margin:1.6mm 0 0}
+.small b{color:#11131C}
+.hlist{display:flex;flex-wrap:wrap;gap:1.2mm;margin:1.4mm 0 0}
+.chip{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:5.8pt;letter-spacing:.06em;
+  border:.5pt solid #D8DCE8;background:#fff;color:#464D5E;padding:.7mm 1.4mm}
+.dot{color:#7C3AED}
+</style>
+</head>
+<body>
+
+<!-- ============ PÁGINA 1 · PORTADA ============ -->
+<section class="page cover">
+  <div class="top">
+    <div class="wordmark">
+      <span class="w">MOGA</span>
+      <span class="loc">Guayaquil · Ecuador</span>
+    </div>
+    <p class="ed">Manual de campo · Edición 2026 · Rev. 2</p>
+    <h1 class="ct">Agencia<br>Digital</h1>
+    <div class="rule"></div>
+    <p class="sub">CHAT, PETICIONES Y CAPACIDADES</p>
+  </div>
+  <div class="rest">
+    <div class="stats">
+      <div class="stat"><div class="v">4<small>Capas</small></div><div class="l">Fórmula de petición ejecutiva</div></div>
+      <div class="stat"><div class="v">6<small>Áreas</small></div><div class="l">Catálogo completo de capacidades</div></div>
+      <div class="stat"><div class="v">12+<small>Prompts</small></div><div class="l">Listos para copiar</div></div>
+      <div class="stat"><div class="v">0<small>Ruido</small></div><div class="l">Silencio hasta orden concreta</div></div>
+    </div>
+    <div class="meta">
+      <p class="row"><b>MOGA Agencia Digital</b> · Guayaquil, Ecuador</p>
+      <p class="row">Volumen II · Complemento del Manual Maestro de Operación</p>
+      <p class="inv">Invocación: <span class="sl">/moga-god-agent</span> · <span class="sl">/moga</span> · <span class="sl">/agency</span></p>
+      <p class="row">Aplicable en Google Antigravity y Claude Code</p>
+    </div>
+    <div class="stamp">
+      <span class="d"><b>Actualizado: 14 dic 2026</b></span>
+      <span class="e">Rev. 2 · 10 páginas</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PÁGINA 2 · CAPÍTULO 01 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency · Guía del Chat</span><span>01 · Cómo conversar con la agencia</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 01</p>
+    <h1 class="wide">Cómo funciona el Chat de MogaGod Agency</h1>
+    <p class="lead">El chat de MogaGod Agency no es un chatbot genérico: es un <b>despacho ejecutivo</b>. Responde únicamente a órdenes concretas, clasifica cada encargo por departamento y evita gastar tokens o abrir archivos sin motivo.</p>
+
+    <div class="g3 mt3">
+      <div class="card alt">
+        <p class="ktag">Paso 1 · Silencio</p>
+        <p class="ctitle">Nada arranca solo</p>
+        <p class="cdesc">Si escribes «hola» o pruebas el chat sin encargo, responde en una línea sin ejecutar herramientas ni quemar tokens. La maquinaria despierta sólo con una orden concreta.</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">Paso 2 · Contexto</p>
+        <p class="ctitle">Proyecto vs. Consulta</p>
+        <p class="cdesc">Si trabajas en un proyecto con carpeta, pega el <b>Checkpoint</b> de <span class="mono">PROJECT_MAP.md</span> (si no se inyectó solo). Si es una duda puntual, pregunta directo.</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">Paso 3 · Despliegue</p>
+        <p class="ctitle">Señal de ejecución real</p>
+        <p class="cdesc">Sabrás que la agencia enrutó bien cuando anuncie en una línea «Desplegando &lt;agente&gt;.» y entregue archivos o evidencia verificada, no promesas.</p>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 01</span>Anatomía de un turno de chat bien ejecutado</h2>
+    <div class="band">
+      <div class="g4">
+        <div>
+          <p class="ktag">1 · Tu mensaje</p>
+          <p class="cdesc" style="color:#EEF0F6;font-size:7.5pt">/moga-god-agent<br>+ Cliente / Objetivo<br>+ Restricciones<br>+ Formato de salida</p>
+        </div>
+        <div>
+          <p class="ktag">2 · Clasificación</p>
+          <p class="cdesc" style="color:#C9CEDD;font-size:7.5pt">Detecta departamento<br>Lee PROJECT_MAP.md<br>Anuncia el agente<br>Carga sólo 1 skill útil</p>
+        </div>
+        <div>
+          <p class="ktag">3 · Producción</p>
+          <p class="cdesc" style="color:#C9CEDD;font-size:7.5pt">Tarea corta: en línea<br>Tarea larga: subagente<br>Crea archivos reales<br>Ejecuta tests / render</p>
+        </div>
+        <div>
+          <p class="ktag">4 · Auditoría &amp; cierre</p>
+          <p class="cdesc" style="color:#C9CEDD;font-size:7.5pt">Revisión visual / código<br>Entrega con rutas reales<br>Actualiza Checkpoint<br>Registra en WORKLOG</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 02</span>Cómo iniciar una petición en Antigravity y en Claude Code</h2>
+    <div class="g2">
+      <div class="card">
+        <p class="ktag">En Google Antigravity</p>
+        <p class="cdesc">Escribe el slash command de la skill o el workflow global al principio del mensaje:</p>
+        <p class="p"><span class="cmd">/moga-god-agent</span> Diseña la propuesta de landing CRO para el cliente <b>claro-ecuador</b> enfocada en planes fibra 500 Mbps. Entrega estructura, copy y tokens.</p>
+      </div>
+      <div class="card">
+        <p class="ktag">En Claude Code</p>
+        <p class="cdesc">Usa <span class="mono">/moga</span> o <span class="mono">/agency</span> (o pide directo dentro de una carpeta vinculada con <span class="mono">bridge.sh</span>):</p>
+        <p class="p"><span class="cmd">/moga</span> Audita el módulo de pagos en src/payments/, corrige la condición de carrera en webhooks y agrega pruebas unitarias antes de entregar.</p>
+      </div>
+    </div>
+
+    <div class="gold mt3">
+      <p class="ktag">Regla de oro del chat</p>
+      <p>No necesitas memorizar el nombre de los 15 agentes ni de las <b>1.969 skills</b>. Basta con describir <b>qué quieres lograr</b> y <b>en qué formato lo necesitas</b>: MogaGodAgent elige al dueño correcto, carga sólo la skill necesaria y audita la salida antes de entregártela.</p>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Guía del Chat, Peticiones y Capacidades</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 02 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 3 · CAPÍTULO 02 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency · Guía del Chat</span><span>02 · Anatomía de una petición de primera clase</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 02</p>
+    <h1>La Fórmula de las 4 Capas para Pedir Trabajo</h1>
+    <p class="lead">La diferencia entre una respuesta genérica y un entregable listo para cliente no está en el modelo, sino en la precisión de tu encargo. Si incluyes estas cuatro capas en 3 o 4 líneas, la agencia acierta a la primera.</p>
+
+    <div class="g2 mt3" style="gap:2.6mm 3mm">
+      <div class="card alt">
+        <p class="ghost">04</p>
+        <p class="ktag">Capa 4 · Entregable exacto (Gema superior)</p>
+        <p class="cdesc">Qué archivo o formato quieres al final: PDF A4, código en <span class="mono">src/</span>, guion doble columna, PNG transparente, script <span class="mono">.jsx</span>.</p>
+      </div>
+      <div class="card">
+        <p class="ghost">03</p>
+        <p class="ktag">Capa 3 · Restricciones y tono (Lente)</p>
+        <p class="cdesc">Límites obligatorios: paleta, público en Ecuador, duración en segundos, presupuesto, stack técnico o «sin clichés».</p>
+      </div>
+      <div class="card">
+        <p class="ghost">02</p>
+        <p class="ktag">Capa 2 · Objetivo medible (Retícula oro)</p>
+        <p class="cdesc">Qué debe conseguir la pieza o el código: convertir leads, corregir un bug, explicar un proceso o auditar un diseño.</p>
+      </div>
+      <div class="card alt">
+        <p class="ghost">01</p>
+        <p class="ktag">Capa 1 · Contexto y cliente (Base obsidiana)</p>
+        <p class="cdesc">Para qué marca o proyecto es, qué existe ya en disco y qué decisión no se debe cambiar.</p>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 03</span>Comparativa real: Petición Vaga vs. Petición de Primera Clase</h2>
+    <div class="tbl cols5">
+      <div class="r hdrow"><div class="th">Área</div><div class="th">Petición vaga (evitar)</div><div class="th">Petición ejecutiva (resultados de primera clase)</div></div>
+
+      <div class="r"><div class="td area">Diseño / PDF</div>
+        <div class="td"><span class="badge g">Débil</span><div class="q">«Hazme un PDF explicando mis servicios.»</div></div>
+        <div class="td"><span class="badge v">Óptima</span><div class="q best">«Crea un PDF A4 de 6 páginas para MOGA Agencia Digital dirigido a gerentes en Guayaquil: portada oscura con logo oficial, 3 paquetes con entregables, casos y CTA a WhatsApp. Audita visualmente cada página.»</div></div></div>
+
+      <div class="r"><div class="td area">Web / CRO</div>
+        <div class="td"><span class="badge g">Débil</span><div class="q">«Haz una landing bonita para una clínica.»</div></div>
+        <div class="td"><span class="badge v">Óptima</span><div class="q best">«Para Dr. Jorge Ocaña: diseña landing CRO en Next.js enfocada en agendar consulta. Hero con prueba social, tabla de procedimientos, FAQ y botón fijo de cita. Pasa verificación SEO Gate.»</div></div></div>
+
+      <div class="r"><div class="td area">Código / Bug</div>
+        <div class="td"><span class="badge g">Débil</span><div class="q">«El login no funciona, arréglalo.»</div></div>
+        <div class="td"><span class="badge v">Óptima</span><div class="q best">«En <span class="mono">src/auth/</span>, el refresh token falla con 401 tras 15 min. Diagnostica la causa raíz, reescribe el interceptor con cola de reintentos y verifica con tests.»</div></div></div>
+
+      <div class="r"><div class="td area">Video / IA</div>
+        <div class="td"><span class="badge g">Débil</span><div class="q">«Dame un video de redes para el producto.»</div></div>
+        <div class="td"><span class="badge v">Óptima</span><div class="q best">«Guion de 20 s en doble columna [VIDEO | AUDIO] con gancho en 3 s para MOGA Convert + prompts técnicos en inglés para 4 escenas en Flow (Gemini Omni 1.2) y voz con Fish Audio.»</div></div></div>
+
+      <div class="r"><div class="td area">Auditoría</div>
+        <div class="td"><span class="badge g">Débil</span><div class="q">«¿Qué opinas de este flyer?»</div></div>
+        <div class="td"><span class="badge v">Óptima</span><div class="q best">«Audita <span class="mono">flyer_v2.png</span> con <span class="mono">visual-analyst</span>: evalúa jerarquía, contraste, legibilidad móvil y retícula. Destruye lo que falle y dame 3 correcciones concretas.»</div></div></div>
+    </div>
+
+    <div class="gold mt3">
+      <p class="ktag">Truco de ahorro inmediato</p>
+      <p>Si aún no tienes claras todas las restricciones, termina tu mensaje con: <b>«Si faltan datos críticos antes de producir, hazme máximo 3 preguntas concretas y no empieces a adivinar.»</b></p>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Guía del Chat, Peticiones y Capacidades</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 03 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 4 · CAPÍTULO 03 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency · Qué puedes hacer</span><span>03 · Estrategia, branding, copy y campañas</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 03 · Catálogo de capacidades</p>
+    <h1>Estrategia, Branding, Redacción y Campañas</h1>
+    <p class="lead">Liderado por <b>creative-agency-director</b> (módulos VISIÓN, LÉXICO y PROTOCOLO PROMPT) junto a <b>research-director</b> y <b>trend-analyst</b>. Ideal para pensar, posicionar, escribir y auditar marca sin clichés publicitarios.</p>
+
+    <div class="g2 mt3 tight">
+      <div class="card">
+        <p class="ktag">1 · Branding</p>
+        <p class="ctitle">ADN de Marca y Sistemas Visuales</p>
+        <p class="cdesc">Construcción de <span class="mono">BRAND_DNA.md</span>, paleta HEX/HSL con reglas de contraste, pares tipográficos, tono de voz, arquitectura de marca y manuales de uso.</p>
+        <p class="p"><span class="cmd">/moga-god-agent</span> Crea el BRAND_DNA.md de «Café Pacífico»: marca premium ecuatoriana de exportación. Incluye arquetipo, paleta HEX con ratio de contraste, tipografías y 5 frases prohibidas.</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">2 · Publicidad</p>
+        <p class="ctitle">Campañas ATL / BTL / TTL y Briefs</p>
+        <p class="cdesc">De insight real a concepto paraguas, bajada por canal (vía pública, digital, activación BTL), calendario de oleadas, KPIs medibles y presupuesto orientativo.</p>
+        <p class="p flat"><span class="cmd">/moga-god-agent</span> Construye el brief de campaña de lanzamiento para LUVIB SYS: insight, concepto creativo, 3 pilares de contenido, bajada TTL y KPIs de adquisición.</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">3 · Módulo Léxico</p>
+        <p class="ctitle">Copy de Conversión y Guiones</p>
+        <p class="cdesc">Titulares, manifiestos, secuencias de email, anuncios de pauta y guiones en doble columna <span class="mono">[VIDEO | AUDIO]</span> con gancho en los primeros 3 segundos.</p>
+        <p class="p flat"><span class="cmd">/moga-god-agent</span> Escribe 5 variantes de anuncio para Meta Ads (hook + cuerpo + CTA) vendiendo asesoría de branding en Guayaquil. Cero clichés corporativos; tono afilado y directo.</p>
+      </div>
+      <div class="card">
+        <p class="ktag">4 · Protocolo Prompt</p>
+        <p class="ctitle">Ingeniería de Prompts IA</p>
+        <p class="cdesc">Prompts técnicos en inglés (sin adornos ni sarcasmo) con sujeto, óptica, iluminación, textura, paleta y relación de aspecto para Nano Banana Pro, Seedream 4.5, Kling 4 o Flow.</p>
+        <p class="p"><span class="cmd">/moga-god-agent</span> Activa PROTOCOLO PROMPT: genera 4 prompts en inglés para key visual de perfume de lujo en Nano Banana Pro (--ar 4:5), con iluminación de estudio y vidrio ahumado.</p>
+      </div>
+      <div class="card">
+        <p class="ktag">5 · Research</p>
+        <p class="ctitle">Investigación, Benchmark y Tendencias</p>
+        <p class="cdesc">Análisis competitivo basado en evidencia, detección de brechas de posicionamiento, auditoría de mensajes de competidores y diagnóstico previo a cualquier campaña.</p>
+        <p class="p"><span class="cmd">/moga-god-agent</span> Con research-director: analiza 5 competidores de software SaaS de catálogos en LATAM, compara precios, propuestas de valor y señala 3 huecos explotables.</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">6 · Módulo Visión</p>
+        <p class="ctitle">Auditoría Creativa Implacable</p>
+        <p class="cdesc">Crítica técnica de flyers, posts, logos o key visuals existentes: jerarquía, peso visual, tensión espacial, kerning y legibilidad, seguida de 3 alternativas superiores.</p>
+        <p class="p flat"><span class="cmd">/moga-god-agent</span> Audita la pieza propuesta_v1.png bajo Módulo VISIÓN. Señala qué falla en jerarquía y contraste, y propón 3 rediseños concretos listos para producir.</p>
+      </div>
+    </div>
+
+    <div class="gold mt2">
+      <p class="ktag">¿Qué no hace bien una petición vaga de marca?</p>
+      <p>Pedir «un slogan bonito». Pide siempre <b>3 territorios creativos distintos</b> (ej. institucional, disruptivo y minimalista) con justificación estratégica para elegir con criterio.</p>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Guía del Chat, Peticiones y Capacidades</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 04 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 5 · CAPÍTULO 04 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency · Qué puedes hacer</span><span>04 · Diseño editorial, gráfico, web UX/UI y CRO</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 04 · Catálogo de capacidades</p>
+    <h1>Diseño Editorial, Gráfico, Web UX/UI y CRO</h1>
+    <p class="lead">Cuando necesitas piezas visuales terminadas, documentos PDF de lujo, presentaciones estratégicas o interfaces web optimizadas para conversión, entran <b>luxury-web-architect</b>, <b>visual-analyst</b> y el departamento de <b>diseno-editorial</b>.</p>
+
+    <div class="g2 mt3 tight">
+      <div class="card">
+        <p class="ktag">1 · Editorial</p>
+        <p class="ctitle">PDFs Editoriales, Manuales y Catálogos</p>
+        <p class="cdesc">Propuestas comerciales, manuales de marca, dossier de servicios, catálogos de producto y tutoriales con retícula precisa, SVG vectoriales, PNG transparentes y auditoría visual.</p>
+        <p class="p"><span class="cmd">/moga-god-agent</span> Crea un dossier comercial PDF A4 de 8 páginas para presentar Catálogo Studio Pro a marcas de moda: portada oscura, tabla comparativa, casos y QR de contacto.</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">2 · Slides</p>
+        <p class="ctitle">Presentaciones HTML / Decks de Venta</p>
+        <p class="cdesc">Decks interactivos en HTML con gráficas reales (Chart.js), design tokens coherentes, narrativa de pitch y exportación limpia a PDF para juntas ejecutivas.</p>
+        <p class="p flat"><span class="cmd">/moga-god-agent</span> Diseña una presentación ejecutiva de 10 slides para presentar resultados trimestrales de marketing digital a Claro Ecuador con gráficos de embudo y ROI.</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">3 · UX/UI · Luxury-Web-Architect</p>
+        <p class="ctitle">Landings CRO y Arquitectura</p>
+        <p class="cdesc">Wireframes funcionales, jerarquía de conversión, sistemas de diseño en 3 capas de tokens (primitivos → semánticos → componentes) y micro-interacciones limpias.</p>
+        <p class="p flat"><span class="cmd">/moga-god-agent</span> Diseña el sistema de diseño (DESIGN.md) y la landing CRO para MOGA Convert: hero con demo en vivo, prueba social, tabla de planes y CTA sin fricción.</p>
+      </div>
+      <div class="card">
+        <p class="ktag">4 · Calidad Web</p>
+        <p class="ctitle">Limpieza Visual, Accesibilidad y SEO Gate</p>
+        <p class="cdesc">Pulido de interfaces existentes (<span class="mono">baseline-ui</span> / <span class="mono">improve-ui</span>), auditoría WCAG/ARIA, metadatos Open Graph, JSON-LD, rendimiento de animaciones y puerta SEO técnica.</p>
+        <p class="p"><span class="cmd">/moga-god-agent</span> Revisa nuestra web actual en src/app/: corrige problemas de contraste WCAG, agrega JSON-LD y Open Graph, y ejecuta la puerta técnica seo-gate.</p>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 04</span>Automatización directa en Adobe (Photoshop · Illustrator · InDesign · Figma)</h2>
+    <div class="g2" style="gap:3mm">
+      <div class="card alt">
+        <p class="ktag">Qué puedes pedir con Flue y ExtendScript</p>
+        <div class="cdesc">
+          <p style="margin:0 0 1.4mm">· Exportar lotes de variantes de tamaño (1:1, 4:5, 9:16) desde plantillas de Photoshop o Illustrator.</p>
+          <p style="margin:0 0 1.4mm">· Reemplazar textos, precios o SKUs en catálogos de InDesign o PSD desde un CSV.</p>
+          <p style="margin:0">· Inspeccionar capas, extraer tokens y convertir diseños de Figma en código limpio.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="ktag">Ejemplo de petición directa</p>
+        <p class="p" style="margin-top:0"><span class="cmd">/moga-god-agent</span> Usa Flue sobre el documento abierto en Photoshop: duplica el grupo «Oferta», cambia el precio a $49 y exporta PNG 2x y JPG web en exports/.</p>
+      </div>
+    </div>
+
+    <div class="gold mt2">
+      <p class="ktag">Evidencia visual siempre</p>
+      <p>Al pedir un PDF, una landing o un diseño gráfico, exige: <b>«Renderiza, abre las capturas y verifica que no haya texto cortado ni solapamientos antes de entregar.»</b></p>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Guía del Chat, Peticiones y Capacidades</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 05 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 6 · CAPÍTULO 05 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency · Qué puedes hacer</span><span>05 · Desarrollo de software, apps y automatización</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 05 · Catálogo de capacidades</p>
+    <h1>Desarrollo de Software, APIs, Apps y Automatización</h1>
+    <p class="lead">Territorio exclusivo de <b>jarvis-code</b> (Núcleo Lógico). Entrega código de grado producción: SOLID, DRY, tipado estricto, manejo explícito de errores, cero <span class="mono">// TODO</span> y verificación real mediante compilación y tests.</p>
+
+    <div class="g2 mt3 tight">
+      <div class="card">
+        <p class="ktag">1 · Web / API</p>
+        <p class="ctitle">Aplicaciones Web Full-Stack y SaaS</p>
+        <p class="cdesc">Frontend React/Next.js/TypeScript, backends Node/Python/Go, bases de datos SQL/Postgres/Supabase, autenticación, pagos (Stripe/PayPhone) y paneles administrativos.</p>
+        <p class="p"><span class="cmd">/moga-god-agent</span> Construye el endpoint POST /api/quotes con validación Zod, guardado en Postgres, envío de PDF por correo y pruebas de integración en Vitest.</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">2 · Mobile / Apple</p>
+        <p class="ctitle">Apps Móviles y Escritorio (Android · iOS · macOS)</p>
+        <p class="cdesc">Android moderno (Kotlin, Jetpack Compose, Hilt, Room, Material 3) y ecosistema Apple (Swift 6, SwiftUI, SwiftData, Core ML, App Store release review).</p>
+        <p class="p flat"><span class="cmd">/moga-god-agent</span> Implementa la pantalla de catálogo offline en Jetpack Compose con Room + Flow, estados loading/empty/error y tests unitarios del ViewModel.</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">3 · Debugging</p>
+        <p class="ctitle">Depuración Quirúrgica y Refactorización</p>
+        <p class="cdesc">Cuando un bloque tiene lógica defectuosa, <b>jarvis-code</b> no pone parches frágiles: diagnostica el cuello de botella, reescribe el módulo limpio y prueba el caso límite.</p>
+        <p class="p flat"><span class="cmd">/moga-god-agent</span> La exportación masiva de imágenes se cuelga por memoria al pasar de 80 archivos. Perfilalo, pásalo a streaming con límite de concurrencia y valida con 200 archivos.</p>
+      </div>
+      <div class="card">
+        <p class="ktag">4 · Automatización</p>
+        <p class="ctitle">Scripts, Scrapers y Automatizaciones</p>
+        <p class="cdesc">Herramientas CLI en Python/Node, procesamiento masivo de imágenes/PDF/video con Pillow y ffmpeg, sincronización de archivos y flujos recurrentes.</p>
+        <p class="p"><span class="cmd">/moga-god-agent</span> Escribe un script Python que tome una carpeta de fotos de producto, recorte el fondo blanco a PNG transparente, redimensione a 1200×1200 y genere un CSV de inventario.</p>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 05</span>Modo Despliegue y Checklist de Seguridad (OWASP)</h2>
+    <div class="g3">
+      <div class="card alt">
+        <p class="ktag">Qué verifica automáticamente</p>
+        <p class="cdesc"><b>Secretos y variables.</b> Cero claves hardcodeadas; todo en <span class="mono">.env</span> y validado al arranque.</p>
+        <div class="hr"></div>
+        <p class="cdesc"><b>Resiliencia de red.</b> Validación de esquemas en entrada/salida, idempotencia y retries con backoff exponencial.</p>
+      </div>
+      <div class="card">
+        <p class="ktag">Qué incluye el código entregado</p>
+        <p class="cdesc"><b>Verificación real.</b> Compilación, linter y suite de tests ejecutados en terminal antes de reportar terminado.</p>
+      </div>
+      <div class="card" style="border-color:#4C1D95">
+        <p class="ktag">Puerta humana obligatoria</p>
+        <p class="cdesc"><b>Confirmación del Señor.</b> Deploy a producción, migraciones de BD, borrado de datos o envíos reales a clientes <b>nunca</b> se ejecutan sin tu «Sí» explícito.</p>
+      </div>
+    </div>
+
+    <div class="gold mt2">
+      <p class="ktag">Consejo de oro para código</p>
+      <p>Cuando reportes un error, pega el <b>mensaje exacto de consola</b> y la ruta del archivo. Ahorras hasta un 70% de tokens al evitar que el agente explore el repositorio a ciegas.</p>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Guía del Chat, Peticiones y Capacidades</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 06 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 7 · CAPÍTULO 06 ============ -->
+<section class="page">
+  <header class="hd"><span>MogaGod Agency · Qué puedes hacer</span><span>06 · Motion graphics, video, 3D, audio y media IA</span></header>
+  <div class="wrap" style="font-size:8.1pt">
+    <p class="eyebrow">Capítulo 06 · Catálogo de capacidades</p>
+    <h1 style="font-size:17pt">Motion, Video, 3D, Audio y Producción IA</h1>
+    <p class="lead" style="font-size:8.4pt;margin-bottom:0">Aquí se coordinan <b>motion-vfx-master</b>, <b>after-effects-master</b>, <b>ai-multimedia-producer</b>, <b>audio-sound-architect</b> y <b>audiovisual-analyst</b> para producir piezas audiovisuales completas y verificadas por frames.</p>
+
+    <div class="g3 mt2" style="gap:2.4mm">
+      <div class="card" style="padding:2.4mm 2.6mm">
+        <p class="ktag">After Effects · Expresiones · Lottie</p>
+        <p class="cdesc" style="font-size:7.4pt">Construcción directa vía <span class="mono">ae-mcp</span> o <span class="mono">Flue</span>, scripts <span class="mono">.jsx</span> con <span class="mono">beginUndoGroup</span>, MOGRTs, kinetic typography, logo reveals y exportación ligera a Bodymovin/Lottie.</p>
+      </div>
+      <div class="card alt" style="padding:2.4mm 2.6mm">
+        <p class="ktag">Blender 3D (Headless bpy + MCP)</p>
+        <p class="cdesc" style="font-size:7.4pt">Modelado procedural reproducible sin abrir Blender (<span class="mono">blender --background --python</span>) con puertas de validación geométrica, o ajuste fino en vivo con <span class="mono">blender-mcp</span>.</p>
+      </div>
+      <div class="card" style="padding:2.4mm 2.6mm">
+        <p class="ktag">Edición de Reels 9:16</p>
+        <p class="cdesc" style="font-size:7.4pt">Formatos nativos listos: <span class="mono">/split-screen</span> (visuales arriba, hablante abajo), <span class="mono">/ranking-list</span> (tier list S-F), <span class="mono">/orbit-reel</span> (anillo 3D), <span class="mono">/picture-stack</span>, <span class="mono">/scene-switch</span> y <span class="mono">/visual-notes</span>.</p>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin:4mm 0 2.2mm"><span class="n">SEC. 06</span>3D para navegador y referencia oficial</h2>
+    <div class="g2" style="gap:2.6mm">
+      <div class="card" style="padding:2.4mm 2.6mm">
+        <p class="ktag">Propia · threejs-official-docs</p>
+        <p class="cdesc" style="font-size:7.4pt">API oficial de three.js <b>r187</b> en disco (<span class="mono">llms.txt</span> + <span class="mono">llms-full.txt</span>, 379 KB), pineada por tag y con script de refresco; se consulta con <span class="mono">grep</span>, nunca volcando el fichero en contexto. Evita APIs inventadas y el patrón obsoleto <span class="mono">three.min.js</span> r128.</p>
+      </div>
+      <div class="card alt" style="padding:2.4mm 2.6mm">
+        <p class="ktag">Propia · web3d-asset-pipeline</p>
+        <p class="cdesc" style="font-size:7.4pt">Cadena DCC → navegador (Blender → GLB → glTF Transform → Draco/Meshopt → KTX2/BasisU), proxies de colisión, LODs y verificación en runtime; presupuesto de HUD 3D (centro de pantalla despejado, información secundaria en cajones) y pipeline de sprites 2D (strip primero, escala y ancla compartidas).</p>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin:4mm 0 2.2mm"><span class="n">SEC. 07</span>Motion para web y MCP de documentación</h2>
+    <div class="g2" style="gap:2.6mm">
+      <div class="card alt" style="padding:2.4mm 2.6mm">
+        <p class="ktag">Pack motiondivision-ai-kit</p>
+        <p class="cdesc" style="font-size:7.4pt">Cuatro skills de motion para web:</p>
+        <div class="hlist">
+          <span class="chip">animate-motion</span><span class="chip">docs-motion</span><span class="chip">css-spring</span><span class="chip">upgrade-motion</span>
+        </div>
+      </div>
+      <div class="card" style="padding:2.4mm 2.6mm">
+        <p class="ktag">MCP motion · 4 entornos</p>
+        <p class="cdesc" style="font-size:7.4pt">Registrado en los 4 entornos (gratis, sin cuenta): <span class="mono">search-motion-docs</span> (documentación, ejemplos y catálogo Motion UI con nota MotionScore) e <span class="mono">insert-motion-component</span>.</p>
+        <div class="hr" style="margin:1.4mm 0"></div>
+        <p class="cdesc" style="font-size:7.2pt;color:#4C1D95"><b>Motion+ de pago:</b> <span class="mono">search-motion-source</span>, editor de transiciones y <span class="mono">performance-audit</span>. No prometerlo.</p>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin:4mm 0 2.2mm"><span class="n">SEC. 08</span>Peticiones listas para producción audiovisual e IA (lista blanca)</h2>
+    <div class="g2" style="gap:2.4mm">
+      <div class="card" style="padding:2.2mm 2.4mm">
+        <p class="ktag">After Effects / Motion · after-effects-master</p>
+        <p class="p" style="margin-top:0;font-size:6.6pt"><span class="cmd">/moga-god-agent</span> Crea un script .jsx para AE 2024+ (1080×1920, 30 fps, 6 s) que anime un lower third de lujo con null CTRL, easing cúbico y render de verificación.</p>
+      </div>
+      <div class="card alt" style="padding:2.2mm 2.4mm">
+        <p class="ktag">Imagen &amp; PNG transparentes · Nano Banana Pro</p>
+        <p class="p flat" style="margin-top:0;font-size:6.6pt"><span class="cmd">/moga-god-agent</span> Genera 3 iconos 3D de obsidiana y oro con Nano Banana Pro sobre fondo sólido y entrégamelos recortados en PNG transparente limpio en assets/.</p>
+      </div>
+      <div class="card alt" style="padding:2.2mm 2.4mm">
+        <p class="ktag">Video IA en Google Flow / Kling · Gemini Omni 1.2</p>
+        <p class="p flat" style="margin-top:0;font-size:6.6pt"><span class="cmd">/moga-god-agent</span> Opera Google Flow para producir 3 escenas cinematográficas de 5 s con control de primer/último frame para el comercial de LUVIB SYS y descarga los clips.</p>
+      </div>
+      <div class="card" style="padding:2.2mm 2.4mm">
+        <p class="ktag">Locución, SFX y avatar · Audio + HeyGen</p>
+        <p class="p" style="margin-top:0;font-size:6.6pt"><span class="cmd">/moga-god-agent</span> Adapta este guion con pausas fonéticas para Fish Audio (español neutro), añade 4 stings y ambience con ElevenLabs y prepara el brief de lip-sync para HeyGen.</p>
+      </div>
+    </div>
+
+    <div class="gold" style="margin-top:3mm;padding:2.4mm 3mm">
+      <p class="ktag">Regla de evidencia audiovisual</p>
+      <p style="font-size:7.6pt">Ningún video o composición está terminado al generar el archivo. La agencia debe renderizar contact sheets por beat o frames clave y revisarlos antes de firmar la entrega.</p>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Guía del Chat, Peticiones y Capacidades</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 07 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 8 · CAPÍTULO 07 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency · Flujos avanzados</span><span>07 · Encargos multi-agente, iteración y auditoría</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 07</p>
+    <h1>Cómo Pedir Proyectos Encadenados e Iteraciones</h1>
+    <p class="lead">El verdadero poder de MogaGod Agency aparece cuando una sola petición coordina varios departamentos en cadena —manteniendo un mismo ADN visual y técnico— y luego exige una auditoría independiente.</p>
+
+    <h2 class="sec"><span class="n">SEC. 09</span>Ejemplo 1 · Encargo mixto completo (4 departamentos en una orden)</h2>
+    <div class="band" style="padding:3mm 3.4mm">
+      <p class="cdesc" style="color:#EEF0F6;font-family:Menlo,'SF Mono',Monaco,monospace;font-size:6.9pt;line-height:1.55;margin:0"><span style="color:#E2BE66">/moga-god-agent</span> Proyecto nuevo para el cliente <span style="color:#E2BE66">dr-jorge-ocana</span>: lanzamiento de campaña de cirugía estética facial.<br>Ejecuta en orden estricto:<br>1) creative-agency-director: define concepto, copy de landing y 3 anuncios + Design Tokens en PROJECT_MAP.md.<br>2) luxury-web-architect: estructura la landing CRO de 6 secciones respetando esos tokens exactos.<br>3) jarvis-code: implementa la landing en Next.js y pasa validación seo-gate.<br>4) memory-keeper: actualiza Checkpoint y registra todos los artefactos en WORKLOG.md.</p>
+    </div>
+    <p class="small" style="margin-top:2.4mm"><b>Por qué funciona:</b> cada agente recibe el artefacto firmado por el anterior. Los colores, tipografías y promesas de venta nunca se contradicen entre la campaña y el código final.</p>
+
+    <h2 class="sec"><span class="n">SEC. 10</span>Cómo pedir correcciones e iteraciones sin perder el hilo</h2>
+    <div class="g2" style="gap:3mm">
+      <div class="card alt">
+        <p class="ktag">Regla de la corrección quirúrgica</p>
+        <p class="cdesc"><b>Cita exactamente qué conservar:</b> «Mantén la portada y la paleta; cambia sólo el tono de la página 4 a más técnico.»</p>
+        <div class="hr"></div>
+        <p class="cdesc"><b>Usa referencias numéricas:</b> «Reduce el margen en página 5, acorta el titular a máximo 6 palabras.»</p>
+        <div class="hr"></div>
+        <p class="cdesc"><b>Pide opciones cuando dudes:</b> «Dame 3 enfoques distintos en 3 líneas cada uno antes de producir el final.»</p>
+      </div>
+      <div class="card">
+        <p class="ktag">Cómo exigir auditoría independiente</p>
+        <p class="cdesc">Recuerda la regla <b>«Quien audita no produce»</b>. Tras terminar una pieza importante, puedes pedir en el siguiente turno:</p>
+        <p class="p" style="margin-top:1.8mm"><span class="cmd">/moga-god-agent</span> Audita el entregable anterior con un agente independiente (visual-analyst o research-director). Lista fallos reales con evidencia y dime qué rehacer antes de enviarlo al cliente.</p>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 11</span>Flujos recomendados con comandos nativos de Antigravity</h2>
+    <div class="tbl cols6">
+      <div class="r hdrow"><div class="th">Cuándo usarlo</div><div class="th">Atajo sugerido</div><div class="th">Qué consigues en la conversación</div></div>
+      <div class="r"><div class="td area">Proyecto complejo</div><div class="td"><span class="mono" style="color:#4C1D95">/plan</span> o <span class="mono" style="color:#4C1D95">/grill-me</span></div><div class="td">Alinear arquitectura y resolver decisiones de diseño con preguntas antes de escribir código o maquetar.</div></div>
+      <div class="r"><div class="td area">Investigación profunda</div><div class="td"><span class="mono" style="color:#4C1D95">/boost</span></div><div class="td">Pensamiento profundo, múltiples perspectivas y verificación rigurosa para problemas difíciles.</div></div>
+      <div class="r"><div class="td area">Trabajo largo / nocturno</div><div class="td"><span class="mono" style="color:#4C1D95">/goal</span></div><div class="td">Ejecución persistente y exhaustiva hasta cumplir al 100% el objetivo definido.</div></div>
+      <div class="r"><div class="td area">Conversación extensa</div><div class="td"><span class="mono" style="color:#4C1D95">/compact</span></div><div class="td">Compactar el historial para liberar ventana de contexto tras guardar el Checkpoint en <span class="mono">PROJECT_MAP.md</span>.</div></div>
+      <div class="r"><div class="td area">Webs / Apps en vivo</div><div class="td"><span class="mono" style="color:#4C1D95">/browser</span></div><div class="td">Navegar, probar formularios, revisar staging u operar estudios web como Google Flow.</div></div>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Guía del Chat, Peticiones y Capacidades</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 08 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 9 · CAPÍTULO 08 ============ -->
+<section class="page">
+  <header class="hd"><span>MogaGod Agency · Control y seguridad</span><span>08 · Control del chat, tokens y errores a evitar</span></header>
+  <div class="wrap" style="font-size:8.1pt">
+    <p class="eyebrow">Capítulo 08</p>
+    <h1 style="font-size:17pt">Control de Tokens, Seguridad y Errores Comunes</h1>
+    <p class="lead" style="font-size:8.3pt">Saber qué evitar en el chat ahorra tiempo, dinero y retrabajo. Estas son las señales de control que la agencia te dará durante una sesión y los 6 errores más frecuentes que conviene eliminar.</p>
+
+    <h2 class="sec" style="margin:3.6mm 0 2.2mm"><span class="n">SEC. 12</span>Las 3 alarmas inteligentes que puedes ver en el chat</h2>
+    <div class="g3" style="gap:2.4mm">
+      <div class="card alt" style="padding:2.4mm 2.6mm">
+        <p class="ktag">Vigilante FinOps · aviso &gt; 50k tokens</p>
+        <p class="cdesc" style="font-size:7.4pt">Si pides leer logs gigantes, 40 archivos o un PDF enorme, <b>mogaagent</b> frena, estima el gasto y propone grep o subagente ligero. Acepta la vía barata salvo necesidad real.</p>
+      </div>
+      <div class="card" style="padding:2.4mm 2.6mm;border-color:#4C1D95">
+        <p class="ktag">Puerta de seguridad · acción irreversible</p>
+        <p class="cdesc" style="font-size:7.4pt">Antes de desplegar a producción, borrar archivos, migrar una base de datos o enviar correos reales, MogaGodAgent se detendrá a pedir confirmación explícita.</p>
+      </div>
+      <div class="card alt" style="padding:2.4mm 2.6mm">
+        <p class="ktag">Panel /consumo · auditoría de gasto</p>
+        <p class="cdesc" style="font-size:7.4pt">Escribe <span class="mono">/consumo</span> en cualquier momento para ver archivos leídos, subagentes lanzados, dónde se concentró el gasto de tokens y cómo optimizar la sesión.</p>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin:4mm 0 2.2mm"><span class="n">SEC. 13</span>Los 6 errores más comunes al usar el chat (y su solución)</h2>
+    <div class="tbl cols7" style="font-size:7.4pt">
+      <div class="r hdrow"><div class="th">Error habitual en el chat</div><div class="th">Consecuencia negativa</div><div class="th">Solución de primera clase</div></div>
+      <div class="r"><div class="td area" style="font-size:7.3pt">1. Mezclar 3 clientes en el mismo chat</div><div class="td" style="font-size:7.3pt">Contamina el contexto, confunde paletas y dispara el consumo de tokens.</div><div class="td" style="font-size:7.3pt">Un chat por cliente/proyecto; cierra con Checkpoint y abre chat limpio.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.3pt">2. Pedir «hazlo todo» sin definir formato</div><div class="td" style="font-size:7.3pt">Entrega texto genérico en chat en vez de un archivo listo para usar.</div><div class="td" style="font-size:7.3pt">Especifica siempre la ruta o formato final (PDF, <span class="mono">.tsx</span>, <span class="mono">.jsx</span>, PNG).</div></div>
+      <div class="r"><div class="td area" style="font-size:7.3pt">3. Pedir diseño de marca a jarvis-code</div><div class="td" style="font-size:7.3pt">Rompe la reserva de departamentos; resultado técnico pero sin dirección de arte.</div><div class="td" style="font-size:7.3pt">Deja que Moga enrute: primero <span class="mono">creative-agency-director</span>, luego código.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.3pt">4. Dejar todos los MCPs activos en Antigravity</div><div class="td" style="font-size:7.3pt">Paga decenas de miles de tokens en esquemas que no usas cada turno.</div><div class="td" style="font-size:7.3pt">Usa <span class="mono">agency mcp defer &lt;srv&gt; --cliente antigravity</span> en servidores pesados.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.3pt">5. No cerrar con Checkpoint antes de /clear</div><div class="td" style="font-size:7.3pt">La siguiente sesión vuelve a explorar el repositorio desde cero.</div><div class="td" style="font-size:7.3pt">Pide: «Actualiza el Checkpoint de <span class="mono">PROJECT_MAP.md</span> y registra el worklog».</div></div>
+      <div class="r"><div class="td area" style="font-size:7.3pt">6. Aceptar piezas visuales sin ver capturas</div><div class="td" style="font-size:7.3pt">Cortes de texto, márgenes rotos o halos en PNG llegan al cliente.</div><div class="td" style="font-size:7.3pt">Exige siempre auditoría visual de capturas renderizadas antes del <span class="mono">done</span>.</div></div>
+    </div>
+
+    <div class="gold" style="margin-top:3mm;padding:2.4mm 3mm">
+      <p class="ktag">Regla de oro para cambiar entre Claude Code y Antigravity a mitad de un proyecto</p>
+      <p style="font-size:7.5pt">Antes de cerrar en un cliente, escribe en el chat: <b>«Cierra el hito: actualiza PROJECT_MAP.md, registra en WORKLOG.md y reindexa memoria.»</b> Al abrir el otro cliente en la misma carpeta, escribe: <b>«/moga-god-agent Lee el Checkpoint de PROJECT_MAP.md y continúa con el siguiente paso.»</b> — Transición instantánea con pérdida cero.</p>
+    </div>
+
+    <h2 class="sec" style="margin:3.6mm 0 2.2mm"><span class="n">SEC. 14</span>Referencia web</h2>
+    <div class="g5">
+      <div class="card alt" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">design.recordmee.com</p>
+        <p class="cdesc" style="font-size:6.9pt">Prompts listos y destacados para sitios web tridimensionales.</p>
+      </div>
+      <div class="card" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">recordmee.com</p>
+        <p class="cdesc" style="font-size:6.9pt">Sitios galardonados e inspiración curada por secciones: 3D, Agency, AI Product, Finance.</p>
+      </div>
+      <div class="card alt" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">skill.lounchpad.com</p>
+        <p class="cdesc" style="font-size:6.9pt">300 habilidades con prompts de un clic.</p>
+      </div>
+      <div class="card" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">recent.design</p>
+        <p class="cdesc" style="font-size:6.9pt">Galería: webs, launch videos, OG images, app screens y app icons.</p>
+      </div>
+      <div class="card alt" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">fontinlogo.com</p>
+        <p class="cdesc" style="font-size:6.9pt">Las tipografías que usan las marcas.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:2.2mm;font-size:7.3pt">Son <b>fuente de criterio, no de plagio</b>, y no son whitelist de media: imagen sólo <b>Nano Banana Pro</b> / <b>Seedream 4.5</b>; video sólo <b>Kling 4</b> / <b>Gemini Omni 1.2</b> / <b>Seedance 2 Mini</b>.</p>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Guía del Chat, Peticiones y Capacidades</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 09 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 10 · CAPÍTULO 09 ============ -->
+<section class="page airy pocket">
+  <header class="hd"><span>MogaGod Agency · Biblioteca express</span><span>09 · 12 prompts listos para copiar y pegar</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 09 · Tarjeta de bolsillo</p>
+    <h1 style="font-size:17pt">12 Peticiones Listas para Copiar y Pegar</h1>
+    <p class="lead" style="font-size:8.3pt">Reemplaza lo que está entre <span class="mono">[corchetes]</span> y pégalo directo en Antigravity o Claude Code. Cada plantilla activa el agente correcto y exige entregable real.</p>
+
+    <div class="g3 mt3" style="gap:2.4mm">
+      <div class="card" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">01 · Alta y ADN de cliente · Branding</p>
+        <p class="p" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> Crea el cliente [Nombre], redacta su BRAND_DNA.md (paleta HEX, tipografía, voz y prohibiciones) e inicializa PROJECT_MAP.md.</p>
+      </div>
+      <div class="card alt" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">02 · Propuesta / PDF de lujo · Editorial</p>
+        <p class="p flat" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> Diseña un PDF A4 de [N] páginas para [Cliente] sobre [Tema]. Incluye activos PNG transparentes, portada oscura y audita cada página.</p>
+      </div>
+      <div class="card" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">03 · Campaña publicitaria TTL · Campaña</p>
+        <p class="p" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> Brief completo para [Producto] en Ecuador: insight, concepto, bajada digital + BTL, 5 copys de pauta y tabla de KPIs.</p>
+      </div>
+
+      <div class="card alt" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">04 · Guion reel 9:16 (doble columna) · Léxico</p>
+        <p class="p flat" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> Guion de [20s] en doble columna [VIDEO | AUDIO] para [Marca], con gancho en los primeros 3 s y CTA directo a WhatsApp.</p>
+      </div>
+      <div class="card" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">05 · Landing CRO completa · Web / CRO</p>
+        <p class="p" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> Cadena completa para [Cliente]: copy + tokens (creative), arquitectura CRO (luxury-web) e implementación + seo-gate (jarvis-code).</p>
+      </div>
+      <div class="card alt" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">06 · Nueva feature de código · Jarvis-code</p>
+        <p class="p flat" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> En [ruta/], implementa [funcionalidad] con tipado estricto, manejo de errores explícito y tests automatizados ejecutados.</p>
+      </div>
+
+      <div class="card" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">07 · Fix quirúrgico de bug · Debug</p>
+        <p class="p" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> Error exacto: [pegar error]. Diagnostica causa raíz en [archivo], reescribe el bloque limpio y comprueba con prueba de regresión.</p>
+      </div>
+      <div class="card alt" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">08 · Script After Effects (.jsx) · Motion</p>
+        <p class="p flat" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> Crea script .jsx para AE 2024+ ([1080x1920], [30fps], [8s]) con null CTRL, curvas suaves y beginUndoGroup para [animación].</p>
+      </div>
+      <div class="card" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">09 · Prompts imagen / video IA · Prompt IA</p>
+        <p class="p" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> Activa PROTOCOLO PROMPT: 4 prompts en inglés técnico para Nano Banana Pro (--ar 4:5) y 3 escenas para Flow (Gemini Omni 1.2).</p>
+      </div>
+
+      <div class="card alt" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">10 · Auditoría visual independiente · Auditoría</p>
+        <p class="p flat" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> Audita [archivo.png/pdf] con visual-analyst: evalúa jerarquía, contraste y retícula; señala fallos reales y da 3 mejoras.</p>
+      </div>
+      <div class="card" style="padding:2.2mm 2.4mm">
+        <p class="ktag" style="font-size:5.4pt">11 · Benchmark de competencia · Research</p>
+        <p class="p" style="margin-top:0;font-size:6.7pt"><span class="cmd">/moga-god-agent</span> Con research-director: compara [5 competidores] en propuesta de valor, precios y UX; resume 3 oportunidades concretas en tabla.</p>
+      </div>
+      <div class="card alt" style="padding:2.2mm 2.4mm;border-color:#4C1D95">
+        <p class="ktag" style="font-size:5.4pt">12 · Cierre, consumo y handoff · FinOps</p>
+        <p class="p flat" style="margin-top:0;font-size:6.7pt"><span class="cmd">/consumo</span> — Muéstrame el gasto de esta sesión, actualiza el Checkpoint de PROJECT_MAP.md y registra los entregables en WORKLOG.md.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Guayaquil, Ecuador · Guía del Chat</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 10 / 10</span></footer>
+</section>
+
+</body>
+</html>

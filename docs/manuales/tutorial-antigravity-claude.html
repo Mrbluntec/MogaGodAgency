@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual Maestro de Operación · Antigravity &amp; Claude Code · MogaGod Agency</title>
+<style>
+@page{size:A4;margin:0}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;
+  font-size:8.4pt;line-height:1.38;color:#11131C;background:#fff;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.page{
+  width:210mm;height:297mm;padding:12mm 13mm 8mm;background:#fff;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+  break-after:page;page-break-after:always;
+}
+.page:last-of-type{break-after:auto;page-break-after:auto}
+.wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+
+/* ---------- tipografía ---------- */
+.disp{font-family:"Arial Rounded MT Bold","Arial Rounded MT","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.015em}
+.mono{font-family:Menlo,"SF Mono",Monaco,"DejaVu Sans Mono","Courier New",monospace;font-variant-ligatures:none}
+.hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5pt solid #E3E5EE;padding-bottom:2mm;margin-bottom:4mm}
+.hd span{font-family:Menlo,"SF Mono",Monaco,"DejaVu Sans Mono",monospace;font-size:6.1pt;letter-spacing:.12em;text-transform:uppercase;color:#464D5E}
+.hd span:last-child{color:#4C1D95;text-align:right}
+.eyebrow{font-family:Menlo,"SF Mono",Monaco,"DejaVu Sans Mono",monospace;font-size:6.3pt;letter-spacing:.17em;text-transform:uppercase;color:#4C1D95;margin:0 0 1.8mm}
+h1{font-family:"Arial Rounded MT Bold","Arial Rounded MT","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:18pt;line-height:1.08;margin:0 0 2.2mm;color:#11131C;letter-spacing:-.018em}
+h1.wide{font-size:16.5pt}
+.lead{font-size:8.7pt;line-height:1.42;color:#464D5E;margin:0 0 1mm;max-width:180mm}
+.lead b{color:#11131C}
+
+h2.sec{display:flex;align-items:baseline;gap:2.4mm;margin:5mm 0 2.4mm;padding-bottom:1.4mm;border-bottom:.5pt solid #E2E8F0;
+  font-family:"Arial Rounded MT Bold","Arial Rounded MT","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:9.1pt;color:#11131C;letter-spacing:-.01em}
+h2.sec .n{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6pt;letter-spacing:.14em;color:#7C3AED}
+
+/* ---------- rejillas ---------- */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4mm}
+
+/* ---------- tarjetas ---------- */
+.card{background:#fff;border:.5pt solid #E2E8F0;padding:2.9mm 3.1mm 3.1mm;display:flex;flex-direction:column}
+.card.alt{background:#EEF0F6;border-color:#E3E5EE}
+.card.ink{background:#11131C;border-color:#11131C;color:#EEF0F6}
+.ktag{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:5.8pt;letter-spacing:.13em;text-transform:uppercase;color:#4C1D95;margin:0 0 1.4mm}
+.card.ink .ktag{color:#E2BE66}
+.ctitle{font-family:"Arial Rounded MT Bold","Arial Rounded MT","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:8.7pt;line-height:1.2;margin:0 0 1.4mm;color:#11131C;letter-spacing:-.01em}
+.card.ink .ctitle{color:#fff}
+.cdesc{font-size:7.9pt;line-height:1.37;color:#464D5E;margin:0}
+.cdesc b{color:#11131C}
+.card.ink .cdesc{color:#C9CEDD}
+.hr{height:.5pt;background:#E3E5EE;margin:1.8mm 0}
+.num{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:7pt;color:#7C3AED;letter-spacing:.08em}
+
+/* ---------- bloques oscuros / código ---------- */
+.band{background:#11131C;color:#EEF0F6;padding:3.2mm 3.6mm}
+.band .ktag{color:#E2BE66}
+.band h3{font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;font-size:9pt;margin:0 0 2mm;color:#fff;letter-spacing:-.01em}
+.code{background:#11131C;color:#EEF0F6;font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6.6pt;line-height:1.55;
+  padding:2.6mm 3mm;margin:0;white-space:pre-wrap}
+.code .c{color:#E2BE66}
+.term{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6.4pt;line-height:1.7;background:#EEF0F6;
+  border-left:1.6pt solid #7C3AED;padding:2mm 2.4mm;margin:0;white-space:pre-wrap;color:#11131C}
+.term .c{color:#4C1D95}
+
+/* ---------- tablas ---------- */
+.tbl{width:100%;display:grid}
+.tbl .th,.tbl .td{border-bottom:.5pt solid #E3E5EE}
+.th{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;color:#464D5E;
+  padding:1.6mm 2.2mm 1.6mm 0}
+.td{font-size:7.4pt;line-height:1.34;color:#464D5E;padding:1.8mm 2.4mm 1.8mm 0;vertical-align:top}
+.td b{color:#11131C}
+.td.area{font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;font-size:7.4pt;color:#11131C;line-height:1.25}
+.tbl .r{display:contents}
+.hdrow{background:#E3E5EE}
+.hdrow .th{color:#11131C;padding-left:2.2mm;border-bottom-color:#E3E5EE}
+.cols3{grid-template-columns:44mm 62mm 78mm}
+.cols4{grid-template-columns:30mm 77mm 77mm}
+.cols6{grid-template-columns:38mm 34mm 112mm}
+.cols7{grid-template-columns:34mm 66mm 84mm}
+.cols8{grid-template-columns:46mm 138mm}
+
+/* ---------- etiquetas ---------- */
+.badge{display:inline-block;background:#E2BE66;color:#11131C;font-family:Menlo,"SF Mono",Monaco,monospace;
+  font-size:5.6pt;letter-spacing:.13em;text-transform:uppercase;padding:.7mm 1.5mm;margin:0 0 1.2mm}
+.badge.v{background:#4C1D95;color:#fff}
+.badge.g{background:#E3E5EE;color:#464D5E}
+
+/* ---------- regla de oro ---------- */
+.gold{border:.7pt solid #E2BE66;background:#fff;padding:2.8mm 3.2mm;display:flex;flex-direction:column}
+.gold .ktag{color:#11131C;background:#E2BE66;align-self:flex-start;padding:.7mm 1.5mm;margin-bottom:1.6mm}
+.gold p{margin:0;font-size:7.9pt;line-height:1.4;color:#464D5E}
+.gold p b{color:#11131C}
+
+/* ---------- pie ---------- */
+.ft{display:flex;justify-content:space-between;align-items:baseline;border-top:.5pt solid #E3E5EE;
+  padding-top:2mm;margin-top:3.4mm}
+.ft span{font-size:6.2pt;color:#464D5E;letter-spacing:.02em}
+.ft .mono{font-size:5.9pt;letter-spacing:.1em;text-transform:uppercase;color:#4C1D95;text-align:right}
+
+/* ---------- portada ---------- */
+.cover{padding:0;background:#fff}
+.cover .top{background:#11131C;color:#fff;padding:16mm 15mm 15mm;display:flex;flex-direction:column;flex:1 1 auto}
+.wordmark{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0}
+.wordmark .w{font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;font-size:10pt;letter-spacing:.34em;color:#fff}
+.wordmark .loc{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6pt;letter-spacing:.16em;text-transform:uppercase;color:#E2BE66}
+.cover .ed{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6.6pt;letter-spacing:.2em;text-transform:uppercase;color:#E2BE66;margin:auto 0 4mm}
+.cover h1.ct{font-size:52pt;line-height:.98;color:#fff;margin:0 0 6mm;letter-spacing:-.03em}
+.cover .rule{width:44mm;height:.9pt;background:#E2BE66;margin:0 0 5mm}
+.cover .sub{font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;
+  font-size:13.5pt;line-height:1.18;color:#fff;margin:0;letter-spacing:.01em;max-width:160mm}
+.cover .rest{flex:0 0 auto;padding:11mm 15mm 12mm;display:flex;flex-direction:column;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;border-bottom:.5pt solid #E3E5EE;padding-bottom:7mm;margin-bottom:6mm}
+.stat .v{font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;font-size:25pt;line-height:.95;color:#4C1D95;letter-spacing:-.03em}
+.stat .v small{font-size:9pt;letter-spacing:0;color:#464D5E;display:block;margin-top:1.6mm;line-height:1.2}
+.stat .l{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:5.7pt;letter-spacing:.13em;text-transform:uppercase;color:#464D5E;margin-top:2.6mm;line-height:1.5}
+.meta{display:flex;flex-direction:column;gap:1.8mm}
+.meta .row{font-size:7.8pt;color:#464D5E}
+.meta .row b{color:#11131C;font-family:"Arial Rounded MT Bold","Arial Rounded MT",Helvetica,Arial,sans-serif;font-size:8pt}
+.meta .inv{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6.9pt;color:#11131C;letter-spacing:.02em}
+.meta .inv .sl{color:#7C3AED}
+.cover .stamp{display:flex;justify-content:space-between;align-items:baseline;border-top:.5pt solid #E3E5EE;padding-top:4mm;margin-top:8mm}
+.cover .stamp .d{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:#11131C}
+.cover .stamp .d b{background:#E2BE66;padding:.8mm 1.8mm;font-weight:normal}
+.cover .stamp .e{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;color:#464D5E}
+
+/* ---------- página con más aire ---------- */
+.page.airy .card{padding:3.5mm 3.8mm 3.8mm}
+.page.airy .ktag{margin-bottom:1.9mm}
+.page.airy .cdesc{font-size:8.4pt;line-height:1.46}
+.page.airy .td{font-size:8pt;line-height:1.42;padding:2.2mm 2.6mm 2.2mm 0}
+.page.airy .td.area{font-size:8pt}
+.page.airy .g2{gap:3.6mm}
+.page.airy .gold p{font-size:8.4pt;line-height:1.46}
+.page.airy ul.plain li{font-size:8.1pt;margin-bottom:1.7mm}
+.page.airy h2.sec{margin-top:6mm;margin-bottom:3mm}
+.page.airy .code{font-size:7pt;line-height:1.62}
+
+/* ---------- utilidades ---------- */
+.mt2{margin-top:2.4mm}
+.mt3{margin-top:3mm}
+.small{font-size:7.4pt;line-height:1.38;color:#464D5E;margin:1.6mm 0 0}
+.small b{color:#11131C}
+.hlist{display:flex;flex-wrap:wrap;gap:1.2mm;margin:1.4mm 0 0}
+.chip{font-family:Menlo,"SF Mono",Monaco,monospace;font-size:5.8pt;letter-spacing:.06em;
+  border:.5pt solid #D8DCE8;background:#fff;color:#464D5E;padding:.7mm 1.4mm}
+ul.plain{margin:1.2mm 0 0;padding:0 0 0 3.4mm}
+ul.plain li{font-size:7.6pt;line-height:1.4;color:#464D5E;margin:0 0 1.2mm}
+ul.plain li b{color:#11131C}
+</style>
+</head>
+<body>
+
+<!-- ============ PÁGINA 1 · PORTADA ============ -->
+<section class="page cover">
+  <div class="top">
+    <div class="wordmark">
+      <span class="w">MOGA</span>
+      <span class="loc">Guayaquil · Ecuador</span>
+    </div>
+    <p class="ed">Manual de campo · Edición 2026 · Rev. 2</p>
+    <h1 class="ct">Agencia<br>Digital</h1>
+    <div class="rule"></div>
+    <p class="sub">ANTIGRAVITY &amp; CLAUDE CODE</p>
+  </div>
+  <div class="rest">
+    <div class="stats">
+      <div class="stat"><div class="v">1 + 14<small>Agente dios &amp; especialistas</small></div><div class="l">Mando centralizado</div></div>
+      <div class="stat"><div class="v">20<small>/ 20 departamentos</small></div><div class="l">Operativos</div></div>
+      <div class="stat"><div class="v">16<small>Herramientas</small></div><div class="l">MCP compartidas</div></div>
+      <div class="stat"><div class="v">100%<small>Memoria única</small></div><div class="l">Multi-cliente</div></div>
+    </div>
+    <div class="meta">
+      <p class="row"><b>MOGA Agencia Digital</b> · Guayaquil, Ecuador</p>
+      <p class="row">Arquitectura dirigida por Miguel Ángel Ordóñez Ramos</p>
+      <p class="inv">Fuente canónica: ~/SuperAgenteGlobal/ai-agency-core</p>
+      <p class="row">Compatible con Antigravity · Claude Code · Codex · OpenCode</p>
+    </div>
+    <div class="stamp">
+      <span class="d"><b>Actualizado: 14 dic 2026</b></span>
+      <span class="e">Rev. 2 · 10 páginas</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PÁGINA 2 · CAPÍTULO 01 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency</span><span>01 · Arquitectura y doctrina</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 01</p>
+    <h1 class="wide">Qué es MogaGod Agency y cómo manda</h1>
+    <p class="lead">El problema clásico de trabajar con múltiples agentes de IA es la amnesia fragmentada: Antigravity recuerda una decisión, Claude Code otra y ninguna conoce el ADN del cliente. <b>MogaGod Agency</b> elimina esa fractura mediante una sola fuente de verdad en disco, un servidor MCP unificado y una arquitectura de mando centralizado <b>Hub-and-Spoke</b>.</p>
+
+    <h2 class="sec"><span class="n">SEC. 01</span>Arquitectura de Mando Centralizado (Hub-and-Spoke)</h2>
+    <div class="band" style="padding:3mm 3.4mm">
+      <div class="g5" style="gap:3mm">
+        <div>
+          <p class="ktag">Orden concreta</p>
+          <p class="cdesc" style="color:#EEF0F6;font-size:7.4pt">Antigravity o<br>Claude Code</p>
+        </div>
+        <div>
+          <p class="ktag">Hub central</p>
+          <p class="cdesc" style="color:#fff;font-size:7.6pt"><b style="color:#fff">MogaGodAgent</b><br>Clasifica · Despliega<br>Audita · Firma entrega</p>
+        </div>
+        <div>
+          <p class="ktag">Departamento</p>
+          <p class="cdesc" style="color:#C9CEDD;font-size:7.4pt">20 unidades con mandato y puertas</p>
+        </div>
+        <div>
+          <p class="ktag">Agente</p>
+          <p class="cdesc" style="color:#C9CEDD;font-size:7.4pt">14 especialistas<br>+ 4 módulos</p>
+        </div>
+        <div>
+          <p class="ktag">Skills</p>
+          <p class="cdesc" style="color:#C9CEDD;font-size:7.4pt">Carga diferida<br>y evidencia</p>
+        </div>
+      </div>
+      <p class="cdesc" style="color:#E2BE66;font-family:Menlo,'SF Mono',Monaco,monospace;font-size:6.2pt;letter-spacing:.08em;margin:2.6mm 0 0">MEMORIA COMPARTIDA · clients/&lt;slug&gt;/ · PROJECT_MAP.md · WORKLOG.md · MCP agency-core · motion</p>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 02</span>Las 7 Reglas de Hierro de Operación</h2>
+    <div class="g3" style="gap:2.6mm">
+      <div class="card alt">
+        <p class="ghost mono" style="font-size:9pt;color:#C9CEDD;margin-bottom:1.2mm">01</p>
+        <p class="ctitle">Silencio hasta orden concreta</p>
+        <p class="cdesc">Ninguna sesión ejecuta herramientas, MCPs ni protocolos de arranque por iniciativa propia. Un saludo se responde en una línea; sólo una orden activa la maquinaria.</p>
+      </div>
+      <div class="card">
+        <p class="ghost mono" style="font-size:9pt;color:#C9CEDD;margin-bottom:1.2mm">02</p>
+        <p class="ctitle">Quien audita no produce</p>
+        <p class="cdesc">El agente que crea una pieza está sesgado para revisarla. Toda entrega relevante se somete a auditoría independiente antes de firmarse como <span class="mono">done</span>.</p>
+      </div>
+      <div class="card alt">
+        <p class="ghost mono" style="font-size:9pt;color:#C9CEDD;margin-bottom:1.2mm">03</p>
+        <p class="ctitle">No inventas ni supones</p>
+        <p class="cdesc">Prohibido fabricar métricas, resultados de pruebas o capturas no abiertas. Si algo no se pudo medir, se declara explícitamente el hueco.</p>
+      </div>
+      <div class="card">
+        <p class="ghost mono" style="font-size:9pt;color:#C9CEDD;margin-bottom:1.2mm">04</p>
+        <p class="ctitle">Carga diferida obligatoria</p>
+        <p class="cdesc">Ninguna skill, esquema MCP ni archivo pesado se carga «por si acaso». Se lee una skill cuando aplica y se avisa antes de superar ~50k tokens.</p>
+      </div>
+      <div class="card alt">
+        <p class="ghost mono" style="font-size:9pt;color:#C9CEDD;margin-bottom:1.2mm">05</p>
+        <p class="ctitle">Cero adulación, máxima etiqueta</p>
+        <p class="cdesc">Voz ejecutiva británica, directa y sin relleno corporativo. Si una propuesta es mediocre, se señala con argumentos técnicos y tres alternativas superiores.</p>
+      </div>
+      <div class="card">
+        <p class="ghost mono" style="font-size:9pt;color:#C9CEDD;margin-bottom:1.2mm">06</p>
+        <p class="ctitle">Sin artefacto no hay done</p>
+        <p class="cdesc">El traspaso entre departamentos lleva archivos reales y registro en <span class="mono">WORKLOG.md</span>, nunca promesas sueltas en la conversación.</p>
+      </div>
+    </div>
+
+    <div class="gold mt3">
+      <p class="ktag">Regla de acciones irreversibles y lista blanca de media</p>
+      <p>Todo despliegue a producción, borrado, migración o envío a terceros requiere confirmación explícita del Señor. En generación multimedia IA, únicamente se aprueban <b>Nano Banana Pro</b> y <b>Seedream 4.5</b> para imagen, y <b>Kling 4</b>, <b>Gemini Omni 1.2</b> o <b>Seedance 2 Mini</b> para video.</p>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Manual Maestro de Operación</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 02 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 3 · CAPÍTULO 02 ============ -->
+<section class="page">
+  <header class="hd"><span>MogaGod Agency</span><span>02 · Instalación y anatomía en disco</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 02</p>
+    <h1 class="wide">Instalación, Requisitos y Anatomía del Paquete</h1>
+    <p class="lead">MogaGod Agency funciona de forma portable y no destructiva. Nunca sobrescribe sus configuraciones previas ni borra <span class="mono">clients/</span> o <span class="mono">state/</span>: siempre crea copias de seguridad antes de escribir y registra el servidor MCP en los cinco destinos locales.</p>
+
+    <h2 class="sec"><span class="n">SEC. 03</span>Tres vías de instalación (macOS · Linux · Windows WSL)</h2>
+    <div class="g3">
+      <div class="card">
+        <p class="ktag">Opción A · recomendada</p>
+        <p class="ctitle">Instalador un comando</p>
+        <p class="cdesc">Descarga el repo completo, assets de oficina 3D y <b>42 packs</b> de skills (~3 min en frío).</p>
+        <p class="code" style="margin-top:1.8mm">curl -fsSL https://raw.githubusercontent.com/Mrbluntec/MogaGodAgency/main/install.sh | bash</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">Opción B · paquete npm</p>
+        <p class="ctitle">Instalación vía npx</p>
+        <p class="cdesc">Instalación ligera (~770 KB + packs). Ideal para máquinas rápidas sin sprites 3D.</p>
+        <p class="term" style="margin-top:1.8mm">npx mogagod install
+npx mogagod update
+npx mogagod doctor</p>
+      </div>
+      <div class="card">
+        <p class="ktag">Opción C · sin red / clon</p>
+        <p class="ctitle">Clon manual o <span class="mono" style="font-size:7.6pt">--no-skills</span></p>
+        <p class="cdesc">Baja de 30 s omitiendo packs externos; la agencia y el MCP operan al 100%.</p>
+        <p class="term" style="margin-top:1.8mm">git clone https://github.com/Mrbluntec/MogaGodAgency.git ~/ai-agency-core
+bash ~/ai-agency-core/install.sh</p>
+      </div>
+    </div>
+
+    <div class="gold mt2" style="padding:2.4mm 3mm">
+      <p class="ktag">Licencia de un pack · remotion-dev-skills</p>
+      <p style="font-size:7.6pt">El pack <b>remotion-dev-skills</b> no es MIT: se distribuye bajo <b>Remotion License (source-available, no MIT)</b>. Free License hasta 3 empleados; Company License por encima de esa plantilla.</p>
+    </div>
+
+    <div class="g2 mt2" style="gap:3mm">
+      <div>
+        <h2 class="sec" style="margin:0 0 1.6mm"><span class="n">TABLA 01</span>Requisitos del sistema</h2>
+        <div class="tbl cols3" style="grid-template-columns:26mm 40mm 22mm">
+          <div class="r hdrow"><div class="th">Herramienta</div><div class="th">Función</div><div class="th">Nivel</div></div>
+          <div class="r"><div class="td area">Node.js ≥ 18</div><div class="td">Servidor MCP, CLI y scripts</div><div class="td">OBLIGATORIO</div></div>
+          <div class="r"><div class="td area">Git + rsync</div><div class="td">Versionado de memoria y sync</div><div class="td">OBLIGATORIO</div></div>
+          <div class="r"><div class="td area">Python 3</div><div class="td">Utilidades y servidor oficina</div><div class="td">OBLIGATORIO</div></div>
+          <div class="r"><div class="td area">Blender 5.2 / AE</div><div class="td"><span class="mono">blender-mcp</span> y <span class="mono">ae-mcp</span></div><div class="td">OPCIONAL</div></div>
+          <div class="r"><div class="td area">Flue / ffmpeg</div><div class="td">Puente Adobe y render video</div><div class="td">OPCIONAL</div></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="sec" style="margin:0 0 1.6mm"><span class="n">TABLA 02</span>Dónde vive cada pieza en su Mac</h2>
+        <div class="tbl" style="grid-template-columns:40mm 48mm">
+          <div class="r hdrow"><div class="th">Ruta</div><div class="th">Qué contiene</div></div>
+          <div class="r"><div class="td mono" style="font-size:6.6pt">~/MogaGodAgency</div><div class="td">Enlace simbólico al paquete real</div></div>
+          <div class="r"><div class="td mono" style="font-size:6.6pt">~/SuperAgenteGlobal/ai-agency-core</div><div class="td">Núcleo real, agentes, skills y clientes</div></div>
+          <div class="r"><div class="td mono" style="font-size:6.6pt">~/.local/bin/agency</div><div class="td">CLI global <span class="mono">agency</span> en el PATH</div></div>
+          <div class="r"><div class="td mono" style="font-size:6.6pt">~/.claude/</div><div class="td">MCP, hooks, skills y comandos Claude</div></div>
+          <div class="r"><div class="td mono" style="font-size:6.6pt">~/.gemini/</div><div class="td">Configuración y skills de Antigravity</div></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 04</span>Verificación obligatoria y gestión de dependencias</h2>
+    <div class="g2" style="gap:3mm">
+      <p class="code"><span class="c"># 1. Diagnóstico integral (debe terminar en "Estado: sano.")</span>
+agency doctor
+<span class="c"># 2. Comprobar qué herramientas externas faltan</span>
+agency deps check
+agency deps plan
+agency deps apply --yes
+<span class="c"># 3. Propagar cambios tras editar core/MOGAGOD.md</span>
+bash ~/MogaGodAgency/scripts/sync-env.sh
+<span class="c"># 4. Reversión exacta (no borra clients/ ni state/)</span>
+bash ~/MogaGodAgency/scripts/uninstall.sh</p>
+      <div class="card alt" style="padding:2.6mm 2.8mm">
+        <p class="ktag">Privacidad por diseño</p>
+        <p class="cdesc">Las carpetas <span class="mono">clients/</span> (ADN de marca, briefs y worklogs), <span class="mono">state/</span> (vault MCP y respaldos) y su biblioteca personal de skills <b>nunca viajan en el repositorio público</b>. Para respaldar su agencia completa ejecute:</p>
+        <p class="term" style="margin-top:1.8mm">tar czf ~/agency-backup-$(date +%F).tgz -C ~ ai-agency-core</p>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Manual Maestro de Operación</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 03 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 4 · CAPÍTULO 03 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency</span><span>03 · Uso en Antigravity y Claude Code</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 03</p>
+    <h1 class="wide">Operación Dual: Google Antigravity y Claude Code</h1>
+    <p class="lead">Puede iniciar una campaña o arquitectura en <b>Claude Code</b> y continuarla en <b>Antigravity</b> sin perder un solo matiz. Ambos clientes leen exactamente los mismos contratos de agente, la misma memoria de cliente y el mismo servidor MCP <b>agency-core</b>.</p>
+
+    <h2 class="sec"><span class="n">SEC. 05</span>Tabla comparativa operativa: Antigravity vs. Claude Code</h2>
+    <div class="tbl cols4">
+      <div class="r hdrow"><div class="th">Capacidad</div><div class="th">Google Antigravity (IDE / App / CLI)</div><div class="th">Claude Code (terminal / IDE)</div></div>
+
+      <div class="r"><div class="td area">Cómo invocar la agencia</div>
+        <div class="td">Slash command <span class="mono">/moga-god-agent</span> (skill) o workflows globales <span class="mono">/moga</span> y <span class="mono">/agency</span>.</div>
+        <div class="td">Comandos <span class="mono">/moga</span> y <span class="mono">/agency</span>, o delegando al agente nativo en <span class="mono">~/.claude/agents/</span>.</div></div>
+
+      <div class="r"><div class="td area">Registro del MCP</div>
+        <div class="td"><span class="mono">~/.gemini/settings.json</span> y <span class="mono">~/.gemini/antigravity/mcp_config.json</span>.</div>
+        <div class="td"><span class="mono">~/.claude.json</span> / <span class="mono">claude mcp add agency-core -- node .../server.mjs</span>.</div></div>
+
+      <div class="r"><div class="td area">Skills enlazadas</div>
+        <div class="td"><span class="mono">~/.gemini/config/skills/</span> (catálogo ligero; cuerpo bajo demanda).</div>
+        <div class="td"><span class="mono">~/.claude/skills/</span> (invocación por nombre o lectura bajo demanda).</div></div>
+
+      <div class="r"><div class="td area">Diferido de MCP (ahorro real)</div>
+        <div class="td"><b>No difiere esquemas nativamente.</b> Usar <span class="mono">agency mcp defer &lt;srv&gt; --cliente antigravity</span> (escribe <span class="mono">"excluded"</span>; nunca <span class="mono">enabled</span>).</div>
+        <div class="td"><b>Sí difiere nativamente</b> vía <span class="mono">ToolSearch</span> (coste ~0 por turno). <span class="mono">agency mcp defer</span> mueve al vault si desea apagar el proceso.</div></div>
+
+      <div class="r"><div class="td area">Oficina 3D y hooks</div>
+        <div class="td">Publica actividad en la oficina virtual mediante CLI (<span class="mono">agency worklog add</span> / <span class="mono">agency media-status</span>).</div>
+        <div class="td">Hooks automáticos en <span class="mono">~/.claude/settings.json</span> (<span class="mono">PreToolUse</span> / <span class="mono">PostToolUse</span>) + puente directo a oficina 3D.</div></div>
+
+      <div class="r"><div class="td area">Context-Mode</div>
+        <div class="td">Activo y verificado (intercepta salidas largas en SQLite local).</div>
+        <div class="td">Activo y verificado (complementa <span class="mono">ToolSearch</span> ahorrando tokens de salida).</div></div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 06</span>Flujos recomendados en cada cliente</h2>
+    <div class="g2" style="gap:3mm">
+      <div class="card alt">
+        <p class="ktag">Flujo recomendado en Antigravity</p>
+        <ul class="plain">
+          <li>Abra su carpeta de proyecto vinculada con <span class="mono">bridge.sh</span> (lee <span class="mono">GEMINI.md</span> automáticamente).</li>
+          <li>Inicie con <span class="mono">/moga-god-agent</span> + su orden concreta y pegue el <b>Checkpoint</b> si el mapa no fue inyectado.</li>
+          <li>Mantenga diferidos servidores pesados no usados (ej. <span class="mono">rea</span>, <span class="mono">ghidra-mcp</span>) con <span class="mono">agency mcp defer</span> para preservar ventana de contexto.</li>
+          <li><b>Ideal para:</b> visuales multimodales, navegador interactivo, subagentes paralelos y generación con Nano Banana Pro.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="ktag">Flujo recomendado en Claude Code</p>
+        <ul class="plain">
+          <li>Ejecute <span class="mono">claude</span> dentro de la carpeta del proyecto (lee <span class="mono">CLAUDE.md</span> enlazado a <span class="mono">AGENTS.md</span>).</li>
+          <li>No desactive <span class="mono">ToolSearch</span>: permite tener todos los MCPs disponibles con coste cercano a cero por turno.</li>
+          <li>Use <span class="mono">/consumo</span> (apoyado en <span class="mono">mogaagent</span>) para auditar gasto de tokens y cerrar con checkpoint antes de <span class="mono">/clear</span>.</li>
+          <li><b>Ideal para:</b> refactorización masiva, ingeniería backend/frontend profunda, scripts CLI y pipelines automatizados.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Manual Maestro de Operación</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 04 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 5 · CAPÍTULO 04 ============ -->
+<section class="page">
+  <header class="hd"><span>MogaGod Agency</span><span>04 · Consejo de agentes y módulos</span></header>
+  <div class="wrap" style="font-size:8.2pt">
+    <p class="eyebrow">Capítulo 04</p>
+    <h1 class="wide">Los 14 Agentes Internos y sus 4 Módulos</h1>
+    <p class="lead" style="font-size:8.4pt">El enrutamiento se decide <b>por función</b>, nunca por comodidad. MogaGodAgent anuncia en una línea <b>«Desplegando &lt;agente&gt;.»</b>, ejecuta en línea si la tarea es breve o lanza un subagente aislado con el contrato y el <span class="mono">PROJECT_MAP.md</span> si es extensa.</p>
+
+    <h2 class="sec" style="margin:3.6mm 0 2mm"><span class="n">SEC. 07</span>Mapa canónico de enrutamiento (departments/OWNERS.json)</h2>
+    <div class="tbl cols6" style="font-size:7.2pt">
+      <div class="r hdrow"><div class="th">Disparador / función</div><div class="th">Agente dueño</div><div class="th">Ámbito de responsabilidad real</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">Buscar / Indexar / Consumo</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">mogaagent</span> + <span class="mono">search-director</span></div><div class="td" style="font-size:7.2pt">FinOps de tokens (Portero/Vigilante), lectura mínima e investigación web/archivos.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">Desarrollar / API / Deploy</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">jarvis-code</span></div><div class="td" style="font-size:7.2pt"><b>Sólo</b> Desarrollo de Software y Desarrollo Multimedia. Código de producción y OWASP.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">Marca / Campaña / Copy / Prompts</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">creative-agency-director</span></div><div class="td" style="font-size:7.2pt">Branding, Redacción, Gráfico, Ilustración, Editorial, Redes y Marketing.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">UI/UX / Landing / CRO</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">luxury-web-architect</span></div><div class="td" style="font-size:7.2pt">Diseño de Producto digital, arquitectura de conversión y sistemas de diseño.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">Foto / Pieza estática / Impreso</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">visual-analyst</span></div><div class="td" style="font-size:7.2pt">Fotografía de producto, auditoría visual objetiva y arte final impreso.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">Animación / Motion / 3D / Shaders</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">motion-vfx-master</span></div><div class="td" style="font-size:7.2pt">Animación, Motion Graphics, Diseño 3D, WebGL/R3F y videojuegos.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">After Effects puro (.jsx / Lottie)</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">after-effects-master</span></div><div class="td" style="font-size:7.2pt">Expresiones comentadas, scripts ExtendScript, MOGRT y control vía <span class="mono">ae-mcp</span>/Flue.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">Audio / Música / Locución / SFX</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">audio-sound-architect</span></div><div class="td" style="font-size:7.2pt">Composición, locución natural (Fish Audio), diseño sonoro (ElevenLabs) y mezcla.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">Edición / Montaje / Color</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">audiovisual-analyst</span></div><div class="td" style="font-size:7.2pt">Ritmo de corte, retención sin sonido, corrección de color y revisión por contact sheet.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">Imagen / Video / Avatar IA</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">ai-multimedia-producer</span></div><div class="td" style="font-size:7.2pt">Producción IA bajo lista blanca: Nano Banana Pro, Seedream 4.5, Kling 4, Omni 1.2.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">Investigación / SEO / Logística</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">research-director</span> + <span class="mono">trend-analyst</span></div><div class="td" style="font-size:7.2pt">Diagnóstico basado en evidencia, benchmark, SEO técnico y logística.</div></div>
+      <div class="r"><div class="td area" style="font-size:7.2pt">Memoria / Handoff / Clientes</div><div class="td" style="font-size:7.2pt;color:#4C1D95"><span class="mono">memory-keeper</span></div><div class="td" style="font-size:7.2pt">Onboarding de clientes, custodia de <span class="mono">WORKLOG.md</span> y cierre de checkpoints.</div></div>
+    </div>
+
+    <h2 class="sec" style="margin:3.6mm 0 2mm"><span class="n">SEC. 08</span>Los 4 Módulos de Trabajo (modos internos de su dueño)</h2>
+    <div class="g4" style="gap:2.4mm">
+      <div class="card alt" style="padding:2.4mm 2.6mm">
+        <p class="ktag" style="font-size:5.4pt">Creative-director · Visión</p>
+        <p class="cdesc" style="font-size:7.2pt">Auditoría clínica de jerarquía, peso visual, retícula, contraste, kerning y color.</p>
+      </div>
+      <div class="card" style="padding:2.4mm 2.6mm">
+        <p class="ktag" style="font-size:5.4pt">Creative-director · Léxico</p>
+        <p class="cdesc" style="font-size:7.2pt">Ganchos en 3 s, cero clichés, slogans, CTAs y guiones en doble columna <span class="mono">[VIDEO | AUDIO]</span>.</p>
+      </div>
+      <div class="card alt" style="padding:2.4mm 2.6mm">
+        <p class="ktag" style="font-size:5.4pt">Creative-director · Protocolo prompt</p>
+        <p class="cdesc" style="font-size:7.2pt">Frío y metódico, sin sarcasmo. Prompts técnicos en inglés para imagen/video/audio y LLM.</p>
+      </div>
+      <div class="card" style="padding:2.4mm 2.6mm">
+        <p class="ktag" style="font-size:5.4pt">Jarvis-code · Núcleo lógico</p>
+        <p class="cdesc" style="font-size:7.2pt">Arquitectura SOLID/DRY, tipado estricto, manejo explícito de errores y despliegue seguro.</p>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin:3.6mm 0 2mm"><span class="n">SEC. 09</span>Cadena canónica de un encargo mixto (ej. landing page de alta conversión)</h2>
+    <div class="band" style="padding:2.8mm 3.2mm">
+      <p class="cdesc" style="color:#C9CEDD;font-size:7.4pt;margin:0 0 2mm">Nunca delegue un encargo creativo en <b style="color:#fff">jarvis-code</b> por comodidad. Los Design Tokens fluyen por <span style="color:#E2BE66;font-family:Menlo,monospace;font-size:6.8pt">PROJECT_MAP.md</span>:</p>
+      <div class="g4" style="gap:2.6mm">
+        <div>
+          <p class="ktag" style="font-size:5.4pt">1 · creative-agency-director</p>
+          <p class="cdesc" style="color:#EEF0F6;font-size:7.4pt">Concepto · Copy · Tokens</p>
+        </div>
+        <div>
+          <p class="ktag" style="font-size:5.4pt">2 · luxury-web-architect</p>
+          <p class="cdesc" style="color:#C9CEDD;font-size:7.4pt">UI/UX · Retícula · CRO</p>
+        </div>
+        <div>
+          <p class="ktag" style="font-size:5.4pt">3 · jarvis-code</p>
+          <p class="cdesc" style="color:#C9CEDD;font-size:7.4pt">Implementación · Tests</p>
+        </div>
+        <div>
+          <p class="ktag" style="font-size:5.4pt">4 · memory-keeper</p>
+          <p class="cdesc" style="color:#C9CEDD;font-size:7.4pt">Checkpoint · Worklog</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Manual Maestro de Operación</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 05 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 6 · CAPÍTULO 05 ============ -->
+<section class="page">
+  <header class="hd"><span>MogaGod Agency</span><span>05 · Órgano de 20 departamentos</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 05</p>
+    <h1 class="wide">Los 20 Departamentos Operativos</h1>
+    <p class="lead" style="font-size:8.4pt">Un departamento no es un agente: es una <b>unidad de responsabilidad</b> con mandato, alcance, entregables y puertas de calidad en su <span class="mono">DEPARTMENT.md</span>. Todos los 20 departamentos están en estado <b>operativo</b> y respaldados por el reparto de <b>1.969 skills</b> en <span class="mono">departments/ROUTING.md</span>.</p>
+
+    <div class="g4 mt2" style="gap:2.4mm">
+      <div class="card alt" style="padding:2.2mm 2.4mm"><p class="num">01</p><p class="ctitle" style="font-size:7.9pt">Branding e Identidad</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">branding-identidad</p><p class="cdesc" style="font-size:7pt">Que la marca se reconozca en cualquier soporte. Fuente única de Design Tokens.</p></div>
+      <div class="card" style="padding:2.2mm 2.4mm"><p class="num">02</p><p class="ctitle" style="font-size:7.9pt">Investigación y Análisis</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">investigacion-analisis</p><p class="cdesc" style="font-size:7pt">Ver lo que hay antes de opinar. Diagnóstico con evidencia medible.</p></div>
+      <div class="card alt" style="padding:2.2mm 2.4mm"><p class="num">03</p><p class="ctitle" style="font-size:7.9pt">Redacción Publicitaria</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">redaccion-publicitaria</p><p class="cdesc" style="font-size:7pt">Palabras que venden sin mentir. Copy, manifiestos y guiones.</p></div>
+      <div class="card" style="padding:2.2mm 2.4mm"><p class="num">04</p><p class="ctitle" style="font-size:7.9pt">Diseño Gráfico y Digital</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">diseno-grafico-digital</p><p class="cdesc" style="font-size:7pt">Piezas que se entienden y se leen en su canal con jerarquía limpia.</p></div>
+
+      <div class="card" style="padding:2.2mm 2.4mm"><p class="num">05</p><p class="ctitle" style="font-size:7.9pt">Ilustración y Arte Digital</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">ilustracion-arte-digital</p><p class="cdesc" style="font-size:7pt">Imagen propia y dirección artística donde la fotografía no alcanza.</p></div>
+      <div class="card alt" style="padding:2.2mm 2.4mm"><p class="num">06</p><p class="ctitle" style="font-size:7.9pt">Fotografía de Producto</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">fotografia-producto</p><p class="cdesc" style="font-size:7pt">Fiel a lo que se vende, deseable a lo que se compra.</p></div>
+      <div class="card" style="padding:2.2mm 2.4mm"><p class="num">07</p><p class="ctitle" style="font-size:7.9pt">Diseño de Producto (UX/UI)</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">diseno-producto-ux-ui</p><p class="cdesc" style="font-size:7pt">Interfaces que se usan sin manual. Flujos, prototipos y CRO.</p></div>
+      <div class="card alt" style="padding:2.2mm 2.4mm"><p class="num">08</p><p class="ctitle" style="font-size:7.9pt">Animación y Motion</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">animacion-motion</p><p class="cdesc" style="font-size:7pt">Movimiento con intención. Curvas, timing en frames, AE y Lottie.</p></div>
+
+      <div class="card alt" style="padding:2.2mm 2.4mm"><p class="num">09</p><p class="ctitle" style="font-size:7.9pt">Diseño Editorial</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">diseno-editorial</p><p class="cdesc" style="font-size:7pt">Publicaciones, manuales y catálogos que se leen de principio a fin.</p></div>
+      <div class="card" style="padding:2.2mm 2.4mm"><p class="num">10</p><p class="ctitle" style="font-size:7.9pt">Producción Audiovisual</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">produccion-audiovisual</p><p class="cdesc" style="font-size:7pt">Piezas que retienen y se entienden incluso sin sonido.</p></div>
+      <div class="card alt" style="padding:2.2mm 2.4mm"><p class="num">11</p><p class="ctitle" style="font-size:7.9pt">Audio y Música</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">produccion-audio-musica</p><p class="cdesc" style="font-size:7pt">Sonido que sostiene la imagen: locución, SFX, jingles y mezcla.</p></div>
+      <div class="card" style="padding:2.2mm 2.4mm"><p class="num">12</p><p class="ctitle" style="font-size:7.9pt">Redes Sociales</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">redes-sociales</p><p class="cdesc" style="font-size:7pt">Comunidad, calendario y distribución con voz propia de marca.</p></div>
+
+      <div class="card" style="padding:2.2mm 2.4mm"><p class="num">13</p><p class="ctitle" style="font-size:7.9pt">Marketing Digital</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">marketing-digital</p><p class="cdesc" style="font-size:7pt">Convertir atención en ingreso medible mediante embudos y pauta.</p></div>
+      <div class="card alt" style="padding:2.2mm 2.4mm"><p class="num">14</p><p class="ctitle" style="font-size:7.9pt">SEO y Posicionamiento</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">seo-posicionamiento</p><p class="cdesc" style="font-size:7pt">Aparecer en Google y motores generativos, y ser elegido.</p></div>
+      <div class="card" style="padding:2.2mm 2.4mm"><p class="num">15</p><p class="ctitle" style="font-size:7.9pt">Logística e Inventario</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">logistica-inventario</p><p class="cdesc" style="font-size:7pt">Que lo diseñado exista, llegue a tiempo y cuadre en inventario.</p></div>
+      <div class="card alt" style="padding:2.2mm 2.4mm"><p class="num">16</p><p class="ctitle" style="font-size:7.9pt">Diseño 3D</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">diseno-3d</p><p class="cdesc" style="font-size:7pt">Que lo imaginado tenga volumen, peso, escala y validación geométrica.</p></div>
+
+      <div class="card alt" style="padding:2.2mm 2.4mm"><p class="num">17</p><p class="ctitle" style="font-size:7.9pt">Desarrollo de Software</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">desarrollo-software</p><p class="cdesc" style="font-size:7pt">Que el programa funcione, escale y no se caiga el lunes.</p></div>
+      <div class="card" style="padding:2.2mm 2.4mm"><p class="num">18</p><p class="ctitle" style="font-size:7.9pt">Desarrollo Multimedia</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">desarrollo-multimedia</p><p class="cdesc" style="font-size:7pt">Integración técnica para operar cualquier plataforma de medios.</p></div>
+      <div class="card alt" style="padding:2.2mm 2.4mm"><p class="num">19</p><p class="ctitle" style="font-size:7.9pt">Producción Multimedia IA</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">produccion-multimedia-ia</p><p class="cdesc" style="font-size:7pt">Guion aprobado → voz, imagen, video y avatar listos para montaje.</p></div>
+      <div class="card" style="padding:2.2mm 2.4mm"><p class="num">20</p><p class="ctitle" style="font-size:7.9pt">Clientes</p><p class="mono" style="font-size:5.4pt;color:#464D5E;margin:0 0 1mm">clientes</p><p class="cdesc" style="font-size:7pt">Registro único por cliente, worklog inmutable y auditoría de Moga.</p></div>
+    </div>
+
+    <h2 class="sec" style="margin:3.6mm 0 2mm"><span class="n">SEC. 10</span>Las 5 Reglas de Traspaso entre Departamentos</h2>
+    <div class="g2" style="gap:3mm">
+      <ul class="plain" style="margin-top:0">
+        <li>Nada sale al cliente sin auditoría del orquestador.</li>
+        <li>Quien audita no produce (Investigación diagnostica; el dueño corrige).</li>
+        <li>Los tokens fluyen desde Branding: inventar un color rompe el sistema.</li>
+      </ul>
+      <ul class="plain" style="margin-top:0">
+        <li>El traspaso lleva artefacto real en disco, nunca sólo conversación.</li>
+        <li>Un departamento en estado <b>armazón</b> no simula ejecución automática.</li>
+      </ul>
+    </div>
+
+    <h2 class="sec" style="margin:3.6mm 0 2mm"><span class="n">SEC. 11</span>Comandos de inspección departamental</h2>
+    <p class="code"><span class="c"># Listar los 20 departamentos con estado y mandato</span>
+agency dept list
+<span class="c"># Abrir contrato completo de un departamento</span>
+agency dept show branding-identidad
+<span class="c"># Crear un departamento nuevo desde plantilla</span>
+agency dept new "Fotografía de Moda"</p>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Manual Maestro de Operación</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 06 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 7 · CAPÍTULO 06 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency</span><span>06 · Memoria compartida, PROJECT_MAP y MCP</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 06</p>
+    <h1 class="wide">Memoria Compartida, PROJECT_MAP.md y Servidor MCP</h1>
+    <p class="lead">La memoria de cada cliente vive en <span class="mono">clients/&lt;slug&gt;/</span> y es consultable tanto desde terminal (<span class="mono">agency</span>) como desde herramientas nativas del servidor MCP <b>agency-core</b> en Antigravity y Claude Code.</p>
+
+    <h2 class="sec"><span class="n">SEC. 12</span>Anatomía de clients/&lt;slug&gt;/</h2>
+    <div class="tbl cols8">
+      <div class="r hdrow"><div class="th">Archivo</div><div class="th">Qué contiene</div></div>
+      <div class="r"><div class="td mono" style="font-size:6.9pt;color:#4C1D95">BRAND_DNA.md</div><div class="td">Paleta, tipografía, voz de marca y restricciones.</div></div>
+      <div class="r"><div class="td mono" style="font-size:6.9pt;color:#4C1D95">PROJECT_MAP.md</div><div class="td">Mapa ejecutivo (<b>máx. 150 líneas</b>): grafo Mermaid, Design Tokens, índice de módulos y Checkpoint.</div></div>
+      <div class="r"><div class="td mono" style="font-size:6.9pt;color:#4C1D95">WORKLOG.md + worklog.json</div><div class="td">Registro único <b>append-only</b>; corregir es añadir, nunca borrar.</div></div>
+      <div class="r"><div class="td mono" style="font-size:6.9pt;color:#4C1D95">CHANGELOG_LOG.md</div><div class="td">Historial de hitos y decisiones clave.</div></div>
+      <div class="r"><div class="td mono" style="font-size:6.9pt;color:#4C1D95">memory/index.json</div><div class="td">Índice léxico TF-IDF (1024 dimensiones, similitud coseno) sin dependencias de red ni APIs externas.</div></div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 13</span>Ciclo de vida diario (CLI agency)</h2>
+    <div class="g2" style="gap:3mm">
+      <p class="code"><span class="c"># 1. Estado global (~20 líneas, sin abrir archivos)</span>
+agency brief
+<span class="c"># 2. Crear cliente y enlazar carpeta de proyecto</span>
+agency new "Estudio Aurora"
+agency project init . --client estudio-aurora --project "Web 2026"
+~/MogaGodAgency/scripts/bridge.sh . estudio-aurora</p>
+      <p class="code"><span class="c"># 3. Consultar memoria sin leer el proyecto entero</span>
+agency memory search estudio-aurora "paleta y checkout"
+<span class="c"># 4. Registrar entrega (sin artefacto no hay done)</span>
+agency worklog add estudio-aurora --proj web --dept desarrollo-software --agent jarvis-code --action "Checkout integrado" --artifact src/checkout.ts --status done</p>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 14</span>Las 16 Herramientas del Servidor MCP agency-core · motion</h2>
+    <div class="tbl cols7">
+      <div class="r hdrow"><div class="th">Grupo</div><div class="th">Herramientas MCP expuestas</div><div class="th">Cuándo usarlas</div></div>
+      <div class="r"><div class="td area">Clientes y brief</div><div class="td mono" style="font-size:6.4pt;color:#4C1D95">agency_brief · agency_list_clients · agency_new_client · agency_context</div><div class="td">Arranque de sesión, alta de cliente y carga de contexto resumido.</div></div>
+      <div class="r"><div class="td area">Memoria vectorial</div><div class="td mono" style="font-size:6.4pt;color:#4C1D95">agency_memory_search · agency_memory_reindex · agency_search</div><div class="td">Resolver una duda concreta sin leer repositorios completos.</div></div>
+      <div class="r"><div class="td area">Worklog y handoff</div><div class="td mono" style="font-size:6.4pt;color:#4C1D95">agency_worklog_add · agency_worklog_list · agency_worklog_pending · agency_log</div><div class="td">Registrar artefactos entregados y preparar el relevo entre clientes.</div></div>
+      <div class="r"><div class="td area">Proyectos y deptos</div><div class="td mono" style="font-size:6.4pt;color:#4C1D95">agency_project_init · agency_dept_list · agency_dept_show · agency_task_create</div><div class="td">Inicializar <span class="mono">PROJECT_MAP.md</span> y consultar mandatos de departamento.</div></div>
+      <div class="r"><div class="td area">Oficina 3D</div><div class="td mono" style="font-size:6.4pt;color:#4C1D95">agency_office_open</div><div class="td">Abrir o enfocar la planta isométrica en vivo desde cualquier agente.</div></div>
+    </div>
+
+    <div class="gold mt2">
+      <p class="ktag">El puente mágico bridge.sh</p>
+      <p>Al ejecutar <span class="mono">scripts/bridge.sh &lt;carpeta&gt; &lt;slug&gt;</span>, el script escribe <b>AGENTS.md</b> con el cliente activo y crea enlaces simbólicos <b>CLAUDE.md</b> y <b>GEMINI.md</b> apuntando al mismo archivo. Así, tanto Antigravity como Claude Code reconocen al instante qué cliente habita esa carpeta.</p>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Manual Maestro de Operación</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 07 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 8 · CAPÍTULO 07 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency</span><span>07 · FinOps de tokens y carga diferida</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 07</p>
+    <h1 class="wide">FinOps de Tokens (mogaagent), Carga Diferida y context-mode</h1>
+    <p class="lead">La velocidad y el costo de una agencia de IA dependen de dos fugas silenciosas: pagar esquemas de herramientas que no usa y volcar salidas gigantes al contexto. MogaGod Agency cierra ambas fugas de forma medida.</p>
+
+    <h2 class="sec"><span class="n">SEC. 15</span>Los 3 Modos de mogaagent (siempre activo en segundo plano)</h2>
+    <div class="g3">
+      <div class="card alt">
+        <p class="ktag">Antes de explorar · modo portero</p>
+        <p class="cdesc">Lee <span class="mono">PROJECT_MAP.md</span> y consulta la memoria vectorial antes de abrir código. Delega búsquedas amplias a subagentes ligeros que devuelven sólo conclusiones.</p>
+      </div>
+      <div class="card" style="border-color:#4C1D95">
+        <p class="ktag">Umbral ~50k tokens · modo vigilante</p>
+        <p class="cdesc">Antes de cargar archivos masivos, logs o PDFs extensos, detiene la operación, estima el costo y ofrece una alternativa barata (grep o lectura parcial).</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">Comando /consumo · panel</p>
+        <p class="cdesc">Al solicitarlo, reporta archivos leídos, subagentes desplegados, estimación de tokens por fase, foco del gasto y una recomendación concreta de ahorro.</p>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 16</span>Puerta de Carga Diferida MCP (agency mcp)</h2>
+    <div class="tbl cols7">
+      <div class="r hdrow"><div class="th">Cliente</div><div class="th">¿Difiere esquemas?</div><div class="th">Estrategia recomendada</div></div>
+      <div class="r"><div class="td area">Claude Code</div><div class="td"><span class="badge v">Sí · nativo</span></div><div class="td"><span class="mono">ToolSearch</span> (~0 coste/turno). No desactivar.</div></div>
+      <div class="r"><div class="td area">Antigravity</div><div class="td"><span class="badge g">No nativo</span></div><div class="td">Diferir servidores pesados vía <span class="mono">agency mcp defer</span> (escribe <span class="mono">excluded</span>).</div></div>
+      <div class="r"><div class="td area">Codex / OpenCode</div><div class="td"><span class="badge v">Sí · nativo</span></div><div class="td"><span class="mono">tool_search</span> BM25 / catálogo parcial (~0 coste/turno).</div></div>
+    </div>
+
+    <div class="gold mt2" style="padding:2.4mm 3mm">
+      <p class="ktag">Aviso crítico en Antigravity</p>
+      <p style="font-size:7.6pt">Nunca agregue la clave <span class="mono">"enabled": false</span> en <span class="mono">settings.json</span>; Gemini rechaza el archivo entero y apaga todos los MCPs. Use siempre <span class="mono">agency mcp defer</span>.</p>
+    </div>
+
+    <div class="g2 mt2" style="gap:3mm">
+      <p class="code"><span class="c"># Ver estado sin arrancar servidores (solo lee archivos)</span>
+agency mcp status
+<span class="c"># Simulación (sin --cliente NO escribe nada)</span>
+agency mcp defer rea
+<span class="c"># Aplicar diferido real en Antigravity</span>
+agency mcp defer rea --cliente antigravity
+<span class="c"># Restaurar con copia exacta original</span>
+agency mcp restore rea --cliente antigravity
+<span class="c"># Medir cuántas tools expone cada servidor</span>
+agency mcp weigh --cliente claude</p>
+      <div>
+        <div class="gold" style="margin-bottom:2.6mm;padding:2.4mm 3mm">
+          <p class="ktag">Catálogo completo · coste medido</p>
+          <p style="font-size:7.4pt">El catálogo completo inyecta ≈ <b>1,09 MB de frontmatter ≈ 273k tokens por sesión</b> en OpenCode y Claude Code; la palanca no es borrar skills, es una <b>allowlist por cliente</b> en <span class="mono">sync-env.sh</span>.</p>
+        </div>
+        <div class="card alt" style="padding:2.6mm 2.8mm">
+          <p class="ktag">Frontera segura con context-mode 2.2.4</p>
+          <p class="cdesc" style="font-size:7.4pt"><b>Qué aporta:</b> intercepta salidas extensas de herramientas, las indexa en SQLite local (<span class="mono">~/.context-mode/context.db</span>) y deja en el contexto únicamente el extracto solicitado. Complementa la carga diferida: una ahorra <b>esquemas</b> y la otra ahorra <b>salidas</b>.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 17</span>Reglas para que nunca se pisen</h2>
+    <div class="g3" style="gap:2.6mm">
+      <div class="card" style="padding:2.4mm 2.6mm"><p class="cdesc" style="font-size:7.4pt"><b>Nunca difiera context-mode:</b> apagar su MCP deja sus hooks corriendo a ciegas (la CLI lo bloquea).</p></div>
+      <div class="card alt" style="padding:2.4mm 2.6mm"><p class="cdesc" style="font-size:7.4pt">Tras actualizarlo, ejecute <span class="mono">agency doctor</span> para validar integridad.</p></div>
+      <div class="card" style="padding:2.4mm 2.6mm"><p class="cdesc" style="font-size:7.4pt">Nunca lance <span class="mono">context-mode setup</span> y <span class="mono">agency mcp defer</span> en paralelo.</p></div>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Manual Maestro de Operación</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 08 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 9 · CAPÍTULO 08 ============ -->
+<section class="page airy">
+  <header class="hd"><span>MogaGod Agency</span><span>08 · Escritorio, media IA y oficina virtual 3D</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 08</p>
+    <h1 class="wide">Conectores de Escritorio, Media IA y Oficina 3D</h1>
+    <p class="lead">MogaGod Agency no se queda en el texto: conduce <b>Blender</b>, <b>After Effects</b> y la suite <b>Adobe</b> directamente desde scripts locales o puentes MCP, y refleja la actividad de cada departamento en tiempo real en su Oficina Virtual 3D.</p>
+
+    <h2 class="sec"><span class="n">SEC. 18</span>Oficina Virtual 3D en vivo</h2>
+    <div class="band" style="padding:3mm 3.4mm">
+      <div class="g2" style="gap:4mm">
+        <div>
+          <p class="ktag">Planta isométrica en React Three Fiber</p>
+          <p class="cdesc" style="color:#C9CEDD;font-size:7.6pt"><span style="color:#E2BE66;font-family:Menlo,monospace;font-size:6.8pt">office/preview.html</span> con 20 estaciones y la isla de Producción Multimedia IA (<span style="color:#E2BE66;font-family:Menlo,monospace;font-size:6.8pt">#a855f7</span>). Usa WebSocket con respaldo SSE; si el bus está apagado declara «sin generación activa».</p>
+        </div>
+        <p class="code" style="background:#1B1E2A;font-size:6.4pt"><span class="c"># Arrancar bus de estado y visor local</span>
+node ~/MogaGodAgency/office/server/status-server.mjs
+python3 -m http.server 8080 -d ~/MogaGodAgency
+agency media-status flow-web "Escena 03…"</p>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 19</span>Conectores de aplicaciones creativas de escritorio</h2>
+    <div class="g3">
+      <div class="card alt">
+        <p class="ktag">Blender 5.2 · headless vs. MCP</p>
+        <p class="cdesc"><b>Preferida (sin abrir Blender):</b> scripts bpy idempotentes en <span class="mono">build/NN_fase.py</span> con <span class="mono">blender --background --python</span> y puertas de validación.</p>
+        <div class="hr"></div>
+        <p class="cdesc"><b>Interactiva:</b> <span class="mono">blender-mcp</span> en puerto 9876 con <span class="mono">Allow Online Access</span>.</p>
+      </div>
+      <div class="card">
+        <p class="ktag">After Effects · ae-mcp + ExtendScript</p>
+        <p class="cdesc">Envía scripts <span class="mono">.jsx</span> por el panel CEP (<span class="mono">Window &gt; Extensions &gt; AE-MCP</span>) envueltos en <span class="mono">beginUndoGroup</span>.</p>
+        <div class="hr"></div>
+        <p class="cdesc"><b>Regla de evidencia:</b> toda pieza se renderiza y valida con contact sheet por beat.</p>
+      </div>
+      <div class="card alt">
+        <p class="ktag">Suite Adobe + Figma · puente Flue</p>
+        <p class="cdesc">Instalado en <span class="mono">~/.local/bin/flue</span>. Opera After Effects, Photoshop, Illustrator, Premiere y Figma directamente desde shell sin sobrecargar servidores MCP.</p>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 20</span>Lista blanca estricta de producción multimedia IA</h2>
+    <div class="tbl cols3">
+      <div class="r hdrow"><div class="th">Formato</div><div class="th">Motores aprobados (únicos permitidos)</div><div class="th">Vía operativa y criterio de calidad</div></div>
+      <div class="r"><div class="td area">Imagen &amp; assets PNG</div>
+        <div class="td"><span class="badge v">Nano Banana Pro</span> <span class="badge v">Seedream 4.5</span></div>
+        <div class="td">Generación editorial 2K, fondos sólidos controlados para recorte alfa limpio a PNG transparente y respeto de Design Tokens.</div></div>
+      <div class="r"><div class="td area">Video &amp; escenas IA</div>
+        <div class="td"><span class="badge v">Kling 4</span> <span class="badge v">Gemini Omni 1.2</span> <span class="badge v">Seedance 2 Mini</span></div>
+        <div class="td">Google Flow (<span class="mono">labs.google/flow</span> vía navegador con sesión iniciada para Gemini Omni 1.2 y control first/last frame) o Higgsfield para cámara cinematográfica.</div></div>
+      <div class="r"><div class="td area">Voz, SFX &amp; avatar</div>
+        <div class="td"><span class="badge k">Fish Audio</span> <span class="badge k">ElevenLabs</span> <span class="badge k">HeyGen</span></div>
+        <div class="td">Locución natural en español con pausas fonéticas, foley medido contra imagen y lip-sync exacto sobre pista aprobada.</div></div>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Manual Maestro de Operación</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 09 / 10</span></footer>
+</section>
+
+<!-- ============ PÁGINA 10 · CAPÍTULO 09 ============ -->
+<section class="page">
+  <header class="hd"><span>MogaGod Agency</span><span>09 · Playbooks de primer nivel y chuleta</span></header>
+  <div class="wrap">
+    <p class="eyebrow">Capítulo 09</p>
+    <h1 class="wide">Playbooks Operativos y Referencia Rápida</h1>
+    <p class="lead" style="font-size:8.4pt">Cuatro recetas listas para ejecutar hoy mismo en Antigravity o Claude Code, más la tarjeta de referencia rápida de comandos esenciales.</p>
+
+    <div class="card mt3" style="padding:2.6mm 3mm">
+      <p class="ktag">Playbook 1 · Onboarding completo de un cliente nuevo · memory-keeper</p>
+      <p class="code" style="margin-top:1.4mm"><span class="c"># CLI</span>
+agency new "Clínica Nova"
+agency project init . --client clinica-nova --project "Rebranding 2026" --dept branding-identidad
+~/MogaGodAgency/scripts/bridge.sh . clinica-nova
+<span class="c"># En Antigravity o Claude Code:</span>
+/moga-god-agent Carga el brief de clinica-nova, define su BRAND_DNA.md y actualiza el checkpoint.</p>
+    </div>
+
+    <div class="card alt mt2" style="padding:2.6mm 3mm">
+      <p class="ktag">Playbook 2 · Landing page de alta conversión (cadena de 4 agentes) · Mixto · CRO</p>
+      <p class="p" style="margin-top:1.4mm"><span class="cmd">/moga-god-agent</span> Para el cliente clinica-nova: ejecuta la cadena completa de landing CRO.
+1) creative-agency-director: propuesta de valor, copy y tokens en PROJECT_MAP.md.
+2) luxury-web-architect: wireframe, jerarquía visual y bloques de conversión.
+3) jarvis-code: implementación limpia en React/Next + verificación SEO Gate.
+4) memory-keeper: cierra el checkpoint y registra el artefacto en WORKLOG.md.</p>
+    </div>
+
+    <div class="card mt2" style="padding:2.6mm 3mm">
+      <p class="ktag">Playbook 3 · Campaña visual + video IA (con lista blanca y auditoría) · Creative + Multimedia-IA</p>
+      <p class="p" style="margin-top:1.4mm"><span class="cmd">/moga-god-agent</span> Diseña campaña de lanzamiento para MOGA Convert:
+- Módulo LÉXICO: guion 20 s en doble columna [VIDEO | AUDIO] con gancho en 3 s.
+- Módulo PROTOCOLO PROMPT: prompts técnicos en inglés para Nano Banana Pro (key visual)
+  y Gemini Omni 1.2 en Flow (escenas 01 a 04).
+- Auditoría independiente final con visual-analyst antes de firmar entrega.</p>
+    </div>
+
+    <div class="card alt mt2" style="padding:2.6mm 3mm">
+      <p class="ktag">Playbook 4 · Handoff sin fricción de Claude Code → Antigravity · Multi-entorno</p>
+      <p class="code" style="margin-top:1.4mm"><span class="c"># Al cerrar en Claude Code:</span>
+agency log clinica-nova --agent jarvis-code --action "API lista" --next "Maquetar hero y assets"
+agency memory reindex clinica-nova
+<span class="c"># Al abrir en Antigravity (misma carpeta):</span>
+/moga-god-agent Lee el Checkpoint de PROJECT_MAP.md y ejecuta el siguiente paso pendiente.</p>
+    </div>
+
+    <h2 class="sec"><span class="n">SEC. 21</span>Chuleta maestra de comandos CLI</h2>
+    <p class="mono" style="font-size:6.6pt;color:#4C1D95;margin:0 0 1.6mm">~/.local/bin/agency</p>
+    <div class="g2" style="gap:3mm">
+      <div class="tbl" style="grid-template-columns:62mm 26mm">
+        <div class="r"><div class="td mono" style="font-size:6.7pt">agency doctor</div><div class="td">salud integral del sistema</div></div>
+        <div class="r"><div class="td mono" style="font-size:6.7pt">agency brief [slug]</div><div class="td">resumen ejecutivo</div></div>
+        <div class="r"><div class="td mono" style="font-size:6.7pt">agency new "Nombre"</div><div class="td">alta de cliente</div></div>
+        <div class="r"><div class="td mono" style="font-size:6.7pt">agency project init . --client X</div><div class="td">mapa</div></div>
+        <div class="r"><div class="td mono" style="font-size:6.7pt">agency memory search X "…"</div><div class="td">consulta</div></div>
+      </div>
+      <div class="tbl" style="grid-template-columns:62mm 26mm">
+        <div class="r"><div class="td mono" style="font-size:6.7pt">agency worklog add X …</div><div class="td">registrar hito</div></div>
+        <div class="r"><div class="td mono" style="font-size:6.7pt">agency mcp status</div><div class="td">estado de MCPs</div></div>
+        <div class="r"><div class="td mono" style="font-size:6.7pt">agency mcp defer S --cliente antigravity</div><div class="td">diferir servidor</div></div>
+        <div class="r"><div class="td mono" style="font-size:6.7pt">agency dept list / show &lt;slug&gt;</div><div class="td">departamentos</div></div>
+        <div class="r"><div class="td mono" style="font-size:6.7pt">agency office open / stop</div><div class="td">oficina 3D</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>MOGA Agencia Digital · Guayaquil, Ecuador · Manual Maestro de Operación</span><span class="mono">Manual de campo · Edición 2026 · Rev. 2 · 10 / 10</span></footer>
+</section>
+
+</body>
+</html>
