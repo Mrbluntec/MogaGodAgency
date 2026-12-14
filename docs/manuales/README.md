@@ -11,6 +11,7 @@ regenera desde el HTML, nunca se edita a mano ni se "arregla" con un editor de P
 | `MogaGod_Agency_Guia_Chat_Peticiones_y_Capacidades.pdf` | El PDF que se entrega y se sube al repositorio |
 | `tutorial-antigravity-claude.html` | Fuente del *Tutorial de instalación y operación en Antigravity y Claude Code* |
 | `MogaGod_Agency_Tutorial_Antigravity_Claude.pdf` | Su PDF |
+| `assets/` | Las seis ilustraciones (transparentes), referenciadas por los HTML |
 | `print.sh` | Imprime los HTML a PDF con Chrome headless |
 | `to-md.py` | Convierte un manual a Markdown para el corpus consultable (`library/manuales/`) |
 
@@ -43,6 +44,10 @@ Recuperado del PDF original, no inventado: **Arial Rounded MT Bold** en titulare
 A4 vertical, 10 páginas por documento, pie `MOGA Agencia Digital · <título> · NN / 10`.
 Todo el CSS va embebido y usa sólo fuentes del sistema: el HTML abre igual en cualquier
 máquina, sin red.
+
+Las ilustraciones viven en `assets/` y se referencian con ruta relativa, así que el manual viaja
+completo: HTML + assets + PDF. Si mueves un HTML de carpeta, la imagen se pierde — se mueve la
+carpeta entera o ninguna.
 
 ## Historia
 

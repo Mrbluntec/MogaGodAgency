@@ -1,14 +1,3 @@
-# Guía del chat: peticiones y capacidades
-
-> Manual de la agencia · **Edición 2026 · Rev. 2** (actualizado 14 dic 2026).
-> Fuente: `docs/manuales/guia-chat.html` → PDF `MogaGod_Agency_Guia_Chat_Peticiones_y_Capacidades.pdf`.
-> Este Markdown existe para que los agentes lo consulten por memoria
-> (`agency memory search library "…"`). El PDF es el artefacto que se entrega;
-> si hay discrepancia entre ambos, manda el PDF.
-> Regenerar: `docs/manuales/print.sh` (PDF) y `docs/manuales/to-md.py` (este fichero).
-
----
-
 Guía del Chat, Peticiones y Capacidades · MogaGod Agency
 
 MOGA Guayaquil · Ecuador

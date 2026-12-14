@@ -1,14 +1,3 @@
-# Tutorial de instalación y operación en Antigravity y Claude Code
-
-> Manual de la agencia · **Edición 2026 · Rev. 2** (actualizado 14 dic 2026).
-> Fuente: `docs/manuales/tutorial-antigravity-claude.html` → PDF `MogaGod_Agency_Tutorial_Antigravity_Claude.pdf`.
-> Este Markdown existe para que los agentes lo consulten por memoria
-> (`agency memory search library "…"`). El PDF es el artefacto que se entrega;
-> si hay discrepancia entre ambos, manda el PDF.
-> Regenerar: `docs/manuales/print.sh` (PDF) y `docs/manuales/to-md.py` (este fichero).
-
----
-
 Manual Maestro de Operación · Antigravity & Claude Code · MogaGod Agency
 
 MOGA Guayaquil · Ecuador
