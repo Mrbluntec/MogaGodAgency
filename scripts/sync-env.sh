@@ -166,25 +166,25 @@ include_block "$HOME/.claude/CLAUDE.md"
 # desactivado 2026-12-02: ~/CLAUDE.md se carga junto a ~/.claude/CLAUDE.md y duplicaba el bloque
 # if [ -f "$HOME/CLAUDE.md" ]; then include_block "$HOME/CLAUDE.md"; fi
 
-# ------------------------------------------------- 1b. bloque MOGAGOD (canon único)
-# Las instrucciones del orquestador vivían copiadas en los cuatro clientes y
-# divergían entre sí. Ahora hay un solo texto — core/MOGAGOD.md — que se propaga.
+# ------------------------------------------------- 1b. bloques canónicos
+# Las instrucciones vivían copiadas en los cuatro clientes y divergían entre sí.
+# Ahora hay un solo texto por bloque, en core/, que se propaga desde aquí:
+#   core/MOGAGOD.md      -> bloque MOGAGOD      (orquestador)
+#   core/MEDIA_MODELS.md -> bloque MEDIA-MODELS (lista blanca de media)
 # El Señor edita el canon y ejecuta este script; nunca pega nada a mano.
-include_mogagod() {
-  local file="$1"
-  local canon="$CORE/core/MOGAGOD.md"
-  [ -f "$file" ] || { say "· $file no existe: se omite el bloque MOGAGOD"; return 0; }
+include_block() {
+  local file="$1" canon="$2" marker="$3" label="$4"
+  local start="<!-- $marker START -->" end="<!-- $marker END -->"
+  [ -f "$file" ] || { say "· $file no existe: se omite el bloque $label"; return 0; }
   [ -f "$canon" ] || { say "✗ falta el canon $canon"; return 1; }
   if [ "$DRY_RUN" = "1" ]; then say "· (ensayo) no se toca $(basename "$file")"; return 0; fi
   # Del canon sólo se propaga la región entre marcadores: el encabezado del
   # canon es para el Señor, no para el cliente.
-  # {{CORE}} se sustituye por la ruta real de instalación: el canon es el mismo
-  # para todos, pero la ruta cambia de máquina.
+  # {{CORE}} se sustituye por la ruta real de instalación.
   local block
-  block="$(awk '/^<!-- MOGAGOD START -->$/{f=1} f{print} /^<!-- MOGAGOD END -->$/{f=0}' "$canon")"
-  [ -n "$block" ] || { say "✗ el canon $canon no tiene el bloque MOGAGOD"; return 1; }
+  block="$(awk -v a="$start" -v b="$end" '$0==a{f=1} f{print} $0==b{f=0}' "$canon")"
+  [ -n "$block" ] || { say "✗ el canon $canon no tiene el bloque $label"; return 1; }
   block="${block//\{\{CORE\}\}/$CORE}"
-  local start="<!-- MOGAGOD START -->" end="<!-- MOGAGOD END -->"
   if grep -qF "$start" "$file" 2>/dev/null; then
     if MOGA_BLOCK="$block" MOGA_START="$start" MOGA_END="$end" MOGA_FILE="$file" python3 - <<'PYEOF'
 import os, sys
@@ -196,7 +196,7 @@ cur=s[i:j+len(b)]
 sys.exit(0 if cur.strip()==new.strip() else 2)
 PYEOF
     then
-      say "· $file: bloque MOGAGOD al día"
+      say "· $file: bloque $label al día"
     else
       backup "$file"
       MOGA_BLOCK="$block" MOGA_START="$start" MOGA_END="$end" MOGA_FILE="$file" python3 - <<'PYEOF'
@@ -206,19 +206,22 @@ a=os.environ["MOGA_START"]; b=os.environ["MOGA_END"]; new=os.environ["MOGA_BLOCK
 i=s.find(a); j=s.find(b, i)
 open(f,"w",encoding="utf-8").write(s[:i]+new+s[j+len(b):])
 PYEOF
-      say "✓ $file: bloque MOGAGOD actualizado"
+      say "✓ $file: bloque $label actualizado"
     fi
   else
     backup "$file"
     printf '\n\n%s\n' "$block" >> "$file"
-    say "✓ $file: bloque MOGAGOD añadido"
+    say "✓ $file: bloque $label añadido"
   fi
 }
 
-include_mogagod "$HOME/.claude/CLAUDE.md"
-include_mogagod "$HOME/.config/opencode/AGENTS.md"
-include_mogagod "$HOME/.codex/AGENTS.md"
-include_mogagod "$HOME/.gemini/GEMINI.md"
+include_mogagod() { include_block "$1" "$CORE/core/MOGAGOD.md" MOGAGOD "MOGAGOD"; }
+include_media()   { include_block "$1" "$CORE/core/MEDIA_MODELS.md" MEDIA-MODELS "MEDIA-MODELS"; }
+
+for moga_file in "$HOME/.claude/CLAUDE.md" "$HOME/.config/opencode/AGENTS.md" "$HOME/.codex/AGENTS.md" "$HOME/.gemini/GEMINI.md"; do
+  include_mogagod "$moga_file"
+  include_media   "$moga_file"
+done
 
 # -------------------------------------------------------------- 2. agentes
 install_agents() {
