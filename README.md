@@ -29,9 +29,17 @@ npx mogagod install
 ```
 
 ```bash
-npx mogagod update     # actualiza la instalación
-npx mogagod doctor     # diagnóstico
+npx mogagod update              # trae la última versión publicada y reinstala
+npx mogagod doctor              # diagnóstico + aviso si hay versión nueva
+npx mogagod autoupdate on       # actualización automática diaria (opt-in)
+npx mogagod autoupdate off      # la desactiva
 ```
+
+`update` compara con el registro de npm y **sólo descarga si hay algo nuevo**; si ya estás
+al día lo dice y no toca nada. La reinstalación es idempotente: respalda, enlaza y nunca
+borra `clients/` ni `state/`. Con `autoupdate on` se programa un agente de `launchd`
+(macOS, 10:00 cada día) que ejecuta `update` y deja el resultado en `state/autoupdate.log`;
+`off` lo quita y lo descarga de `launchd`. En Linux el comando te da la línea de `cron`.
 
 El paquete npm **no** instala nada al instalarse (`postinstall` está vacío a propósito,
 y npm 12 ya ni siquiera ejecuta los scripts de instalación): la instalación de la

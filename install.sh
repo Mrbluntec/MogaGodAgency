@@ -188,6 +188,12 @@ if [ "$SRC" != "$DEST" ]; then
     "$SRC/" "$DEST/"
   say ""
   say "  ✓ árbol sincronizado (clients/ y state/ del destino intactos)"
+
+# La versión instalada queda escrita: es lo que permite avisar de una nueva y
+# saber si "update" tiene algo que traer.
+mkdir -p "$DEST/state"
+node -e 'const fs=require("fs");const p=process.argv[1];let v="desconocida";try{v=JSON.parse(fs.readFileSync(p,"utf8")).version}catch{}fs.writeFileSync(process.argv[2],JSON.stringify({version:v,at:new Date().toISOString()},null,2))' \
+  "$DEST/package.json" "$DEST/state/version.json" 2>/dev/null || true
 else
   say ""
   say "  · ya estás en $DEST, sin copia"
