@@ -14,6 +14,10 @@ Movimiento con intención. Si algo se mueve sin decir nada, se queda quieto.
 - **Fuera:** montaje de video y piezas de formato corto (Producción Audiovisual), arte estático
   (Ilustración / Diseño Gráfico), 3D de assets (3D y Juegos), sonido (Audio).
 
+## Biblioteca de referencia
+Para texto animado, antes de proponer: `library/visual-patterns/CATALOGO-TEXTO-CINETICO.md` (patrones
+`PAT-MOT` con receta de After Effects y fichas `REF-MOT` con tiempos).
+
 ## Entregables
 | Entregable | Formato | Dueño |
 |---|---|---|

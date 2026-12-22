@@ -1,6 +1,6 @@
 # INDEX — Biblioteca de patrones visuales y conceptuales
 
-Estado a **2026-12-05**. La biblioteca nace vacía: no se siembra con tendencias de memoria, se llena
+Estado a **2026-12-22**. La biblioteca nació vacía: no se siembra con tendencias de memoria, se llena
 con evidencia capturada y fechada.
 
 **Regla de entrada:** solo aparecen aquí los patrones en estado `candidato` o superior. Las
@@ -14,9 +14,18 @@ con evidencia capturada y fechada.
 
 ## Patrones candidatos
 
+**Texto cinético para After Effects:** empezar por [CATALOGO-TEXTO-CINETICO.md](CATALOGO-TEXTO-CINETICO.md).
+
 | ID | Nombre | Dominio | Evidencia | Vida útil estimada |
 |---|---|---|---|---|
-| — | *(vacío)* | — | — | — |
+| [PAT-MOT-001](patterns/PAT-MOT-001-bloque-pivote-90.md) | Bloque que pivota 90° y hace de pilar | MOT | 4 casos | indeterminada |
+| [PAT-MOT-002](patterns/PAT-MOT-002-eco-apilado.md) | Palabra repetida en eco vertical | MOT | 6 casos | indeterminada |
+| [PAT-MOT-003](patterns/PAT-MOT-003-golpe-de-fondo.md) | Una palabra por golpe con fondo que cambia | MOT | 6 casos | indeterminada |
+| [PAT-MOT-004](patterns/PAT-MOT-004-revelado-por-mascara.md) | Línea que sube tras un borde invisible | MOT | 4 casos | indeterminada |
+| [PAT-MOT-005](patterns/PAT-MOT-005-separacion-rgb.md) | Separación RGB sólo en entrada y salida | MOT | 5 casos | indeterminada |
+| [PAT-MOT-006](patterns/PAT-MOT-006-barrido-concentrico.md) | Formas concéntricas que borran la escena | MOT | 3 casos | indeterminada |
+| [PAT-MOT-007](patterns/PAT-MOT-007-reticula-multipantalla.md) | Retícula multipantalla con palabra | MOT | 4 casos | indeterminada |
+| [PAT-MOT-008](patterns/PAT-MOT-008-contorno-gigante.md) | Contorno gigante como segunda capa | MOT | 3 casos | indeterminada |
 
 ## Retirados
 

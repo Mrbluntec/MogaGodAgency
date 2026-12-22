@@ -36,6 +36,13 @@ buscar después.
 | `kinetic-type` | tipografía animada como elemento principal |
 | `parallax` | capas a distinta velocidad simulando profundidad |
 | `lock-off` | cámara fija, el movimiento lo pone el sujeto o el montaje |
+| `block-pivot` | un bloque de texto gira 90° y enmarca el siguiente |
+| `echo-stack` | copias de una palabra apiladas, en relleno o contorno |
+| `mask-reveal` | el texto entra desde detrás de un borde invisible |
+| `rgb-split` | separación de canales de color durante el movimiento |
+| `shape-wipe` | formas planas que crecen hasta tapar el cuadro y cambian de escena |
+| `split-grid` | cuadro dividido en paneles que se mueven o cambian de tono |
+| `outline-layer` | palabra en contorno usada como capa de fondo o de paso |
 
 ## 3. Figuras retóricas publicitarias (L4)
 
